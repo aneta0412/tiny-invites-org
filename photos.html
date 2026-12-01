@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://photos.tinyinvites.org">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23121010'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23e3bd78' stroke-width='8'/><circle cx='50' cy='50' r='12' fill='%23ff4f8b'/></svg>">
 <meta property="og:title" content="Photo Booth &amp; Selfie Pod Hire | Warwickshire &amp; Gloucestershire | Tiny Invites">
-<meta property="og:description" content="Studio lighting, a show-stopping start screen, photo strips and Polaroid-style keepers, straight to every guest's phone. Photo booth and selfie pod hire across Warwickshire, Gloucestershire and beyond.">
+<meta property="og:description" content="Studio lighting, a show-stopping start screen, photo strips and square instant-style keepers, straight to every guest's phone. Photo booth and selfie pod hire across Warwickshire, Gloucestershire and beyond.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://photos.tinyinvites.org">
 <meta property="og:locale" content="en_GB">
@@ -38,6 +38,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://photos.tinyinvites.org/#business",
   "name": "Tiny Invites Selfie Pod",
   "alternateName": "Tiny Invites Photo Booth",
   "image": "https://photos.tinyinvites.org/og-selfie-pod.jpg",
@@ -55,7 +56,12 @@
     {"@type": "AdministrativeArea", "name": "Oxfordshire"},
     {"@type": "AdministrativeArea", "name": "West Midlands"}
   ],
-  "address": {"@type": "PostalAddress", "addressLocality": "Stratford-upon-Avon", "addressRegion": "Warwickshire", "addressCountry": "GB"}
+  "address": {"@type": "PostalAddress", "addressLocality": "Stratford-upon-Avon", "addressRegion": "Warwickshire", "addressCountry": "GB"},
+  "sameAs": ["https://instagram.com/tiny_invites"],
+  "makesOffer": [
+    {"@type": "Offer", "name": "Standard: 2.5 hours, digital sharing and online gallery", "price": "200", "priceCurrency": "GBP", "url": "https://photos.tinyinvites.org/#packages"},
+    {"@type": "Offer", "name": "Premium: 4 hours with 60 square instant-style prints", "price": "280", "priceCurrency": "GBP", "url": "https://photos.tinyinvites.org/#packages"}
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -66,7 +72,9 @@
     {"@type":"Question","name":"How do I book?","acceptedAnswer":{"@type":"Answer","text":"Click “I want the experience”. It opens an email to me, ready to go: add your date and where, and I'll reply with availability, usually the same day."}},
     {"@type":"Question","name":"Are you insured?","acceptedAnswer":{"@type":"Answer","text":"Yes, £5m public liability with Chiswell. I can send the certificate to your venue."}},
     {"@type":"Question","name":"How much space is needed?","acceptedAnswer":{"@type":"Answer","text":"About 2m × 2m near a plug socket."}},
-    {"@type":"Question","name":"Is it good for young children?","acceptedAnswer":{"@type":"Answer","text":"Yes, it was made with kids' parties in mind."}},
+    {"@type":"Question","name":"How much does photo booth hire cost?","acceptedAnswer":{"@type":"Answer","text":"Standard is from £200 for 2.5 hours with digital sharing and an online gallery. Premium is from £280 for 4 hours and adds 60 square instant-style prints. Set-up, breakdown and travel within 50 miles of Stratford-upon-Avon are included. The final price depends on date, venue and extras."}},
+    {"@type":"Question","name":"Is it good for young children?","acceptedAnswer":{"@type":"Answer","text":"Yes, it was made with kids' parties in mind. I can stay with the pod to help little ones, there's a props box for silly faces, and grown-ups can squeeze in for family photos. Parents get every photo in the online gallery afterwards."}},
+    {"@type":"Question","name":"Do you stay with the pod?","acceptedAnswer":{"@type":"Answer","text":"Your choice, same price. Guests can use it on their own, or I stay and host it, helping with props, poses and the little ones."}},
     {"@type":"Question","name":"How do guests get their photos?","acceptedAnswer":{"@type":"Answer","text":"Straight away, by AirDrop or by scanning a QR code, and every photo also goes into your online gallery."}},
     {"@type":"Question","name":"Can it be personalised?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ring light can glow red, green, blue or rainbow, and the photo layout can be designed around your event. Both packages include a custom start screen with your names, date and colours, or your own design."}},
     {"@type":"Question","name":"Is the selfie pod a photo booth?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's a modern, open-style photo booth: guests take their own photos, strips and GIFs with studio lighting, then get them straight away. I cover Warwickshire, Gloucestershire and everywhere within about 50 miles of Stratford-upon-Avon."}},
@@ -128,6 +136,7 @@
   .serif-i{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
   .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--night);padding:10px 16px;border-radius:8px;z-index:100}
   .skip:focus{left:8px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media (max-width:700px){section{padding:84px 0}}
 
   /* BUTTONS */
@@ -370,6 +379,14 @@
   .tiles .tile:nth-child(odd){transform:translateY(18px)}
   @media (max-width:900px){.action .wrap{grid-template-columns:1fr;gap:34px}.action-side{position:static;text-align:center}.tiles{grid-template-columns:1fr 1fr}.tiles .tile:nth-child(odd){transform:none}}
 
+  /* REVIEWS (section is commented out in the HTML until there are real reviews) */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;text-align:left}
+  .review{background:rgba(27,23,21,.92);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin:0}
+  .review .stars{color:var(--gold);letter-spacing:.2em;font-size:1rem}
+  .review blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.25rem;line-height:1.35;margin:12px 0 14px}
+  .review figcaption{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-muted);font-weight:700}
+  @media (max-width:900px){.reviews-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+
   /* ABOUT + CLOTHESLINE */
   .about blockquote{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.2rem,5.4vw,4rem);line-height:.98;margin:18px auto 24px;max-width:900px;text-wrap:balance}
   .about blockquote .serif-i{color:var(--pop)}
@@ -412,6 +429,13 @@
   .town-list li.home{background:var(--gold);border-color:var(--gold);color:var(--night)}
   .areas-box p{color:var(--on-muted);font-size:.92rem;margin-top:18px}
   .areas-box a{color:var(--gold)}
+  .local-links{list-style:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+  .local-links a{text-decoration:none;font-weight:600}
+  .local-links a:hover{text-decoration:underline}
+  .local-links a::after{content:" →"}
+  .foot-local{margin-top:10px;font-size:.8rem}
+  .foot-local a{color:var(--on-muted);text-decoration:none}
+  .foot-local a:hover{color:var(--gold)}
   @media (max-width:900px){.faq .wrap{grid-template-columns:1fr;gap:40px}}
 
   /* BOOK */
@@ -526,7 +550,7 @@
   <div class="confetti" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <h1><span class="kicker">Photo booth + selfie pod hire ✦ Warwickshire &amp; Gloucestershire</span><span class="h1-big">The place<br>to <span class="gold">be.</span></span></h1>
+      <h1><span class="kicker">Photo booth + selfie pod hire ✦ Warwickshire &amp; Gloucestershire</span><span class="sr-only"> – </span><span class="h1-big">The place<br>to <span class="gold">be.</span></span></h1>
       <p class="hero-sub">Every guest. Every smile. Every silly face.</p>
       <p class="lead">A selfie pod that pulls the whole party into the picture. Studio lighting, a show-stopping start screen and photos on everyone's phone in seconds.</p>
       <div class="ctas">
@@ -537,9 +561,9 @@
     </div>
 
     <div class="hero-art">
-      <img class="strip s-a" data-swap="hero-strip-1" aria-hidden="true" src="img/hero-strip-1.jpg" alt="" loading="lazy">
+      <img class="strip s-a" data-swap="hero-strip-1" aria-hidden="true" src="img/hero-strip-1.jpg" alt="Selfie pod photo strip from a birthday party" loading="lazy">
       <figure class="pol p-a"><img id="heroImg" src="img/hero.jpg" alt="Aneta, the owner, with three children in front of a sequin backdrop and balloon garland at a birthday party" fetchpriority="high"><figcaption>party mode: on</figcaption></figure>
-      <img class="strip bw s-b" data-swap="hero-strip-2" aria-hidden="true" src="img/hero-strip-2.jpg" alt="" loading="lazy">
+      <img class="strip bw s-b" data-swap="hero-strip-2" aria-hidden="true" src="img/hero-strip-2.jpg" alt="Black-and-white photo booth strip" loading="lazy">
       <div class="sticker" aria-hidden="true"><small>From</small><strong>£200</strong><small>2.5 hours</small></div>
     </div>
   </div>
@@ -571,7 +595,7 @@
           <img src="img/flatlay-keepers.jpg" alt="Selfie pod prints next to a phone, a laptop and a latte" loading="lazy">
         </div>
         <h2>Keepers</h2>
-        <p>Studio lighting, a photographer-style finish and that square, Polaroid-style frame. Best-quality photos that end up on the fridge, not lost in a phone.</p>
+        <p>Studio lighting, a photographer-style finish and that square, instant-style frame. Best-quality photos that end up on the fridge, not lost in a phone.</p>
       </div>
       <div class="trio-card reveal">
         <div class="vis">
@@ -667,7 +691,7 @@
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10.5 18h3"/></svg></span><div><h3>Start screen</h3><p>Sets the mood the second guests step up</p></div></li>
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 13v7h14v-7"/></svg></span><div><h3>Instant digital sharing</h3><p>AirDrop or QR code, straight to their phone</p></div></li>
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="3.2"/><path d="M12 16.5V21M9 21h6"/></svg></span><div><h3>Studio lighting</h3><p>A flattering ring light that can glow red, green, blue or rainbow</p></div></li>
-        <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10M3 20h18"/></svg></span><div><h3>Your choice of backdrop</h3><p>Pick a colour to suit your theme</p></div></li>
+        <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10M3 20h18"/></svg></span><div><h3>Backdrop</h3><p>A plain colour of your choice to suit your theme</p></div></li>
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.6 12.8 2.5 8.5M20.4 12.8l1.1-4.3"/></svg></span><div><h3>Props box</h3><p>Hats, glasses and plenty of silliness</p></div></li>
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.2v3.3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><div><h3>Set-up, breakdown + travel</h3><p>I do the heavy lifting, within 50 miles</p></div></li>
         <li class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.4"/></svg></span><div><h3>Online photo gallery</h3><p>Every photo in one place to download</p></div></li>
@@ -690,13 +714,13 @@
     <div class="pkgs">
       <article class="pkg reveal">
         <div class="pkg-collage" aria-hidden="true">
-          <figure class="pol c1"><img src="img/standard-pod.jpg" alt="" loading="lazy" decoding="async"><figcaption>hello, guests!</figcaption></figure>
-          <img class="strip c2" data-swap="standard-strip" src="img/standard-strip.jpg" alt="" loading="lazy">
-          <figure class="pol c3"><img data-swap="standard-polaroid" src="img/standard-polaroid.jpg" alt="" loading="lazy"><figcaption>say cheese!</figcaption></figure>
+          <figure class="pol c1"><img src="img/standard-pod.jpg" alt="The Tiny Invites selfie pod with its ring light and start screen" loading="lazy" decoding="async"><figcaption>hello, guests!</figcaption></figure>
+          <img class="strip c2" data-swap="standard-strip" src="img/standard-strip.jpg" alt="Digital photo strip from the Standard package" loading="lazy">
+          <figure class="pol c3"><img data-swap="standard-polaroid" src="img/standard-polaroid.jpg" alt="Square selfie pod photo of party guests" loading="lazy"><figcaption>say cheese!</figcaption></figure>
         </div>
         <div class="pkg-body">
           <h3>Standard</h3>
-          <span class="tagline">Self-guided or assisted</span>
+          <span class="tagline">Self-service or hosted, same price</span>
           <div class="price"><small>From</small><strong>£200</strong></div>
           <p class="desc">The full digital experience that keeps the party going. I deliver it, set it up and pack it away. You bring the people.</p>
           <ul>
@@ -706,7 +730,8 @@
             <li>1–4 captures, plus optional GIFs</li>
             <li>Instant digital sharing</li>
             <li>Online photo gallery</li>
-            <li>Props box and backdrop</li>
+            <li>Props box and a plain backdrop in your colour</li>
+            <li>Guests use it on their own, or I stay and host</li>
             <li>Delivery, set-up and breakdown</li>
           </ul>
           <a class="btn" href="mailto:hello@tinyinvites.org?subject=Selfie%20Pod%20-%20Standard%20package" data-mail="Standard">I want Standard</a>
@@ -715,9 +740,9 @@
       <article class="pkg premium reveal">
         <span class="flag">Most fun</span>
         <div class="pkg-collage" aria-hidden="true">
-          <figure class="pol c1"><img src="img/premium-prints.jpg" alt="" loading="lazy" decoding="async"><figcaption>fresh prints</figcaption></figure>
-          <img class="strip c2" data-swap="premium-strip" src="img/premium-strip.jpg" alt="" loading="lazy">
-          <figure class="pol c3"><img data-swap="premium-polaroid" src="img/premium-polaroid.jpg" alt="" loading="lazy"><figcaption>best. party. ever.</figcaption></figure>
+          <figure class="pol c1"><img src="img/premium-prints.jpg" alt="Square instant-style prints from the photo booth" loading="lazy" decoding="async"><figcaption>fresh prints</figcaption></figure>
+          <img class="strip c2" data-swap="premium-strip" src="img/premium-strip.jpg" alt="Printed photo booth strip from the Premium package" loading="lazy">
+          <figure class="pol c3"><img data-swap="premium-polaroid" src="img/premium-polaroid.jpg" alt="Square instant-style print of party guests" loading="lazy"><figcaption>best. party. ever.</figcaption></figure>
         </div>
         <div class="pkg-body">
           <h3>Premium</h3>
@@ -733,7 +758,7 @@
         </div>
       </article>
     </div>
-    <p class="fine">Other backdrops and a balloon arch on request. Final price depends on date, venue and extras.</p>
+    <p class="fine">Themed backdrops and a balloon arch can be added on request. Final price depends on date, venue and extras.</p>
   </div>
 </section>
 
@@ -779,6 +804,26 @@
   </div>
 </section>
 
+<!-- ============ REVIEWS ============
+  Switched off until you have real reviews. To turn it on: delete everything from the
+  "REVIEWS" line down to and including the START line, delete the "END -->" line,
+  replace each quote with a customer's real words (with their OK),
+  and keep the first name + event + town format. Don't add star-rating structured data
+  unless the reviews come from a review platform such as Google.
+START
+<section class="center" id="reviews">
+  <div class="wrap">
+    <div class="kicker">Kind words</div>
+    <h2 class="h-xl">Happy <span class="gold">hosts.</span></h2>
+    <div class="reviews-grid">
+      <figure class="review reveal"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"Customer's own words here."</blockquote><figcaption>First name · 5th birthday · Stratford-upon-Avon</figcaption></figure>
+      <figure class="review reveal"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"Customer's own words here."</blockquote><figcaption>First name · Wedding · Cheltenham</figcaption></figure>
+      <figure class="review reveal"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>"Customer's own words here."</blockquote><figcaption>First name · Christmas party · Leamington Spa</figcaption></figure>
+    </div>
+  </div>
+</section>
+END -->
+
 <!-- ============ ABOUT + CLOTHESLINE ============ -->
 <section class="about center">
   <div class="wrap">
@@ -796,11 +841,11 @@
   </div>
   <div class="line" aria-hidden="true">
     <div class="line-track">
-      <div class="hang" style="--r:-3deg"><img class="strip" data-swap="line-strip-1" src="img/line-strip-1.jpg" alt="" loading="lazy"></div>
-      <div class="hang" style="--r:4deg"><figure class="pol"><img data-swap="line-polaroid-1" style="filter:grayscale(1) contrast(1.08)" src="img/line-polaroid-1.jpg" alt="" loading="lazy"><figcaption>ready, steady…</figcaption></figure></div>
-      <div class="hang" style="--r:-2deg"><img class="strip bw" data-swap="line-strip-2" src="img/line-strip-2.jpg" alt="" loading="lazy"></div>
-      <div class="hang" style="--r:3deg"><figure class="pol"><img data-swap="line-polaroid-2" src="img/line-polaroid-2.jpg" alt="" loading="lazy"><figcaption>dance-off</figcaption></figure></div>
-      <div class="hang" style="--r:-4deg"><img class="strip" data-swap="line-strip-3" src="img/line-strip-3.jpg" alt="" loading="lazy"></div>
+      <div class="hang" style="--r:-3deg"><img class="strip" data-swap="line-strip-1" src="img/line-strip-1.jpg" alt="Photo booth strip from a party" loading="lazy"></div>
+      <div class="hang" style="--r:4deg"><figure class="pol"><img data-swap="line-polaroid-1" style="filter:grayscale(1) contrast(1.08)" src="img/line-polaroid-1.jpg" alt="Black-and-white square selfie pod print" loading="lazy"><figcaption>ready, steady…</figcaption></figure></div>
+      <div class="hang" style="--r:-2deg"><img class="strip bw" data-swap="line-strip-2" src="img/line-strip-2.jpg" alt="Black-and-white photo booth strip" loading="lazy"></div>
+      <div class="hang" style="--r:3deg"><figure class="pol"><img data-swap="line-polaroid-2" src="img/line-polaroid-2.jpg" alt="Square selfie pod print of guests dancing" loading="lazy"><figcaption>dance-off</figcaption></figure></div>
+      <div class="hang" style="--r:-4deg"><img class="strip" data-swap="line-strip-3" src="img/line-strip-3.jpg" alt="Photo booth strip of party guests" loading="lazy"></div>
     </div>
   </div>
   <p class="swipe-hint center">Swipe for more ✦</p>
@@ -816,7 +861,9 @@
         <details><summary>How do I book?</summary><p>Click “I want the experience”. It opens an email to me, ready to go: add your date and where, and I'll reply with availability, usually the same day.</p></details>
         <details><summary>Are you insured?</summary><p>Yes, £5m public liability with Chiswell. I can send the certificate to your venue.</p></details>
         <details><summary>How much space is needed?</summary><p>About 2m × 2m near a plug socket.</p></details>
-        <details><summary>Is it good for young children?</summary><p>Yes, it was made with kids' parties in mind.</p></details>
+        <details><summary>How much does photo booth hire cost?</summary><p>Standard is from £200 for 2.5 hours with digital sharing and an online gallery. Premium is from £280 for 4 hours and adds 60 square instant-style prints. Set-up, breakdown and travel within 50 miles of Stratford-upon-Avon are included. The final price depends on date, venue and extras.</p></details>
+        <details><summary>Is it good for young children?</summary><p>Yes, it was made with kids' parties in mind. I can stay with the pod to help little ones, there's a props box for silly faces, and grown-ups can squeeze in for family photos. Parents get every photo in the online gallery afterwards.</p></details>
+        <details><summary>Do you stay with the pod?</summary><p>Your choice, same price. Guests can use it on their own, or I stay and host it, helping with props, poses and the little ones.</p></details>
         <details><summary>How do guests get their photos?</summary><p>Straight away, by AirDrop or by scanning a QR code, and every photo also goes into your online gallery.</p></details>
         <details><summary>Can it be personalised?</summary><p>Yes. The ring light can glow red, green, blue or rainbow, and the photo layout can be designed around your event. Both packages include a custom start screen with your names, date and colours, or your own design.</p></details>
         <details><summary>Is the selfie pod a photo booth?</summary><p>Yes. It's a modern, open-style photo booth: guests take their own photos, strips and GIFs with studio lighting, then get them straight away. I cover Warwickshire, Gloucestershire and everywhere within about 50 miles of Stratford-upon-Avon.</p></details>
@@ -835,6 +882,12 @@
       </ul>
       <p>Photo booth and selfie pod hire across <strong>Warwickshire</strong>, <strong>Gloucestershire</strong>, Worcestershire, north Oxfordshire and the West Midlands.</p>
       <p>Not on the list? If you're within about 50 miles, <a href="#book">just ask</a>.</p>
+      <ul class="local-links">
+        <li><a href="https://photos.tinyinvites.org/photo-booth-hire-stratford-upon-avon.html">Photo booth hire in Stratford-upon-Avon</a></li>
+        <li><a href="https://photos.tinyinvites.org/photo-booth-hire-leamington-spa-warwick.html">Photo booth hire in Leamington Spa &amp; Warwick</a></li>
+        <li><a href="https://photos.tinyinvites.org/photo-booth-hire-cheltenham-gloucestershire.html">Photo booth hire in Cheltenham &amp; Gloucestershire</a></li>
+        <li><a href="https://photos.tinyinvites.org/kids-party-photo-booth-hire.html">Photo booth hire for kids' birthday parties</a></li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -855,6 +908,7 @@
       <a href="tel:+447925749815">Call 07925 749815</a>
     </div>
 
+    <span id="contact" style="display:block" aria-hidden="true"></span>
     <form id="enquiry" class="mini" action="https://formspree.io/f/maqvdkoj" method="POST" novalidate>
       <p class="mini-title">Rather not email? <span>Leave these three and I'll get back to you.</span></p>
       <input type="hidden" name="_subject" id="subjectField" value="Selfie Pod enquiry">
@@ -885,7 +939,9 @@
 </main>
 
 <footer>
-  <div class="wrap"><img class="foot-logo" src="img/brand-logo.jpg" alt="Tiny Invites Selfie Pod logo" loading="lazy" decoding="async">© <span id="yr"></span> Tiny Invites Selfie Pod · Stratford-upon-Avon, Warwickshire · Fully insured: £5m public liability (Chiswell) · <a href="https://tinyinvites.org/privacy.html">Privacy</a> · <a href="https://tinyinvites.org/terms.html">Terms</a> · <a href="#" data-ti-cookie-settings>Cookie settings</a></div>
+  <div class="wrap"><img class="foot-logo" src="img/brand-logo.jpg" alt="Tiny Invites Selfie Pod logo" loading="lazy" decoding="async">© <span id="yr">2026</span> Tiny Invites Selfie Pod · Stratford-upon-Avon, Warwickshire · Fully insured: £5m public liability (Chiswell) · <a href="https://tinyinvites.org/privacy.html">Privacy</a> · <a href="https://tinyinvites.org/terms.html">Terms</a> · <a href="#" data-ti-cookie-settings>Cookie settings</a>
+    <p class="foot-local"><a href="https://photos.tinyinvites.org/photo-booth-hire-stratford-upon-avon.html">Stratford-upon-Avon</a> · <a href="https://photos.tinyinvites.org/photo-booth-hire-leamington-spa-warwick.html">Leamington Spa &amp; Warwick</a> · <a href="https://photos.tinyinvites.org/photo-booth-hire-cheltenham-gloucestershire.html">Cheltenham &amp; Gloucestershire</a> · <a href="https://photos.tinyinvites.org/kids-party-photo-booth-hire.html">Kids' parties</a></p>
+  </div>
 </footer>
 
 <div class="mobile-cta" id="mobileCta">

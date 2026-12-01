@@ -42,7 +42,7 @@
 
   nav { position:relative; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:20px 40px; border-bottom:1px solid var(--gold-pale); background:var(--cream); }
   .logo { font-family:"Cormorant Garamond",serif; font-size:1.4rem; font-weight:400; color:var(--dark); text-decoration:none; display:flex; align-items:center; gap:10px; }
-  .logo img { height:34px; width:34px; border-radius:50%; object-fit:cover; }
+  .logo img { display:block; height:52px; width:auto; border-radius:9px; box-shadow:0 2px 10px rgba(42,34,24,.15); }
   .nav-links { display:flex; gap:24px; align-items:center; }
   .nav-links a { font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--mid); text-decoration:none; transition:color 0.2s; }
   .nav-links a:hover { color:var(--gold); }
@@ -174,7 +174,7 @@
   .photo-error { display:none; font-size:0.72rem; color:#9f1f1f; margin-top:5px; padding:6px 10px; background:#fef2f2; border-radius:6px; border-left:3px solid #e74c3c; }
 
   .other-section, .shop-section { background:var(--warm-white); }
-  .other-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:32px; }
+  .other-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:32px; }
   .other-card-tag { display:inline-block; background:var(--gold-pale); color:var(--dark); font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; padding:3px 9px; border-radius:20px; margin-bottom:10px; }
   .other-card ul.booth-points { list-style:none; padding:0; margin:0 0 16px; font-size:0.8rem; color:var(--mid); line-height:1.8; }
   .other-card ul.booth-points li::before { content:"✦ "; color:var(--gold); }
@@ -243,7 +243,7 @@
 
   footer { padding:32px 40px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--gold-pale); flex-wrap:wrap; gap:14px; }
   .footer-logo { font-family:"Cormorant Garamond",serif; font-size:1.2rem; color:var(--dark); display:flex; align-items:center; gap:8px; }
-  .footer-logo img { height:24px; width:24px; border-radius:50%; object-fit:cover; }
+  .footer-logo img { display:block; height:44px; width:auto; border-radius:8px; }
   .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
   .footer-links a { font-size:0.72rem; color:var(--soft); text-decoration:none; transition:color 0.2s; }
   .footer-links a:hover { color:var(--gold); }
@@ -322,6 +322,32 @@
     .other-grid { grid-template-columns:1fr; }
     footer { align-items:flex-start; flex-direction:column; }
   }
+  @media(max-width:600px) { .logo img { height:44px; } }
+  /* keep the footer logo clear of the floating "Found a bug?" button */
+  footer { padding-bottom:84px; }
+  /* ===== Selfie Pod band: a clear way in for people looking for the photo booth ===== */
+  section.pod-band { padding:4px 40px 48px; scroll-margin-top:16px; }
+  .hero-pod-link { display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:8px 16px; border:1px solid var(--gold-light); border-radius:999px; background:rgba(255,250,243,0.85); font-size:0.78rem; color:var(--dark); text-decoration:none; opacity:0; animation:fadeUp 1.25s 1s forwards; transition:border-color 0.2s; }
+  .hero-pod-link span { color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+  .hero-pod-link:hover { border-color:var(--gold); }
+  .pod-band-inner { max-width:960px; margin:0 auto; display:grid; grid-template-columns:minmax(220px,300px) 1fr; background:var(--dark); border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(42,34,24,.18); }
+  .pod-band-photo { display:block; overflow:hidden; background:#3a3024; }
+  .pod-band-photo img { display:block; width:100%; height:100%; min-height:300px; object-fit:cover; object-position:50% 45%; transition:transform .6s ease; }
+  .pod-band-photo:hover img { transform:scale(1.04); }
+  .pod-band-text { padding:34px 44px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  .pod-band-eyebrow { font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); margin-bottom:10px; }
+  .pod-band h2 { color:var(--warm-white); font-size:clamp(1.8rem,3.2vw,2.4rem); margin-bottom:10px; }
+  .pod-band h2 em { color:var(--gold-light); }
+  .pod-band p { color:rgba(247,242,233,0.82); font-size:0.95rem; line-height:1.65; max-width:470px; margin:0 0 20px; }
+  .pod-band-btns { display:flex; flex-wrap:wrap; align-items:center; gap:18px 22px; }
+  .pod-band-btn { display:inline-flex; align-items:center; gap:8px; background:var(--gold-light); color:var(--dark) !important; padding:12px 22px; border-radius:2px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:500; text-decoration:none; transition:background 0.2s; }
+  .pod-band-btn:hover { background:var(--warm-white); }
+  .pod-band-link { color:var(--cream) !important; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:underline; text-decoration-color:rgba(214,196,160,0.55); text-underline-offset:5px; }
+  .pod-band-link:hover { color:var(--gold-light) !important; }
+  @media(min-width:601px) { .nav-links a.nav-pod { border:1px solid var(--gold-light); border-radius:999px; padding:7px 14px; color:var(--dark); background:var(--warm-white); } .nav-links a.nav-pod:hover { border-color:var(--gold); color:var(--gold); } }
+  @media(max-width:600px) { .nav-links a.nav-pod { color:var(--gold); font-weight:500; } }
+  @media(max-width:760px) { .pod-band-inner { grid-template-columns:1fr; } .pod-band-photo img { min-height:0; height:250px; object-position:50% 6%; } .pod-band-text { padding:22px 20px 24px; } }
+  @media(max-width:600px) { section.pod-band { padding:0 16px 32px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -332,7 +358,7 @@
       "@id": "https://tinyinvites.org/#organization",
       "name": "Tiny Invites",
       "url": "https://tinyinvites.org/",
-      "logo": "https://tinyinvites.org/logo.png",
+      "logo": "https://tinyinvites.org/tiny-invites-logo.jpg",
       "description": "Free tools to find party venues, create personalised kids' party invitations with QR codes, track RSVPs and organise your whole party in one place."
     },
     {
@@ -411,14 +437,14 @@
 <body>
 <a href="#contact" class="bug-report-btn" aria-label="Found a bug? Let us know — opens the contact form">🐞 Found a bug? Let us know</a>
 <nav>
-  <a href="/" class="logo"><img src="logo.png" alt="Tiny Invites logo" onerror="this.style.display='none'">Tiny Invites</a>
+  <a href="/" class="logo"><img src="/tiny-invites-logo.jpg" alt="Tiny Invites" width="743" height="620" onerror="this.replaceWith(document.createTextNode('Tiny Invites'))"></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">☰</button>
   <div class="nav-links" id="primary-nav">
     <a href="#how-it-works">How it works</a>
     <a href="#create">Create Invite</a>
     <a href="/designs.html">Designs</a>
     <a href="/partyfinder.html">Party Finder</a>
-    <a href="https://photos.tinyinvites.org">Photo Booth</a>
+    <a href="https://photos.tinyinvites.org/?utm_source=tinyinvites&amp;utm_medium=home_nav" class="nav-pod">📸 Selfie Pod</a>
     <a href="#shop">Shop</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
@@ -443,6 +469,7 @@
         <span style="font-size:0.72rem;color:var(--mid);display:flex;align-items:center;gap:6px;">✓ Free forever</span>
         <span style="font-size:0.72rem;color:var(--mid);display:flex;align-items:center;gap:6px;">✓ No app needed</span>
       </div>
+      <a href="#selfie-pod" class="hero-pod-link">📸 Here for the Selfie Pod? <span>See it below ↓</span></a>
     </div>
     <!-- Animated invite-screenshot collage -->
     <div class="hero-collage" aria-hidden="true">
@@ -464,6 +491,23 @@
         <div class="hc-slide"><img src="images/IMG_5986.jpg" alt="Daisy's party invite"></div>        
         <div class="hc-slide"><img src="images/IMG_5978.jpg" alt="Daisy's party invite"></div>      
         <div class="hc-slide"><img src="images/IMG_5979.jpg" alt="Daisy's party invite"></div>      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Selfie Pod: a clear way in for people looking for the photo booth -->
+<section class="pod-band" id="selfie-pod" aria-labelledby="pod-band-title">
+  <span id="photo-booth" aria-hidden="true"></span>
+  <div class="pod-band-inner">
+    <a class="pod-band-photo" href="https://photos.tinyinvites.org/?utm_source=tinyinvites&amp;utm_medium=home_banner" tabindex="-1" aria-hidden="true"><img src="/img/standard-pod.jpg" alt="" width="900" height="1125" decoding="async"></a>
+    <div class="pod-band-text">
+      <div class="pod-band-eyebrow">📸 Selfie Pod hire · Stratford-upon-Avon + 50 miles</div>
+      <h2 id="pod-band-title">Looking for the <em>Selfie Pod?</em></h2>
+      <p>Our selfie photo booth for kids' parties, weddings and celebrations. Guests take their own photos and you get every one in an online gallery.</p>
+      <div class="pod-band-btns">
+        <a class="pod-band-btn" href="https://photos.tinyinvites.org/?utm_source=tinyinvites&amp;utm_medium=home_banner">See the Selfie Pod →</a>
+        <a class="pod-band-link" href="https://photos.tinyinvites.org/?utm_source=tinyinvites&amp;utm_medium=home_banner#book">Check my date</a>
+      </div>
     </div>
   </div>
 </section>
@@ -607,11 +651,10 @@
   <div style="max-width:1280px;margin:0 auto;">
     <p class="section-label">More party essentials</p>
     <h2>Everything else <em>your party needs</em></h2>
-    <p class="section-sub" style="max-width:none;">Everything else your party needs: designs, printing, decorations, supplies and a selfie photo booth, all in one place.</p>
+    <p class="section-sub" style="max-width:none;">Everything else your party needs: designs, printing, decorations and supplies, all in one place.</p>
     <div class="other-grid">
       <div class="other-card"><span class="other-card-num">01</span><p class="other-card-title">Pick a Design &amp; Print</p><p>Choose from free ready-made invitation designs or generate a unique one with our AI prompt. Then order professionally printed cards.</p><div style="display:flex;flex-direction:column;gap:8px;"><a href="/designs.html">Browse invitation designs →</a><a href="/designs.html#print" style="background:transparent;color:var(--dark);border:1px solid var(--gold-light);">Browse print services →</a></div></div>
       <div class="other-card"><span class="other-card-num">02</span><p class="other-card-title">Browse the Party Shop</p><p>Balloons, tableware, decorations, and gifts, hand-picked across every theme: jungle, unicorn, superhero, princess, dinosaur and more.</p><a href="/shop.html">Browse party supplies →</a></div>
-      <div class="other-card" id="photo-booth"><span class="other-card-num">03</span><span class="other-card-tag">📍 Stratford-upon-Avon + 50 miles</span><p class="other-card-title">Hire a Selfie Photo Booth</p><p>An iPad selfie booth with a ring light that guests use themselves, so you get a photo of everyone who came and can actually enjoy the party. Great for kids' birthdays, weddings and celebrations.</p><ul class="booth-points"><li>2.5-hour hire from £200</li><li>Set-up, backdrop &amp; digital gallery included</li><li>Instant prints · balloon arch on request</li><li>£5m public liability insurance</li></ul><div style="display:flex;flex-direction:column;gap:8px;"><a href="https://photos.tinyinvites.org">See the photo booth →</a><a href="https://photos.tinyinvites.org/#contact" style="background:transparent;color:var(--dark);border:1px solid var(--gold-light);">Check my date →</a></div></div>
     </div>
   </div>
 </section>
@@ -771,8 +814,8 @@
 </section>
 
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="Tiny Invites logo" onerror="this.style.display='none'">Tiny Invites</div>
-  <div class="footer-links"><a href="/partyfinder.html">Party Finder</a><a href="#create">Create Invite</a><a href="/designs.html">Designs</a><a href="/designs.html#print">Print Services</a><a href="#shop">Party Shop</a><a href="https://photos.tinyinvites.org">Photo Booth Hire</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="https://instagram.com/tiny_invites" target="_blank" rel="noopener">Instagram</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  <div class="footer-logo"><img src="/tiny-invites-logo.jpg" alt="Tiny Invites" width="743" height="620" loading="lazy" onerror="this.replaceWith(document.createTextNode('Tiny Invites'))"></div>
+  <div class="footer-links"><a href="/partyfinder.html">Party Finder</a><a href="#create">Create Invite</a><a href="/designs.html">Designs</a><a href="/designs.html#print">Print Services</a><a href="#shop">Party Shop</a><a href="https://photos.tinyinvites.org">Selfie Pod Hire</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="https://instagram.com/tiny_invites" target="_blank" rel="noopener">Instagram</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
   <p class="footer-copy">Everything for the perfect children's party. Free, always.</p>
 </footer>
 

@@ -6,3 +6,4 @@ Disallow: /api/
 Disallow: /*?*utm_
 
 Sitemap: https://tinyinvites.org/sitemap.xml
+Sitemap: https://photos.tinyinvites.org/sitemap-photos.xml

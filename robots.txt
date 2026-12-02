@@ -1,9 +1,30 @@
+# Tiny Invites: tinyinvites.org and photos.tinyinvites.org share this file.
+
+# All crawlers, including Google and GPTBot
 User-agent: *
 Allow: /
-
 # Keep API JSON and UTM-tagged duplicates out of the index
 Disallow: /api/
 Disallow: /*?*utm_
+# The selfie pod's live event app is not a public page
+Disallow: /pod/
+Disallow: /pod.html
+
+# AI search and answer engines, plus Bing (which ChatGPT search draws on).
+# Named here so they are always welcome. A crawler named in a group ignores
+# the "*" group above, so the same rules are repeated.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+Disallow: /*?*utm_
+Disallow: /pod/
+Disallow: /pod.html
 
 Sitemap: https://tinyinvites.org/sitemap.xml
 Sitemap: https://photos.tinyinvites.org/sitemap-photos.xml

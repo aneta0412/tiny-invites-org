@@ -36,6 +36,10 @@
  "name": "Photo booth hire in Stratford-upon-Avon",
  "serviceType": "Photo booth hire",
  "url": "https://photos.tinyinvites.org/photo-booth-hire-stratford-upon-avon.html",
+ "isRelatedTo": {
+  "@id": "https://photos.tinyinvites.org/#service"
+ },
+ "mainEntityOfPage": "https://photos.tinyinvites.org/photo-booth-hire-stratford-upon-avon.html",
  "description": "Photo booth and selfie pod hire in Stratford-upon-Avon from a local, insured host. Instant sharing, an online gallery and optional prints. From £200.",
  "provider": {
   "@type": "LocalBusiness",
@@ -48,6 +52,7 @@
    "@type": "PostalAddress",
    "addressLocality": "Stratford-upon-Avon",
    "addressRegion": "Warwickshire",
+   "postalCode": "CV37",
    "addressCountry": "GB"
   }
  },
@@ -135,7 +140,7 @@
    "name": "How far ahead should I book?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "As soon as you know your date. Send me your date and venue, I'll reply with availability and a price, usually the same day, and a small deposit holds the date."
+    "text": "As soon as you know your date. Check it on the booking form and you'll see straight away if it's free. You'll get your quote, usually the same day, and a small deposit holds the date."
    }
   },
   {
@@ -202,7 +207,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:v
 .price-tag{position:absolute;right:-14px;top:-14px;width:110px;height:110px;border-radius:50%;background:var(--pop);color:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transform:rotate(10deg);box-shadow:0 12px 26px rgba(255,79,139,.4)}
 .price-tag small{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
 .price-tag strong{font-family:var(--display);font-weight:400;font-size:2.3rem;margin:3px 0 2px}
-@media (max-width:880px){.hero .grid{grid-template-columns:1fr}.pol{max-width:320px}.price-tag{right:-6px;top:-16px;width:92px;height:92px}.price-tag strong{font-size:1.9rem}}
+@media (max-width:880px){.hero .grid{grid-template-columns:1fr}.pol{max-width:320px}.price-tag{right:4px;top:-16px;width:92px;height:92px}.price-tag strong{font-size:1.9rem}}
 .points{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
 .point{background:rgba(27,23,21,.92);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px}
 .point h3{font-size:1.6rem;letter-spacing:.03em;margin-bottom:8px}
@@ -231,12 +236,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:v
 .venues{background:rgba(27,23,21,.92);border:1px solid var(--line);border-radius:22px;padding:28px}
 .venues h3{font-size:1.7rem;margin:10px 0 10px}
 .venues ul{list-style:none;margin:16px 0}
-.venues li{border-top:1px dashed var(--line);padding:10px 0}
-.venues li a{color:var(--on);text-decoration:none;font-weight:600}
+.venues li{border-top:1px dashed var(--line);padding:6px 0}
+.venues li a{display:inline-block;padding:4px 0;color:var(--on);text-decoration:none;font-weight:600}
 .venues li a:hover{color:var(--gold)}
 .venues li span{display:block;font-size:.82rem;color:var(--on-muted)}
 .venues .note{font-size:.86rem;color:var(--on-muted)}
-.venues .more{color:var(--gold);font-weight:700;font-size:.9rem}
+.venues .more{display:inline-block;padding:6px 0;color:var(--gold);font-weight:700;font-size:.9rem}
 @media (max-width:860px){.area{grid-template-columns:1fr}}
 .faq-list{max-width:780px;margin:30px auto 0;text-align:left}
 .faq details{border-top:1px solid var(--line)}
@@ -287,10 +292,10 @@ footer a{color:var(--on)}
         <p class="hero-sub">Your local selfie pod, based right here in town.</p>
         <p class="lead">I&#x27;m Aneta, and the Tiny Invites Selfie Pod lives in Stratford-upon-Avon. Book it for a birthday, wedding, christening or work Christmas party in and around town, and every guest gets their photos on their phone in seconds.</p>
         <div class="ctas">
-          <a class="btn btn-pop" href="mailto:hello@tinyinvites.org?subject=Selfie%20Pod%20-%20I%20want%20the%20experience%21%20%28Stratford-upon-Avon%29&amp;body=Hi%20Aneta%21%0D%0A%0D%0AWe%27d%20love%20the%20Selfie%20Pod%20at%20our%20party%20in%20Stratford-upon-Avon.%0D%0A%0D%0ADate%3A%20%0D%0AWhere%3A%20%0D%0A%0D%0AThanks%21">I want the experience <span aria-hidden="true">→</span></a>
+          <a class="btn btn-pop" href="https://photos.tinyinvites.org/#contact">I want the experience <span aria-hidden="true">→</span></a>
           <a class="btn btn-line" href="#packages">See packages</a>
         </div>
-        <p class="micro">One click opens your email. Replies usually the same day.</p>
+        <p class="micro">Pick your date and see straight away if it's free.</p>
       </div>
       <figure class="pol"><img src="/img/hero.jpg" alt="Aneta, the owner, with three children in front of a sequin backdrop and balloon garland at a birthday party" fetchpriority="high"><figcaption>hello, Stratford!</figcaption>
         <div class="price-tag" aria-hidden="true"><small>From</small><strong>£200</strong><small>2.5 hours</small></div></figure>
@@ -359,7 +364,7 @@ footer a{color:var(--on)}
     <div class="faq-list">
       <details><summary>Do you charge for travel in Stratford-upon-Avon?</summary><p>No. Delivery, set-up and breakdown are included anywhere in Stratford-upon-Avon and within about 50 miles of it.</p></details>
       <details><summary>Which venues can you set up in?</summary><p>Anywhere with about 2m × 2m of floor space and a plug socket: village and church halls, hotel function rooms, pubs, marquees and homes. Some soft play and trampoline venues have their own rules about outside suppliers, so check with your venue first. I can send them my insurance certificate.</p></details>
-      <details><summary>How far ahead should I book?</summary><p>As soon as you know your date. Send me your date and venue, I&#x27;ll reply with availability and a price, usually the same day, and a small deposit holds the date.</p></details>
+      <details><summary>How far ahead should I book?</summary><p>As soon as you know your date. Check it on the booking form and you&#x27;ll see straight away if it&#x27;s free. You&#x27;ll get your quote, usually the same day, and a small deposit holds the date.</p></details>
       <details><summary>Can I try the pod before booking?</summary><p>Yes. There&#x27;s a 20-second demo on the main page that you can try with your own camera. Nothing is saved.</p></details>
     </div>
   </div>
@@ -369,14 +374,15 @@ footer a{color:var(--on)}
   <div class="wrap">
     <span class="kicker">Book the pod</span>
     <h2 class="h-xl">Want the <span class="gold">experience?</span></h2>
-    <p class="lead">Email me your date and venue and I'll reply with availability and a price, usually the same day.</p>
+    <p class="lead">Pick your date and see straight away if it's free. You'll get an email confirming it, and your quote, usually the same day.</p>
     <div class="ctas">
-      <a class="btn btn-pop" href="mailto:hello@tinyinvites.org?subject=Selfie%20Pod%20-%20I%20want%20the%20experience%21%20%28Stratford-upon-Avon%29&amp;body=Hi%20Aneta%21%0D%0A%0D%0AWe%27d%20love%20the%20Selfie%20Pod%20at%20our%20party%20in%20Stratford-upon-Avon.%0D%0A%0D%0ADate%3A%20%0D%0AWhere%3A%20%0D%0A%0D%0AThanks%21">I want the experience <span aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="https://photos.tinyinvites.org/#contact">Check my date</a>
+      <a class="btn btn-pop" href="https://photos.tinyinvites.org/#contact">Check my date <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="#packages">See packages</a>
     </div>
     <div class="alt-ways">
       <a href="sms:+447925749815">Text me</a>
       <a href="tel:+447925749815">Call 07925 749815</a>
+      <a href="mailto:hello@tinyinvites.org">Email me</a>
     </div>
   </div>
 </section>
@@ -392,7 +398,7 @@ footer a{color:var(--on)}
 <footer>
   <div class="wrap">
     <p class="foot-local">Photo booth hire in: <a href="https://photos.tinyinvites.org/photo-booth-hire-stratford-upon-avon.html" aria-current="page">Stratford-upon-Avon</a> · <a href="https://photos.tinyinvites.org/photo-booth-hire-leamington-spa-warwick.html">Leamington Spa &amp; Warwick</a> · <a href="https://photos.tinyinvites.org/photo-booth-hire-cheltenham-gloucestershire.html">Cheltenham &amp; Gloucestershire</a> · <a href="https://photos.tinyinvites.org/kids-party-photo-booth-hire.html">Kids&#x27; parties</a></p>
-    © 2026 Tiny Invites Selfie Pod · Stratford-upon-Avon, Warwickshire · <a href="https://photos.tinyinvites.org/">Selfie Pod home</a> · <a href="https://tinyinvites.org/privacy.html">Privacy</a> · <a href="https://tinyinvites.org/terms.html">Terms</a> · <a href="#" data-ti-cookie-settings>Cookie settings</a>
+    © 2026 Tiny Invites Selfie Pod · Photo booth &amp; selfie pod hire · Stratford-upon-Avon, Warwickshire · <a href="tel:+447925749815">07925&nbsp;749815</a> · <a href="mailto:hello@tinyinvites.org">hello@tinyinvites.org</a> · <a href="https://photos.tinyinvites.org/">Selfie Pod home</a> · <a href="https://tinyinvites.org/privacy.html">Privacy</a> · <a href="https://tinyinvites.org/terms.html">Terms</a> · <a href="#" data-ti-cookie-settings>Cookie settings</a>
   </div>
 </footer>
 <!-- Cookie banner: Google Analytics only loads after "Go on then". Same consent cookie as the other Tiny Invites pages; this page uses a smaller banner. -->

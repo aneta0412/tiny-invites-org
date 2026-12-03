@@ -54,6 +54,8 @@
   body[data-theme="night"] .paper::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:.55;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .78 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   body[data-theme="night"] .paper > * { position:relative; z-index:1; }
+  body[data-theme="night"] .paper > .back { position:absolute; z-index:3; }
+  .back { z-index:3; }
   .title { font-family:var(--fh); font-weight:400; font-size:5.6vmin; line-height:1.15; letter-spacing:.07em; text-indent:.07em;
     text-transform:uppercase; color:var(--ink); }
   .lede { font-size:2vmin; font-weight:300; color:var(--muted); margin-top:2vmin; max-width:54vmin; line-height:1.5; }
@@ -228,7 +230,7 @@
   #settings .foot { display:flex; justify-content:space-between; align-items:center; margin-top:28px; gap:12px; flex-wrap:wrap; }
   #settings .foot .btn { font-size:17px; padding:13px 34px; }
 
-  #toast { position:absolute; left:50%; bottom:6vmin; transform:translate(-50%, 2vmin); background:var(--ink); color:var(--paper); font-size:2.3vmin; padding:1.6vmin 3.6vmin; border-radius:999px; opacity:0; transition:.3s; z-index:80; pointer-events:none; white-space:nowrap; }
+  #toast { position:absolute; left:50%; bottom:6vmin; transform:translate(-50%, 2vmin); background:var(--ink); color:var(--paper); font-size:2.3vmin; padding:1.6vmin 3.6vmin; border-radius:999px; opacity:0; transition:.3s; z-index:90; pointer-events:none; max-width:88vw; text-align:center; line-height:1.4; }
   #toast.on { opacity:1; transform:translate(-50%, 0); }
   #err { position:absolute; top:3vmin; left:0; right:0; text-align:center; color:#fff; font-size:2.3vmin; z-index:90; padding:0 5vmin; pointer-events:none; }
   #err:not(:empty) { background:#8c2f2f; padding:1.6vmin 5vmin; }
@@ -361,8 +363,8 @@
   @media (orientation:landscape) { .lookwrap { flex-direction:row; gap:5vmin; } }
   #lkBig { width:58vmin; aspect-ratio:1; background:var(--card); box-shadow:0 .3vmin .8vmin rgba(60,45,25,.14), 0 2.4vmin 5vmin rgba(60,45,25,.18); display:block; object-fit:contain; }
   @media (orientation:landscape) { #lkBig { width:66vmin; } }
-  #lkTiles { display:grid; grid-template-columns:repeat(7, 1fr); gap:1.4vmin; width:90vmin; }
-  @media (orientation:landscape) { #lkTiles { grid-template-columns:repeat(3, 1fr); width:50vmin; gap:1.8vmin; } }
+  #lkTiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.6vmin; width:64vmin; }
+  @media (orientation:landscape) { #lkTiles { grid-template-columns:repeat(4, 1fr); width:56vmin; gap:1.6vmin; } }
   .lk { display:flex; flex-direction:column; align-items:center; gap:.9vmin; padding:0; }
   .lk span.im { width:100%; aspect-ratio:1; border-radius:.8vmin; overflow:hidden; background:var(--soft); outline:1px solid var(--soft); transition:outline-color .15s, transform .15s; display:block; }
   .lk img { width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity .3s; }
@@ -380,6 +382,8 @@
   #shSet img { height:34vmin; width:auto; display:block; background:#fff; box-shadow:0 .3vmin .8vmin rgba(60,45,25,.14), 0 2.4vmin 5vmin rgba(60,45,25,.18); }
   #shSet figure:nth-child(1) img { transform:rotate(-1.4deg); } #shSet figure:nth-child(3) img { transform:rotate(1.2deg); }
   @media (orientation:landscape) { #shSet img { height:42vmin; } }
+  #shSet.many img { height:26vmin; }
+  @media (orientation:landscape) { #shSet.many img { height:34vmin; } }
   #shSet figcaption { font-family:var(--fd); font-style:italic; font-size:2.6vmin; color:var(--muted); }
   .opts { display:flex; gap:2.6vmin; }
   @media (orientation:landscape) { .opts { flex-direction:column; } }
@@ -455,6 +459,10 @@
   #attract.poster .wallbtn { margin-top:2vmin; position:relative; z-index:2; }
   #attract.poster #galCard { z-index:2; }
   body.rest .startpill { animation:none; }
+  #sleep { position:absolute; inset:0; z-index:85; display:none; flex-direction:column; align-items:center; justify-content:center; gap:2vmin; background:#000; color:rgba(255,250,240,.32); text-align:center; }
+  #sleep.on { display:flex; }
+  #sleep .zz { font-family:var(--fd); font-style:italic; font-size:4.4vmin; }
+  #sleepS { font-size:1.8vmin; letter-spacing:.06em; max-width:70vmin; line-height:1.5; }
   body.rest #rec0, body.rest #rec1 { transition:none; }
 </style>
 </head>
@@ -542,15 +550,16 @@
         <figure><img id="sh0" alt="Animated Polaroid"><figcaption>Animated Polaroid</figcaption></figure>
         <figure><img id="sh1" alt="Photo strip"><figcaption>Photo strip</figcaption></figure>
         <figure><img id="sh2" alt="Square print"><figcaption>Square print</figcaption></figure>
+        <figure><img id="sh3" alt="Your photo"><figcaption>Your photo</figcaption></figure>
       </div>
       <div class="opts">
         <button class="opt" id="optAir" type="button">
           <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="4"/><path d="M15.5 32.5a12 12 0 1 1 17 0"/><path d="M10 38a19.5 19.5 0 1 1 28 0"/></svg>
-          <span><b>AirDrop</b><small>or Bluetooth, all three to your phone</small></span>
+          <span><b>AirDrop</b><small>or Bluetooth, all of them to your phone</small></span>
         </button>
         <button class="opt" id="optQR" type="button">
           <svg viewBox="0 0 48 48"><rect x="8" y="8" width="12" height="12" rx="1"/><rect x="28" y="8" width="12" height="12" rx="1"/><rect x="8" y="28" width="12" height="12" rx="1"/><path d="M28 28h5v5h-5zM35 35h5v5h-5zM28 38v2M38 28h2"/></svg>
-          <span><b>QR code</b><small>one code for all three</small></span>
+          <span><b>QR code</b><small>one code for all of them</small></span>
         </button>
         <button class="opt" id="optMail" type="button">
           <svg viewBox="0 0 48 48"><rect x="7" y="12" width="34" height="24" rx="2"/><path d="M8 14l16 12 16-12"/></svg>
@@ -675,7 +684,7 @@
       <div class="row"><label>Mirror the picture</label><div class="toggle" data-k="mirror"></div></div>
       <div class="row"><label>Picture shape<small>Fixed, so every keepsake looks the same at every event. Tall is the iPad's own camera with the iPad standing upright. On any other camera the picture is trimmed to this shape.</small></label>
         <select data-k="shot"><option value="tall">Tall (iPad upright)</option><option value="wide">Wide (iPad on its side)</option></select></div>
-      <div class="row"><label>Rest the camera between guests<small>Saves battery on a long night. After two quiet minutes the camera switches off; the first touch wakes it, and the greeting covers the moment it takes.</small></label><div class="toggle" data-k="nap"></div></div>
+      <div class="row"><label>Rest the camera between guests<small>Saves battery on a long night. After five quiet minutes the camera switches off and the screen goes dark. The first touch wakes it and shows whether every photo has reached the online gallery. Photos are never lost while it rests.</small></label><div class="toggle" data-k="nap"></div></div>
 
       <h3>The print</h3>
       <div class="row"><label>Frame colour<small>The border around the square print</small></label>
@@ -699,8 +708,8 @@
       <div id="galTest"></div>
       <div class="row"><label>Online gallery<small>Guests scan a code on the start screen to see every photo. Guest book notes stay private.</small></label><div class="toggle" data-k="gallery"></div></div>
       <div class="row"><label>Show the internet badge<small>Online or Offline, at the top of the start and share screens</small></label><div class="toggle" data-k="netBadge"></div></div>
-      <div class="row"><label>What goes to the online gallery<small>All three keepsakes from every guest, or just one each for a smaller gallery. All three always go to the guest and stay on the iPad.</small></label>
-        <select data-k="xgal"><option value="all">All three</option><option value="polaroid">Animated Polaroid</option><option value="square">Square print</option><option value="strip">Photo strip</option></select></div>
+      <div class="row"><label>What goes to the online gallery<small>The Polaroid, strip and square print from every guest, or just one each for a smaller gallery. The guest's own photo never goes online, and everything always goes to the guest and stays on the iPad.</small></label>
+        <select data-k="xgal"><option value="all">All keepsakes</option><option value="polaroid">Animated Polaroid</option><option value="square">Square print</option><option value="strip">Photo strip</option></select></div>
       <div class="row"><label>Gallery name<small>Use a new name for each event</small></label><input type="text" data-k="event" placeholder="emma-and-james" autocapitalize="off" autocorrect="off"></div>
       <div id="galLink"></div>
       <div id="netState"></div>
@@ -726,7 +735,7 @@
       <div id="galHint">Newest first. Shared with the full booth on this iPad. Tap a photo to send it, show its code, or delete it.</div>
       <div id="gallery"></div>
 
-      <div id="ver">Quick booth version 7 &middot; pod &middot; 2 December 2026</div>
+      <div id="ver">Quick booth version 9 &middot; pod &middot; 3 December 2026</div>
 
       <div class="foot">
         <a class="btn line" href="index.html" style="text-decoration:none">Switch to the full booth</a>
@@ -737,6 +746,7 @@
     </div>
   </div>
 
+  <div id="sleep"><div class="zz">Touch to wake the booth</div><div id="sleepS"></div></div>
   <button id="rescue" type="button">Try the camera again</button>
   <div id="toast"></div>
   <div id="err"></div>
@@ -797,18 +807,19 @@
     noir:  { paper:'#141214', card:'#1d1a1c', ink:'#f1e8d6', gold:'#c9ac74', soft:'#6f5f41', muted:'#9c917e' },
     night: { paper:'#121010', card:'#1f1a17', ink:'#f4ece0', gold:'#e3bd78', soft:'#3a3128', muted:'#b9ab9a' }
   };
-  // a cartoon, two flattering looks, a vintage, black and white, and two fun ones
+  // the photo as taken, two flattering looks, a vintage, black and white, and three fun ones
   const FILTERS = {
     editorial:{ b:1.02, c:1.00, s:0.94, warm:0.02, bloom:0.12, vig:0.14, lift:0.035, sc:0.38, sh:[-4,2,9], hi:[8,4,-5] },
     portra:  { b:1.05, c:1.00, s:1.00, warm:0.05, bloom:0.16, vig:0.10, lift:0.050, sc:0.22, sh:[2,5,3], hi:[9,3,-7] },
     vintage: { b:1.04, c:0.92, s:0.80, warm:0.07, bloom:0.14, vig:0.26, lift:0.075, sc:0.18, sh:[10,4,-6], hi:[10,6,-12] },
     bw:      { b:1.05, c:1.12, s:0.00, warm:0.00, bloom:0.14, vig:0.20, lift:0.02, sc:0.25 },
-    cartoon: { cartoon:true },
-    comic:   { comic:true, vig:0.06 },
+    none:    { none:true },
+    cartoon: { cartoon:true, mix:0.55 },
+    comic:   { comic:true, mix:0.5, vig:0.04 },
     art:     { pop:true, vig:0.08 }
   };
-  const LOOKS = ['cartoon', 'editorial', 'portra', 'vintage', 'bw', 'comic', 'art'];
-  const LABELS = { cartoon:'Cartoon', editorial:'Editorial', portra:'Film glow', vintage:'Vintage', bw:'Black & white', comic:'Comic', art:'Photo art' };
+  const LOOKS = ['none', 'editorial', 'portra', 'vintage', 'bw', 'cartoon', 'comic', 'art'];   // top row natural, bottom row fun
+  const LABELS = { none:'No filter', cartoon:'Cartoon', editorial:'Editorial', portra:'Film glow', vintage:'Vintage', bw:'Black & white', comic:'Comic', art:'Photo art' };
   const TAGS = {
     wedding:'a keepsake from a beautiful day',
     birthday:'smile — your photos are ready in seconds',
@@ -988,6 +999,7 @@
   let camErr = '', camId = '', lastCamTry = 0, camRestarting = false, net = navigator.onLine ? 'good' : 'off', fgUploads = 0, pumping = false;   // the one keepsake per guest that goes to the online gallery
   let bookPick = 0;              // which of the guest's photos goes in the guest book
   const meta = new Map();      // keepsake -> what Cloudinary said about it (for the QR page)
+  const kind = new WeakMap();  // keepsake -> polaroid, strip, square or single (the guest's own photo)
   const lookCache = new Map();
   let db = null, stream = null, gifWorkerURL = null;
   let napping = false, lastTouch = Date.now();   // the camera rests between guests, so the iPad lasts the night
@@ -1214,7 +1226,7 @@
       }
     }
     let Ed = E;
-    if (Math.min(W, H) >= 600) {
+    if (false) {
       Ed = new Float32Array(n);
       for (let y = 0; y < H; y++) {
         const y0 = y > 0 ? y - 1 : 0, y1 = y < H - 1 ? y + 1 : y;
@@ -1274,8 +1286,14 @@
 
   function vignette(o, W, H, v) { const g = o.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.78); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + v + ')'); o.fillStyle = g; o.fillRect(0, 0, W, H); }
   function applyLook(o, W, H, f) {
-    if (f.cartoon) { cartoonInk(o, W, H); return; }
-    if (f.comic) { comicInk(o, W, H); if (f.vig) vignette(o, W, H, f.vig); return; }
+    if (f.none) return;
+    if (f.cartoon || f.comic) {
+      // a light touch: the drawn version is laid over the real photo, so faces still look like the guests
+      const before = f.mix && f.mix < 1 ? o.getImageData(0, 0, W, H).data : null;
+      if (f.cartoon) cartoonInk(o, W, H); else comicInk(o, W, H);
+      if (before) { const im = o.getImageData(0, 0, W, H), d = im.data, a = f.mix; for (let i = 0; i < d.length; i += 4) { d[i] = before[i] + (d[i] - before[i]) * a; d[i + 1] = before[i + 1] + (d[i + 1] - before[i + 1]) * a; d[i + 2] = before[i + 2] + (d[i + 2] - before[i + 2]) * a; } o.putImageData(im, 0, 0); }
+      if (f.vig) vignette(o, W, H, f.vig); return;
+    }
     if (f.pop) { popArt(o, W, H); if (f.vig) vignette(o, W, H, f.vig); return; }
     gradePixels(o, W, H, f);
     if (f.bloom > 0) {
@@ -1379,8 +1397,11 @@
     const g = $('#guide'), vw = video.videoWidth, vh = video.videoHeight; if (!vw) return;
     const sc = Math.min(innerWidth / vw, innerHeight / vh), w = vw * sc, h = vh * sc;
     g.style.width = w + 'px'; g.style.height = h + 'px'; g.style.left = (innerWidth - w) / 2 + 'px'; g.style.top = (innerHeight - h) / 2 + 'px';
+    // the picture itself gets exactly the same box: iPad Safari can draw a camera stream smaller than its box
+    // when left to object-fit, which showed guests a little picture in the middle of a big frame
+    video.style.inset = 'auto'; video.style.left = g.style.left; video.style.top = g.style.top; video.style.width = g.style.width; video.style.height = g.style.height; video.style.objectFit = 'fill';
   }
-  video.addEventListener('loadedmetadata', placeGuide); video.addEventListener('playing', placeGuide); window.addEventListener('resize', placeGuide);
+  video.addEventListener('loadedmetadata', placeGuide); video.addEventListener('playing', placeGuide); window.addEventListener('resize', placeGuide); window.addEventListener('orientationchange', () => setTimeout(placeGuide, 300)); video.addEventListener('resize', placeGuide);
   // every original photo, kept on the iPad the moment it is taken (its own store, so the galleries stay tidy)
   function rawOpen() { return new Promise(res => { try { const r = indexedDB.open('ti_raw', 1); r.onupgradeneeded = () => r.result.createObjectStore('raw', { autoIncrement:true }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
   function rawAdd(blob) { if (!rawDB) return; try { rawDB.transaction('raw', 'readwrite').objectStore('raw').add({ blob:blob, t:Date.now() }); } catch (e) {} }
@@ -1533,7 +1554,7 @@
     try {
       const T = fpal();
       for (const i of selected) { const im = await loadImg(six[i].url); imgs.push(looked(im, look, Math.min(im.width, 1200))); }
-      const square = await shotBlob(buildSquare(imgs, 1800), 'image/jpeg', 0.93);
+      const square = imgs.length === 4 ? await shotBlob(buildSquare(imgs, 1800), 'image/jpeg', 0.93) : null;   // the square print needs four favourites
       const pf = imgs.map(im => polaroid(im, T));
       // the strip: the first two favourites still, then one moving frame underneath (with two picked, those two)
       const stills = imgs.slice(0, 2), sf = imgs.slice(-2).map(im => stripFrame(stills, im, T));
@@ -1544,12 +1565,19 @@
         makeGIF(pf, 900, p => { pr[0] = p; tick(); }).catch(() => canvasBlob(pf[0], 'image/jpeg', 0.92)),
         makeGIF(sf, 900, p => { pr[1] = p; tick(); }).catch(() => canvasBlob(sf[0], 'image/jpeg', 0.92))
       ]);
-      outs = [pol, strip, square]; outURLs = outs.map(b => URL.createObjectURL(b));
-      if (cfg.xgal === 'all') outs.forEach(b => toGal.add(b)); else toGal.add(outs[{ polaroid:0, strip:1, square:2 }[cfg.xgal] || 0]); committed = false;
+      // the guest's own photo: their first favourite, full size in their look. Just for them, never the online gallery
+      msg('Making your keepsakes 100%');
+      const im0 = await loadImg(six[selected[0]].url), single = await shotBlob(looked(im0, look, Math.min(im0.width, 1600)), 'image/jpeg', 0.92);
+      kind.set(pol, 'polaroid'); kind.set(strip, 'strip'); if (square) kind.set(square, 'square'); kind.set(single, 'single');
+      outs = [pol, strip, square, single].filter(Boolean); outURLs = outs.map(b => URL.createObjectURL(b));
+      const gk = cfg.xgal === 'all' ? ['polaroid', 'strip', 'square'] : [square || cfg.xgal !== 'square' ? cfg.xgal : 'polaroid'];
+      outs.forEach(b => { if (gk.includes(kind.get(b))) toGal.add(b); }); committed = false;
       outs.forEach(b => { if (!toGal.has(b)) hideWall.add(b); keep(b, false); });
       // the private copies for the QR code start uploading now; the gallery one waits until the guest moves on
       if (cfg.cloud && preset1() && net === 'good') outs.forEach(b => { if (!toGal.has(b) || !galleryOn()) fgUpload(b).catch(() => {}); });
-      ['#sh0', '#sh1', '#sh2'].forEach((s, i) => { $(s).src = outURLs[i]; });
+      const byKind = k => outs.findIndex(b => kind.get(b) === k);
+      ['polaroid', 'strip', 'square', 'single'].forEach((k, i) => { const j = byKind(k), el = $('#sh' + i); el.parentNode.style.display = j < 0 ? 'none' : ''; if (j >= 0) el.src = outURLs[j]; });
+      $('#shSet').classList.toggle('many', outs.length > 3);
       showShare();
     } catch (e) { toast('That did not work. Try again.'); show('look'); }
     finally { imgs.forEach(drop); frames.forEach(drop); busy = false; }
@@ -1738,7 +1766,7 @@
     toast('Tap Mail, type your email address, then Send. It goes as soon as the iPad has signal.');
     shareBlobs(outs, base(), { title:'Your photos' + (cfg.names ? ' from ' + cfg.names : ''), text:'Your photos' + (cfg.names ? ' from ' + cfg.names : '') + (cfg.date ? ', ' + cfg.date : '') + '. ' + CREDIT + '.' });
   });
-  // one code for all three: a small page on the guest's phone with just their keepsakes
+  // one code for all of them: a small page on the guest's phone with just their keepsakes
   function setURL(list) {
     const s = list.map(m => [m.v, m.id, m.f, m.w, m.h].join('!')).join(',');
     return location.origin + location.pathname + '?g=set' + linkBits() + '&s=' + s;   // s is only letters, digits and - _ / ! , so it needs no escaping
@@ -1763,7 +1791,7 @@
       const list = set.map(b => meta.get(b)); if (list.some(m => !m)) throw new Error('no meta');
       card.innerHTML = ''; const box = document.createElement('div'); card.appendChild(box);
       if (!renderQR(box, setURL(list))) throw new Error('no qr');
-      const p = document.createElement('p'); p.textContent = 'Point your phone camera here to get all three'; card.appendChild(p); addClose(card);
+      const p = document.createElement('p'); p.textContent = 'Point your phone camera here to get all of them'; card.appendChild(p); addClose(card);
     } catch (e) {
       clearTimeout(limitT); if (gaveUp || outs !== set || over.hidden) return;
       await checkNet(); say(net === 'off' ? offline : net === 'weak' ? tooSlow : 'The code could not be made just now. Please use AirDrop.');
@@ -1776,7 +1804,8 @@
   function showShare() { $('#shSign').style.display = (cfg.guestbook && !signed) ? '' : 'none'; $('#qrOver').hidden = true; paintQR(); show('share'); }
   function showSaved(msg) {
     $('#svT').textContent = signed ? 'Thank you' : 'Saved to the gallery';
-    $('#svL').textContent = msg || ('Your three keepsakes are saved in the booth gallery' + (galleryOn() ? (cfg.xgal === 'all' ? ', and all three go to the online gallery:' : ', and your ' + ({ polaroid:'animated Polaroid', strip:'photo strip', square:'square print' }[cfg.xgal] || 'animated Polaroid') + ' goes to the online gallery:') + ' scan the code on the start screen to see every photo.' : '. Tap See the photos so far on the start screen any time.'));
+    const word = { polaroid:'animated Polaroid', strip:'photo strip', square:'square print' }[cfg.xgal] || 'animated Polaroid';
+    $('#svL').textContent = msg || ('Your keepsakes are saved in the booth gallery' + (galleryOn() ? (cfg.xgal === 'all' ? (outs.some(b => kind.get(b) === 'square') ? ', and your Polaroid, strip and square print go' : ', and your Polaroid and strip go') + ' to the online gallery (your own photo stays just yours):' : ', and your ' + word + ' goes to the online gallery:') + ' scan the code on the start screen to see every photo.' : '. Tap See the photos so far on the start screen any time.'));
     $('#qrOver').hidden = true; show('saved');
     // a glimpse of what everyone else has made, and the code to take the whole gallery home
     const others = sessionShots.filter(b => !books.has(b) && !hideWall.has(b)).slice(-5).reverse();
@@ -1814,7 +1843,7 @@
     if (!hasInk && !txt) { toast('Type a message or draw something first'); return; }
     $('#pmsg').textContent = 'Adding your note'; show('proc'); await sleep(40);
     try {
-      let img; const pi = selected[bookPick] != null ? selected[bookPick] : selected[0]; if (selected.length && six[pi]) img = looked(await loadImg(six[pi].url), look); else img = await loadImg(outURLs[2]);
+      let img; const pi = selected[bookPick] != null ? selected[bookPick] : selected[0]; if (selected.length && six[pi]) img = looked(await loadImg(six[pi].url), look); else img = await loadImg(outURLs[outURLs.length - 1]);
       const cardC = buildGuestCard(img, hasInk ? pad : null, txt); drop(img);
       const card = await shotBlob(cardC, 'image/jpeg', 0.92);
       keep(card, true); signed = true; showShare(); toast('Added to the guest book. Thank you!');
@@ -2023,8 +2052,8 @@
     const o = $('#optQR'), a = $('#optAir'); if (!o || !a) return;
     const on = !!(cfg.cloud && preset1()), ok = on && net === 'good';
     o.classList.toggle('na', !ok); a.classList.toggle('best', !ok);
-    o.querySelector('small').textContent = !on ? 'switched off on this booth' : net === 'good' ? 'one code for all three' : 'offline now: please use AirDrop';
-    a.querySelector('small').textContent = ok ? 'or Bluetooth, all three to your phone' : 'works without internet: all three to your phone';
+    o.querySelector('small').textContent = !on ? 'switched off on this booth' : net === 'good' ? 'one code for all of them' : 'offline now: please use AirDrop';
+    a.querySelector('small').textContent = ok ? 'or Bluetooth, all of them to your phone' : 'works without internet: all of them to your phone';
   }
   /* ---------- the secret internet test (tap the top left corner of the start screen three times) ---------- */
   const NT_KEY = 'ti_nettests';
@@ -2187,7 +2216,7 @@
      With nobody at the booth the camera is the biggest drain, and on the start screen it is not even
      shown. After a quiet spell it is switched off; the first touch switches it back on, and the
      greeting covers the second or so it takes. The screen stays on, so the booth still looks alive. */
-  const NAP_AFTER = 120000;
+  const NAP_AFTER = 300000;          // five quiet minutes on the start screen
   function napNow(force) {
     if (napping || camRestarting || !cfg.nap) return;
     if (!force && (busy || cur !== 'attract')) return;
@@ -2200,7 +2229,18 @@
     lastTouch = Date.now();
     if (napping && (cur === 'attract' || cur === null)) ensureCamera(true).then(paintDot);
   }
-  setInterval(() => { if (!napping && !busy && cur === 'attract' && !document.hidden && Date.now() - lastTouch > NAP_AFTER) napNow(); }, 5000);
+  function photoState() {
+    const n = sessionShots.filter(b => !books.has(b)).length, saved = n + (n === 1 ? ' keepsake' : ' keepsakes') + ' saved on this iPad';
+    if (!galleryOn()) return saved;
+    return saved + (pending.size ? ' · ' + pending.size + ' waiting to go to the online gallery' + (net === 'good' ? ', uploading now' : ', they go when the internet is back') : ' · all in the online gallery ✓');
+  }
+  function sleepScreen(on) { const z = $('#sleep'); if (on) { $('#sleepS').textContent = photoState(); z.classList.add('on'); } else if (z.classList.contains('on')) { z.classList.remove('on'); toast(photoState()); } }
+  setInterval(() => {
+    if (!napping && !busy && cur === 'attract' && !document.hidden && Date.now() - lastTouch > NAP_AFTER) { napNow(); if (napping) sleepScreen(true); }
+    if ($('#sleep').classList.contains('on')) $('#sleepS').textContent = photoState();
+  }, 5000);
+  // the first touch on the dark screen only wakes the booth; the next one starts
+  $('#sleep').addEventListener('click', e => { e.stopPropagation(); sleepScreen(false); show('attract'); });
   ['pointerdown', 'touchstart', 'keydown'].forEach(e => document.addEventListener(e, wakeUp, true));
 
   // keep the screen on, and when the iPad wakes up again, get the camera and the internet check going at once

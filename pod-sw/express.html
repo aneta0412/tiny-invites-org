@@ -1119,7 +1119,7 @@
     lastCamTry = Date.now();
     try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) {}
     stream = null;
-    const want = { width:{ ideal:2560 }, height:{ ideal:1920 } }, tries = [], id = deviceId || cfg.camId;
+    const want = { width:{ ideal:1920 }, height:{ ideal:1440 } }, tries = [], id = deviceId || cfg.camId;
     if (id) tries.push(Object.assign({ deviceId:{ exact:id } }, want));
     tries.push(Object.assign({ facingMode:'user' }, want), { facingMode:'user' }, true);
     let last = null;

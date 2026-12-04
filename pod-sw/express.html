@@ -383,7 +383,7 @@
   #shSet figure:nth-child(1) img { transform:rotate(-1.4deg); } #shSet figure:nth-child(3) img { transform:rotate(1.2deg); }
   @media (orientation:landscape) { #shSet img { height:42vmin; } }
   #shSet.many img { height:26vmin; }
-  @media (orientation:landscape) { #shSet.many img { height:34vmin; } }
+  @media (orientation:landscape) { #shSet.many img { height:29vmin; } }
   #shSet figcaption { font-family:var(--fd); font-style:italic; font-size:2.6vmin; color:var(--muted); }
   .opts { display:flex; gap:2.6vmin; }
   @media (orientation:landscape) { .opts { flex-direction:column; } }
@@ -459,6 +459,23 @@
   #attract.poster .wallbtn { margin-top:2vmin; position:relative; z-index:2; }
   #attract.poster #galCard { z-index:2; }
   body.rest .startpill { animation:none; }
+  #resume .lede { max-width:70vmin; }
+  #rsGrid { display:flex; gap:2vmin; justify-content:center; flex-wrap:wrap; margin-top:4vmin; }
+  #rsGrid img { height:20vmin; border-radius:.6vmin; display:block; box-shadow:0 .3vmin .8vmin rgba(60,45,25,.14), 0 2.4vmin 5vmin rgba(60,45,25,.18); }
+  #finish { z-index:40; justify-content:flex-start; overflow:auto; text-align:left; align-items:center; -webkit-overflow-scrolling:touch; }
+  #finish .inner { width:100%; max-width:640px; padding:7vmin 0 6vmin; }
+  #finish .lede { text-align:left; max-width:none; font-size:16px; }
+  #finish h3 { font-family:var(--fd); font-weight:500; font-style:italic; font-size:26px; color:var(--gold); margin:28px 0 6px; }
+  #finish .foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  #finish .foot .btn { font-size:17px; padding:13px 30px; }
+  #fnStatus { list-style:none; margin:14px 0 4px; }
+  #fnStatus li { display:flex; gap:10px; align-items:flex-start; padding:8px 0; font-size:16px; line-height:1.45; color:var(--ink); border-bottom:1px solid var(--soft); }
+  #fnStatus li i { flex:none; width:12px; height:12px; border-radius:50%; margin-top:6px; background:#8fae7e; }
+  #fnStatus li.warn i { background:#d9a441; } #fnStatus li.wait i { background:var(--soft); }
+  #fnCode { font-size:34px; font-weight:500; letter-spacing:.14em; color:var(--ink); -webkit-user-select:text; user-select:text; }
+  #fnLink { font-size:15px; word-break:break-all; line-height:1.5; color:var(--muted); }
+  #fnLink a { color:var(--gold); text-decoration:underline; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+  #fnLink div { margin-top:8px; word-break:normal; }
   #sleep { position:absolute; inset:0; z-index:85; display:none; flex-direction:column; align-items:center; justify-content:center; gap:2vmin; background:#000; color:rgba(255,250,240,.32); text-align:center; }
   #sleep.on { display:flex; }
   #sleep .zz { font-family:var(--fd); font-style:italic; font-size:4.4vmin; }
@@ -586,6 +603,13 @@
     <div id="svGal"><div id="svQR"></div><span>Scan to take them all home</span></div>
   </div>
 
+  <div id="resume" class="screen paper">
+    <div class="title">Your photos are safe</div>
+    <div class="lede" id="rsL">The booth restarted for a moment. Your photos are all here, so you can carry on where you left off.</div>
+    <div id="rsGrid"></div>
+    <div class="actions" style="margin-top:4.6vmin"><button class="btn line" id="rsNo" type="button">Start again</button><button class="btn fill" id="rsGo" type="button">Carry on</button></div>
+  </div>
+
   <div id="bookpick" class="screen paper">
     <button class="back" id="bpBack" type="button"><b>&lsaquo;</b> Back</button>
     <div class="title">Which photo for the guest book?</div>
@@ -659,6 +683,13 @@
       <ul id="status"></ul>
       <div class="rowbtns"><button class="btn line small" id="statusCheck" type="button">Check again</button><button class="btn fill small" id="openNetTest" type="button">Internet test</button></div>
       <div style="font-size:13px;color:var(--muted);padding:2px 0 8px;line-height:1.5">The badge at the top of the start screen shows Online or Offline (online only when a guest&rsquo;s QR code would take under 15 seconds). For the internet test at any time, tap the top left corner of the start screen three times. For a long event, set Auto-Lock to Never: Settings, Display and Brightness, Auto-Lock.</div>
+
+      <h3>Event code</h3>
+      <div class="row"><label>This event&rsquo;s code<small>Write it down. On any iPad, or after a reset or a cleared Safari, type it under Open an event to get this event back: its settings, start picture, logo, and the photos and guest book notes from the online gallery.</small></label><b id="evCode" style="font-size:24px;font-weight:500;letter-spacing:.14em;-webkit-user-select:text;user-select:text"></b></div>
+      <div id="evState" style="font-size:14px;color:var(--muted);padding:10px 0"></div>
+      <div class="rowbtns"><button class="btn line small" id="evSave" type="button">Save it online now</button><button class="btn line small" id="evPhotos" type="button">Bring back the photos from the online gallery</button></div>
+      <div class="row"><label>Open an event<small>Type the code of an event saved from any iPad</small></label><span class="logobits"><input type="text" id="evIn" placeholder="K7P-4QX" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" style="width:130px;text-transform:uppercase;letter-spacing:.1em"><button class="btn fill small" id="evLoad" type="button">Open</button></span></div>
+      <div id="evOut" style="font-size:14px;color:var(--muted);padding:4px 0 10px;line-height:1.5"></div>
 
       <h3>The event</h3>
       <div class="row"><label>Occasion</label>
@@ -735,7 +766,7 @@
       <div id="galHint">Newest first. Shared with the full booth on this iPad. Tap a photo to send it, show its code, or delete it.</div>
       <div id="gallery"></div>
 
-      <div id="ver">Quick booth version 9 &middot; pod &middot; 3 December 2026</div>
+      <div id="ver">Quick booth version 13 &middot; pod &middot; 4 December 2026</div>
 
       <div class="foot">
         <a class="btn line" href="index.html" style="text-decoration:none">Switch to the full booth</a>
@@ -747,6 +778,27 @@
   </div>
 
   <div id="sleep"><div class="zz">Touch to wake the booth</div><div id="sleepS"></div></div>
+  <div id="finish" class="screen paper">
+    <div class="inner">
+      <div class="title">Finish the event</div>
+      <div class="lede">Everything to wrap up in one place. When every line has a green dot, start the new event.</div>
+      <ul id="fnStatus"></ul>
+      <h3>Event code</h3>
+      <div id="fnCode"></div>
+      <div style="font-size:14px;color:var(--muted);padding:4px 0 0;line-height:1.5">Keep it: on any iPad, settings, Event code, Open an event, brings this event and its gallery photos back.</div>
+      <h3>Online gallery</h3>
+      <div id="fnLink"></div>
+      <div class="rowbtns" style="margin-top:14px"><button class="btn fill small" id="fnShare" type="button">Send the code, link and deadline</button></div>
+      <h3>Original photos</h3>
+      <div id="fnRawN" style="font-size:15px;color:var(--muted);padding:6px 0 10px;line-height:1.5"></div>
+      <div class="rowbtns" id="fnRaw"></div>
+      <div class="foot">
+        <button class="btn line" id="fnBack" type="button">Back to settings</button>
+        <button class="btn fill" id="fnNew" type="button">Start the new event</button>
+      </div>
+    </div>
+  </div>
+
   <button id="rescue" type="button">Try the camera again</button>
   <div id="toast"></div>
   <div id="err"></div>
@@ -951,11 +1003,13 @@
   try { Object.assign(cfg, JSON.parse(localStorage.getItem('ti_cfg') || '{}')); } catch (e) {}
   if (!cfg.cloud) cfg.cloud = DEF.cloud; if (!cfg.preset) cfg.preset = DEF.preset;
   if (!cfg.xframe) cfg.xframe = 'white'; if (cfg.intro == null) cfg.intro = ''; if (!cfg.xgal || !cfg.xgal2) { cfg.xgal = 'all'; cfg.xgal2 = true; }   // from version 7 every keepsake goes to the gallery if (!cfg.printFont) cfg.printFont = 'modern'; if (cfg.nap == null) cfg.nap = true; if (!cfg.shot) cfg.shot = 'tall'; if (!cfg.printCells) cfg.printCells = 'full'; if (cfg.qrLimit == null) cfg.qrLimit = 15; if (cfg.netBadge == null) cfg.netBadge = true;
-  function save() { try { localStorage.setItem('ti_cfg', JSON.stringify(cfg)); } catch (e) {} }
+  let evDirty = false, evT = null;
+  function save() { try { localStorage.setItem('ti_cfg', JSON.stringify(cfg)); localStorage.setItem('ti_evdirty', '1'); } catch (e) {} evDirty = true; clearTimeout(evT); evT = setTimeout(() => evPush(), 15000); }
   const theme = () => THEMES[cfg.theme] || THEMES.ivory;
   const fpal = () => FRAMES[cfg.xframe] || theme();
   const logoReady = () => !!(cfg.logoOn && logoImg && logoImg.width);
-  function drawLogo(o, cx, yTop, hh) { if (!logoReady()) return; const w = Math.round(logoImg.width * hh / logoImg.height); o.drawImage(logoImg, Math.round(cx - w / 2), Math.round(yTop), w, hh); }
+  // the logo keeps its own shape (a 2:3 logo stays 2:3); right is its right edge, maxW stops wide logos running over
+  function drawLogo(o, right, yTop, hh, maxW) { if (!logoReady()) return; let h = hh, w = Math.round(logoImg.width * h / logoImg.height); if (maxW && w > maxW) { w = Math.round(maxW); h = Math.round(logoImg.height * w / logoImg.width); } o.drawImage(logoImg, Math.round(right - w), Math.round(yTop + (hh - h) / 2), w, h); }
   function loadStart() { try { startPic = localStorage.getItem('ti_start'); } catch (e) { startPic = null; } }
   function looksLikeLogo(x, w, h) {         // see-through, or plain corners: a logo, so show it whole
     const n = Math.max(2, Math.round(Math.min(w, h) * 0.04)); let ref = null, plain = true;
@@ -1008,12 +1062,15 @@
   const books = new WeakSet(), keys = new Map(), uploads = new Map(), pending = new Set();
   const slug = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
   const galTag = () => 'ti-' + (slug(cfg.event || cfg.names) || 'event');
+  const privTag = () => galTag() + '-private-' + String(cfg.evCode || 'x').toLowerCase();
+  const delHow = () => 'Media Library: search tag:' + galTag() + ', select all, delete. Then do the same for tag:' + galTag() + '-notes (guest book) and tag:' + privTag() + ' (each guest\u2019s own photo).';
   const presets = () => String(cfg.preset || '').split(/[\s,]+/).filter(Boolean);
   const preset1 = () => presets()[0] || '';
   const galleryOn = () => !!(cfg.gallery && cfg.cloud && cfg.preset);
   // the short form: only what differs from the usual booth goes in, so the link and its QR code stay small
   const linkBits = () => (cfg.cloud !== CLOUD ? '&c=' + enc(cfg.cloud) : '') + (cfg.theme !== 'night' ? '&t=' + cfg.theme : '') + (cfg.names ? '&n=' + enc(cfg.names) : '') + (cfg.date ? '&d=' + enc(cfg.date) : '');
-  const galURL = () => location.origin + location.pathname + '?g=' + galTag().replace(/^ti-/, '') + linkBits();
+  const shortTag = t => /^ti-(ti-|set$)/.test(t) ? t : t.replace(/^ti-/, '');   // keep ti- when the rest would read as a different gallery
+  const galURL = () => location.origin + location.pathname + '?g=' + shortTag(galTag()) + linkBits();
 
   function show(name) {
     if (name === 'count') { try { localStorage.setItem('tb-last', String(Date.now())); } catch (e) {} }
@@ -1027,11 +1084,15 @@
     outURLs.forEach(u => URL.revokeObjectURL(u)); outURLs = []; outs = []; signed = false; committed = false; look = 'editorial';
     $('#qrOver').hidden = true;
   }
-  function goHome() { if (outs.length) commitOuts(); resetSession(); $('#prog').classList.remove('on'); setCue(''); applyCfg(); show('attract'); }
+  function goHome() { liveEnd(); if (outs.length) commitOuts(); resetSession(); $('#prog').classList.remove('on'); setCue(''); applyCfg(); show('attract'); }
 
   /* ---------- storage that survives a reload (the same gallery as the full booth) ---------- */
   function idbOpen() { return new Promise(res => { try { const r = indexedDB.open('ti_booth', 1); r.onupgradeneeded = () => r.result.createObjectStore('shots', { autoIncrement:true }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
-  function idbAdd(rec) { return new Promise(res => { if (!db) return res(null); try { const q = db.transaction('shots', 'readwrite').objectStore('shots').add(rec); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); } }); }
+  // a photo that cannot be stored on the iPad (usually because it is full) is said out loud, never lost in silence
+  let storeFails = 0;
+  let storeToastAt = 0;
+  function storeFail(what) { storeFails++; if (Date.now() - storeToastAt > 30000) { storeToastAt = Date.now(); toast('This iPad could not save the last ' + what + '. It may be full: please tell the host.'); } }
+  function idbAdd(rec) { return new Promise(res => { const bad = () => { storeFail('photo'); res(null); }; if (!db) return bad(); try { const q = db.transaction('shots', 'readwrite').objectStore('shots').add(rec); q.onsuccess = () => res(q.result); q.onerror = bad; } catch (e) { bad(); } }); }
   function idbMark(key, url) { if (!db || key == null) return; try { const st = db.transaction('shots', 'readwrite').objectStore('shots'), q = st.get(key); q.onsuccess = () => { const r = q.result; if (r) { r.up = true; if (url) r.url = url; st.put(r, key); } }; } catch (e) {} }
   const links = new WeakMap(), upDone = new WeakSet();   // keepsake -> its online address
   function idbAll() { return new Promise(res => { if (!db) return res([]); const out = []; try { const q = db.transaction('shots').objectStore('shots').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { out.push({ key:c.key, rec:c.value }); c.continue(); } else res(out); }; q.onerror = () => res(out); } catch (e) { res(out); } }); }
@@ -1350,7 +1411,7 @@
     o.textAlign = 'center'; o.textBaseline = 'top';
     o.fillStyle = T.ink;   fitFont(o, l1, F.ev.style, F.ev.size * k, F.ev.fam, maxW); o.fillText(l1, S / 2, top);
     o.fillStyle = T.muted; fitFont(o, l2, F.cr.style, F.cr.size * k, F.cr.fam, maxW); o.fillText(l2, S / 2, top + evH + mid);
-    if (hasLogo) drawLogo(o, S / 2, Math.round(y0 + C + M * 0.2), Math.round(M * 0.62));
+    if (hasLogo) drawLogo(o, S - M, Math.round(y0 + C + M * 0.2), Math.round(M * 0.62), C * 0.3);   // bottom right, in its own shape
     return c;
   }
   function wrapLines(o, text, maxW) {
@@ -1404,7 +1465,37 @@
   video.addEventListener('loadedmetadata', placeGuide); video.addEventListener('playing', placeGuide); window.addEventListener('resize', placeGuide); window.addEventListener('orientationchange', () => setTimeout(placeGuide, 300)); video.addEventListener('resize', placeGuide);
   // every original photo, kept on the iPad the moment it is taken (its own store, so the galleries stay tidy)
   function rawOpen() { return new Promise(res => { try { const r = indexedDB.open('ti_raw', 1); r.onupgradeneeded = () => r.result.createObjectStore('raw', { autoIncrement:true }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
-  function rawAdd(blob) { if (!rawDB) return; try { rawDB.transaction('raw', 'readwrite').objectStore('raw').add({ blob:blob, t:Date.now() }); } catch (e) {} }
+  function rawAdd(blob) { return new Promise(res => { const bad = () => { storeFail('original photo'); res(null); }; if (!rawDB) return bad(); try { const q = rawDB.transaction('raw', 'readwrite').objectStore('raw').add({ blob:blob, t:Date.now() }); q.onsuccess = () => res(q.result); q.onerror = bad; } catch (e) { bad(); } }); }
+  function rawGet(list) { return Promise.all(list.map(k => new Promise(res => { if (!rawDB || k == null) return res(null); try { const q = rawDB.transaction('raw').objectStore('raw').get(k); q.onsuccess = () => res(q.result ? q.result.blob : null); q.onerror = () => res(null); } catch (e) { res(null); } }))); }
+  /* ---------- carry on after a crash ----------
+     iPad Safari sometimes restarts a page that uses a lot of memory (making GIFs is heavy). The guest at the
+     booth is written down as they go (which originals are theirs, what they picked, which look), so after a
+     restart their photos come back and they carry on instead of starting again. */
+  const LIVE = 'ti_live'; let live = null;
+  function liveSave() { try { if (live) localStorage.setItem(LIVE, JSON.stringify(live)); else localStorage.removeItem(LIVE); } catch (e) {} }
+  function liveEnd() { live = null; liveSave(); }
+  async function tryResume() {
+    let m = null; try { m = JSON.parse(localStorage.getItem(LIVE) || 'null'); } catch (e) {}
+    if (!m || !rawDB || Date.now() - (m.t || 0) > 10 * 60000) { liveEnd(); return; }
+    const ks = m.keys || [], blobs = await rawGet(ks), okIdx = [];
+    blobs.forEach((b, i) => { if (b) okIdx.push(i); });
+    if (okIdx.length < 2) { liveEnd(); return; }
+    if (busy || cur !== 'attract') return;
+    resetSession();
+    six = okIdx.map(i => ({ blob:blobs[i], url:URL.createObjectURL(blobs[i]) }));
+    const remap = new Map(okIdx.map((i, j) => [i, j]));
+    live = { t:Date.now(), keys:okIdx.map(i => ks[i]), sel:(m.sel || []).filter(i => remap.has(i)).map(i => remap.get(i)), look:FILTERS[m.look] ? m.look : 'editorial' }; liveSave();
+    const g = $('#rsGrid'); g.innerHTML = '';
+    six.forEach(x => { const im = new Image(); im.alt = ''; im.src = x.url; g.appendChild(im); });
+    $('#rsL').textContent = 'The booth restarted for a moment. Your ' + six.length + ' photos are all here, so you can carry on where you left off.';
+    show('resume'); arm();
+  }
+  $('#rsGo').addEventListener('click', () => {
+    if (!live) { goHome(); return; }
+    const keepSel = live.sel.slice(), keepLook = live.look;
+    renderSelect(); selected = keepSel.filter(i => i < six.length).slice(0, 4); look = keepLook; updSel();
+  });
+  $('#rsNo').addEventListener('click', () => { liveEnd(); goHome(); });
   function rawAll() { return new Promise(res => { if (!rawDB) return res([]); const out = []; try { const q = rawDB.transaction('raw').objectStore('raw').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { out.push(c.value.blob); c.continue(); } else res(out); }; q.onerror = () => res(out); } catch (e) { res(out); } }); }
   function rawClear() { if (!rawDB) return; try { rawDB.transaction('raw', 'readwrite').objectStore('raw').clear(); } catch (e) {} }
   function flash() { const f = $('#flash'); f.style.transition = 'none'; f.style.opacity = '1'; requestAnimationFrame(() => { f.style.transition = 'opacity .55s'; f.style.opacity = '0'; }); }
@@ -1424,6 +1515,7 @@
   async function runSession() {
     if (busy) return; busy = true; resetSession();
     const CUES = pickCues(SHOTS); let ok = true;
+    live = { t:Date.now(), keys:[], sel:[], look:'editorial' }; liveSave();
     try {
       // the greeting covers the wake-up when the camera has been resting, so the guest waits for nothing
       const warm = camLive() ? Promise.resolve(true) : ensureCamera();
@@ -1437,7 +1529,8 @@
         let c = captureFull();
         if (isBlack(levelOf(c))) { await ensureCamera(true); await sleep(400); c = captureFull(); }   // the camera had died: restart it and take that one again
         const blob = await shotBlob(c, 'image/jpeg', 0.92);
-        rawAdd(blob); six.push({ blob:blob, url:URL.createObjectURL(blob) });
+        const idx = six.length; six.push({ blob:blob, url:URL.createObjectURL(blob) });
+        rawAdd(blob).then(k => { if (k != null && live) { live.keys[idx] = k; live.t = Date.now(); liveSave(); } });
         await sleep(160);
       }
     } catch (e) { ok = false; }
@@ -1465,6 +1558,7 @@
   function updSel() {
     const n = selected.length;
     $$('#xgrid .cell').forEach((d, i) => { const k = selected.indexOf(i); d.classList.toggle('sel', k >= 0); d.querySelector('b').textContent = k >= 0 ? (k + 1) : ''; });
+    if (live) { live.sel = selected.slice(); live.t = Date.now(); liveSave(); }
     $('#selN').textContent = n === 4 ? 'Four chosen' : n === 3 ? 'Three chosen. Tap Next, or pick one more' : n === 2 ? 'Two chosen. Tap Next, or pick more' : n === 1 ? 'One chosen, pick at least one more' : 'Tap two, three or four photos';
     $('#selGo').classList.toggle('off', n < 2);
   }
@@ -1495,28 +1589,34 @@
     return u;
   }
   async function pickLook(k) {
-    look = k; $$('#lkTiles .lk').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    look = k; $$('#lkTiles .lk').forEach(b => b.classList.toggle('on', b.dataset.k === k)); if (live) { live.look = k; live.t = Date.now(); liveSave(); }
     const u = await previewFor(k); if (look === k) $('#lkBig').src = u;
   }
 
   /* ---------- the three keepsakes, made at once ---------- */
   // footer under every keepsake: logo, names, date, credit. Draws when given a context; always returns its height.
   function footer(o, T, cx, y, k) {
-    let h = 0;
-    if (o) { o.textAlign = 'center'; o.textBaseline = 'top'; }
-    if (logoReady()) { if (o) drawLogo(o, cx, y + h, Math.round(74 * k)); h += 92 * k; }
-    if (o) { o.fillStyle = T.ink; o.font = 'italic 500 ' + Math.round(66 * k) + 'px ' + FD; o.fillText(cfg.names || 'Tiny Invites', cx, y + h); } h += 82 * k;
-    if (cfg.date) { if (o) { o.fillStyle = T.gold; o.font = '400 ' + Math.round(32 * k) + 'px ' + FS; o.fillText(track(cfg.date), cx, y + h); } h += 48 * k; }
-    if (cfg.watermark) { if (o) { o.fillStyle = T.muted; fitFont(o, CREDIT, 'italic 400 ', 30 * k, FD, cx * 1.8); o.fillText(CREDIT, cx, y + h); } h += 40 * k; }
-    return Math.round(h);
+    const W = cx * 2, side = 64 * k, gap = 26 * k, names = cfg.names || 'Tiny Invites';
+    const th = 82 * k + (cfg.date ? 48 * k : 0) + (cfg.watermark ? 40 * k : 0);
+    if (!o) return Math.round(th);
+    // with a logo, it sits on the right beside the text (in its own shape) and the text centres in the space left of it
+    let lw = 0, lh = 0; const hasLogo = logoReady();
+    if (hasLogo) { lh = Math.round(Math.min(th * 0.86, 150 * k)); lw = Math.round(logoImg.width * lh / logoImg.height); const mx = W * 0.26; if (lw > mx) { lw = Math.round(mx); lh = Math.round(logoImg.height * lw / logoImg.width); } }
+    const left = side, right = hasLogo ? W - side - lw - gap : W - side, tx = (left + right) / 2, maxW = right - left;
+    o.textAlign = 'center'; o.textBaseline = 'top'; let h = 0;
+    o.fillStyle = T.ink; fitFont(o, names, 'italic 500 ', 66 * k, FD, maxW); o.fillText(names, tx, y + h); h += 82 * k;
+    if (cfg.date) { const dt = track(cfg.date); o.fillStyle = T.gold; fitFont(o, dt, '400 ', 32 * k, FS, maxW); o.fillText(dt, tx, y + h); h += 48 * k; }
+    if (cfg.watermark) { o.fillStyle = T.muted; fitFont(o, CREDIT, 'italic 400 ', 30 * k, FD, maxW); o.fillText(CREDIT, tx, y + h); h += 40 * k; }
+    if (hasLogo) o.drawImage(logoImg, Math.round(W - side - lw), Math.round(y + (th - lh) / 2 - 8 * k), lw, lh);
+    return Math.round(th);
   }
   // 1. a square Polaroid: one photo with the details underneath (one frame of the animation)
-  function polaroid(img, T) {
-    const W = 800, k = 0.7, m = 44, pw = W - m * 2, ph = Math.round(pw * shotA()), H = m + ph + 30 + footer(null, T, 0, 0, k) + 26;
+  function polaroid(img, T, W) {
+    W = W || 800; const z = W / 800, k = 0.7 * z, m = Math.round(44 * z), pw = W - m * 2, ph = Math.round(pw * shotA()), H = Math.round(m + ph + 30 * z + footer(null, T, 0, 0, k) + 26 * z);
     const c = document.createElement('canvas'); c.width = W; c.height = H; const o = c.getContext('2d');
     o.fillStyle = T.card; o.fillRect(0, 0, W, H); o.imageSmoothingQuality = 'high';
     coverCrop(o, img, m, m, pw, ph); o.strokeStyle = T.soft; o.lineWidth = 1.5; o.strokeRect(m, m, pw, ph);
-    footer(o, T, W / 2, m + ph + 30, k); return c;
+    footer(o, T, W / 2, m + ph + 30 * z, k); return c;
   }
   // 2. a strip: still photos on top, the last frame changes between the last two photos
   function stripFrame(stills, moving, T) {
@@ -1567,7 +1667,8 @@
       ]);
       // the guest's own photo: their first favourite, full size in their look. Just for them, never the online gallery
       msg('Making your keepsakes 100%');
-      const im0 = await loadImg(six[selected[0]].url), single = await shotBlob(looked(im0, look, Math.min(im0.width, 1600)), 'image/jpeg', 0.92);
+      const im0 = await loadImg(six[selected[0]].url), li = looked(im0, look, Math.min(im0.width, 1600)), lf = polaroid(li, T, Math.max(800, li.width)); drop(li);
+      const single = await shotBlob(lf, 'image/jpeg', 0.92);   // same white frame and words as the Polaroid, full size
       kind.set(pol, 'polaroid'); kind.set(strip, 'strip'); if (square) kind.set(square, 'square'); kind.set(single, 'single');
       outs = [pol, strip, square, single].filter(Boolean); outURLs = outs.map(b => URL.createObjectURL(b));
       const gk = cfg.xgal === 'all' ? ['polaroid', 'strip', 'square'] : [square || cfg.xgal !== 'square' ? cfg.xgal : 'polaroid'];
@@ -1578,6 +1679,7 @@
       const byKind = k => outs.findIndex(b => kind.get(b) === k);
       ['polaroid', 'strip', 'square', 'single'].forEach((k, i) => { const j = byKind(k), el = $('#sh' + i); el.parentNode.style.display = j < 0 ? 'none' : ''; if (j >= 0) el.src = outURLs[j]; });
       $('#shSet').classList.toggle('many', outs.length > 3);
+      liveEnd();                                   // the keepsakes are safely stored now
       showShare();
     } catch (e) { toast('That did not work. Try again.'); show('look'); }
     finally { imgs.forEach(drop); frames.forEach(drop); busy = false; }
@@ -1589,13 +1691,15 @@
     const p = (async () => {
       const fd = new FormData(); fd.append('file', blob); fd.append('upload_preset', preset1());
       if (galleryOn() && (books.has(blob) || toGal.has(blob))) fd.append('tags', books.has(blob) ? galTag() + '-notes' : galTag());
+      else fd.append('tags', privTag());   // private copies: findable for deleting, but only with the event code
       if (practiceOff || net !== 'good') throw new Error('offline for now');
       const ac = window.AbortController ? new AbortController() : null, to = setTimeout(() => { if (ac) ac.abort(); }, 90000);
       const kb = blob.size / 1024, t0 = performance.now(), lim = QR_LIMIT, together = ++inflight;
       // if this one upload takes longer than the QR limit, a whole QR code certainly would: call it weak straight away
       const slowT = lim && kb > 150 ? setTimeout(() => { if (net === 'good') { upKBps = Math.min(upKBps || Infinity, kb / lim); setNet(classify(true)); } }, lim * 1000) : null;
       let r; try { r = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(cfg.cloud) + '/image/upload', { method:'POST', body:fd, signal:ac ? ac.signal : undefined }); } finally { clearTimeout(to); clearTimeout(slowT); inflight--; }
-      const j = await r.json(); if (!j.secure_url) throw new Error((j.error && j.error.message) || 'upload failed');
+      const j = await r.json(); if (!j.secure_url) { const m = (j.error && j.error.message) || ('refused with code ' + r.status); upErr = { msg:m, at:Date.now() }; throw new Error(m); }
+      upErr = null;
       if (kb > 150) { const s = (performance.now() - t0 - lat) / 1000, k = kb * together / Math.max(0.15, s); upKBps = upKBps ? upKBps * 0.5 + k * 0.5 : k; upAt = Date.now(); if (net !== 'off') setNet(classify(true)); }
       if (j.delete_token) delTokens.set(blob, { tok:j.delete_token, at:Date.now() });
       links.set(blob, j.secure_url); upDone.add(blob); pending.delete(blob);
@@ -1613,7 +1717,7 @@
      Wi-Fi is joined, even with no internet behind it, so the booth checks for itself. */
   const QR_KB = 2900;                     // a guest's three keepsakes, roughly
   const QR_LIMIT = 15;                    // THE RULE: online (QR codes and uploads) only when a guest's code takes under 15 seconds
-  let lat = 0, upKBps = 0, upAt = 0, inflight = 0, practiceOff = false;
+  let lat = 0, upKBps = 0, upAt = 0, inflight = 0, practiceOff = false, upErr = null;   // upErr: what Cloudinary said when it last refused a photo
   const secs = n => Math.max(1, Math.round(n)) + (Math.max(1, Math.round(n)) === 1 ? ' second' : ' seconds');
   const qrSecs = () => upKBps ? Math.round((QR_KB / upKBps + 2 * lat / 1000) * 10) / 10 : null;
   function classify(reachable) {
@@ -1635,7 +1739,7 @@
     if (ms == null) setNet('off'); else { lat = lat ? lat * 0.6 + ms * 0.4 : ms; setNet(classify(true)); }
     return net;
   }
-  function setNet(s) { const was = net; net = s; paintNet(); if (s === 'good' && was !== 'good') pump(); }
+  function setNet(s) { const was = net; net = s; paintNet(); if (s === 'good' && was !== 'good') { pump(); if (evDirty) evPush(); } }
   let netTick = 0;
   setInterval(() => { if (document.hidden) return; netTick++; const slow = napping || net !== 'good'; if (!slow || netTick % 3 === 0) checkNet(); }, 20000);
   window.addEventListener('online', checkNet); window.addEventListener('offline', () => setNet('off'));
@@ -1757,6 +1861,147 @@
     } catch (e) { msg += 'The gallery list could not be checked from here.'; }
     out.textContent = msg + ' A small test image was put in your Cloudinary account, tagged ti-test; delete it when you like.';
   }
+
+  /* ---------- event code: the event's settings kept online, so any iPad can open it again ----------
+     The settings are saved as a small picture in the same Cloudinary account as the photos (the upload
+     preset already allows pictures, so nothing new has to be set up). The picture's grey squares carry
+     the settings; each save adds a new one tagged ti-ev-<code>, and opening the code reads the newest. */
+  const CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function newCode() { let c = ''; const r = new Uint32Array(6); try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < 6; i++) r[i] = Math.random() * 1e9; } for (let i = 0; i < 6; i++) c += CODE_ABC[r[i] % CODE_ABC.length]; return c; }
+  const codeOf = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const showCode = c => c ? c.slice(0, 3) + '-' + c.slice(3) : '';
+  const evTag = c => 'ti-ev-' + codeOf(c).toLowerCase();
+  let evRemote = {}; try { evRemote = JSON.parse(localStorage.getItem('ti_evremote') || '{}'); } catch (e) {}
+  function evRemoteSave() { try { localStorage.setItem('ti_evremote', JSON.stringify(evRemote)); } catch (e) {} }
+  if (!cfg.evCode) { cfg.evCode = newCode(); try { localStorage.setItem('ti_cfg', JSON.stringify(cfg)); } catch (e) {} evDirty = true; }
+  try { if (!evRemote.at || localStorage.getItem('ti_evdirty')) evDirty = true; } catch (e) {}   // a change not yet online survives a restart
+  const picKey = d => d ? d.length + ':' + d.slice(-48) : '';
+  function evEncode(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj)), n = bytes.length, all = new Uint8Array(n + 6);
+    all[0] = n >>> 24 & 255; all[1] = n >>> 16 & 255; all[2] = n >>> 8 & 255; all[3] = n & 255; all.set(bytes, 4);
+    let sum = 0; for (let i = 0; i < n; i++) sum = (sum * 31 + bytes[i]) & 0xffff; all[n + 4] = sum >> 8; all[n + 5] = sum & 255;
+    const B = 8, COLS = 48, nib = all.length * 2, rows = Math.ceil(nib / COLS), c = document.createElement('canvas'); c.width = COLS * B; c.height = rows * B;
+    const x = c.getContext('2d'); x.fillStyle = 'rgb(8,8,8)'; x.fillRect(0, 0, c.width, c.height);
+    for (let k = 0; k < nib; k++) { const v = k % 2 ? all[k >> 1] & 15 : all[k >> 1] >> 4, g = v * 16 + 8; x.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')'; x.fillRect((k % COLS) * B, Math.floor(k / COLS) * B, B, B); }
+    return shotBlob(c, 'image/png');
+  }
+  function evDecode(img) {
+    const B = 8, W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, COLS = Math.round(W / B), rows = Math.round(H / B);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently:true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, W, H).data; drop(c);
+    const nib = [];
+    for (let r = 0; r < rows; r++) for (let q = 0; q < COLS; q++) {
+      let s2 = 0; for (let yy = 2; yy < 6; yy++) for (let xx = 2; xx < 6; xx++) { const i = ((r * B + yy) * W + q * B + xx) * 4; s2 += (d[i] + d[i + 1] + d[i + 2]) / 3; }
+      let v = Math.round((s2 / 16 - 8) / 16); nib.push(v < 0 ? 0 : v > 15 ? 15 : v);
+    }
+    const all = new Uint8Array(nib.length >> 1); for (let i = 0; i < all.length; i++) all[i] = nib[i * 2] << 4 | nib[i * 2 + 1];
+    const n = (all[0] << 24 | all[1] << 16 | all[2] << 8 | all[3]) >>> 0; if (!n || n + 6 > all.length) throw new Error('unreadable');
+    let sum = 0; for (let i = 0; i < n; i++) sum = (sum * 31 + all[4 + i]) & 0xffff;
+    if ((all[n + 4] << 8 | all[n + 5]) !== sum) throw new Error('unreadable');
+    return JSON.parse(new TextDecoder().decode(all.subarray(4, 4 + n)));
+  }
+  async function cloudPost(blob, tag, name) {
+    const fd = new FormData(); fd.append('file', blob, name || 'event.png'); fd.append('upload_preset', preset1()); fd.append('tags', tag);
+    const r = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(cfg.cloud) + '/image/upload', { method:'POST', body:fd });
+    const j = await r.json(); if (!j.secure_url) throw new Error((j.error && j.error.message) || 'refused'); return j;
+  }
+  const dataBlob = d => fetch(d).then(r => r.blob());
+  function blobData(b) { return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); }
+  function evPaint(msg) {
+    const el = $('#evCode'); if (el) el.textContent = showCode(cfg.evCode);
+    const st = $('#evState'); if (!st) return;
+    if (msg) { st.textContent = msg; return; }
+    st.textContent = !(cfg.cloud && preset1()) ? 'Add the Cloudinary details below so the event can be saved online.'
+      : evDirty ? (net === 'good' && !practiceOff ? 'Saving online shortly.' : 'Changes are saved on this iPad, and go online when the internet is back.')
+      : evRemote.at ? 'Saved online ' + new Date(evRemote.at).toLocaleString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) + '.' : 'Not saved online yet.';
+  }
+  let evBusy = false;
+  async function evPush(force) {
+    clearTimeout(evT);
+    if (evBusy || !cfg.evCode || !cfg.cloud || !preset1()) { evPaint(); return; }
+    if (!force && !evDirty) { evPaint(); return; }
+    if (practiceOff || net !== 'good') { evPaint(); return; }           // tried again when the internet is back
+    evBusy = true; evDirty = false; evPaint('Saving online…');
+    try {
+      const tag = evTag(cfg.evCode);
+      let pic = null, logo = null; try { pic = localStorage.getItem('ti_start'); logo = localStorage.getItem('ti_logo'); } catch (e) {}
+      if (!pic) { evRemote.start = ''; evRemote.startK = ''; }
+      else if (picKey(pic) !== evRemote.startK) { const j = await cloudPost(await dataBlob(pic), tag + '-pic', 'start-' + Date.now()); evRemote.start = j.secure_url; evRemote.startK = picKey(pic); }
+      if (!logo) { evRemote.logo = ''; evRemote.logoK = ''; }
+      else if (picKey(logo) !== evRemote.logoK) { const j = await cloudPost(await dataBlob(logo), tag + '-pic', 'logo-' + Date.now() + '.png'); evRemote.logo = j.secure_url; evRemote.logoK = picKey(logo); }
+      const keep = Object.assign({}, cfg); delete keep.camId;
+      await cloudPost(await evEncode({ v:1, t:Date.now(), cfg:keep, start:evRemote.start || '', logo:evRemote.logo || '' }), tag, 'event-' + Date.now() + '.png');
+      evRemote.at = Date.now(); evRemoteSave(); if (!evDirty) { try { localStorage.removeItem('ti_evdirty'); } catch (e) {} } evBusy = false; evPaint();
+    } catch (e) { evBusy = false; evDirty = true; evPaint('Could not save online just now. It tries again by itself.'); }
+  }
+  async function evList(tag) {
+    const r = await fetch('https://res.cloudinary.com/' + encodeURIComponent(cfg.cloud) + '/image/list/' + tag + '.json', { cache:'no-store' });
+    if (r.status === 404) return []; if (!r.ok) throw new Error('list'); return (await r.json()).resources || [];
+  }
+  const deliver = it => 'https://res.cloudinary.com/' + encodeURIComponent(cfg.cloud) + '/image/upload/v' + it.version + '/' + it.public_id + '.' + it.format;
+  let evOpenArmed = false;
+  async function evOpen() {
+    const out = $('#evOut'), code = codeOf($('#evIn').value);
+    if (code.length !== 6) { out.textContent = 'An event code has six letters and numbers, like K7P-4QX.'; return; }
+    if (code === cfg.evCode) { out.textContent = 'That is the event already open on this iPad.'; return; }
+    if (pending.size) { out.textContent = pending.size + (pending.size === 1 ? ' photo is' : ' photos are') + ' still waiting to reach the online gallery. Open the other event once they are all up, so nothing is lost.'; return; }
+    if (practiceOff || net === 'off') { out.textContent = 'Opening an event needs the internet.'; return; }
+    const mine = sessionShots.length;
+    if (mine && !evOpenArmed) { evOpenArmed = true; $('#evLoad').textContent = 'Tap again'; out.textContent = 'This iPad has ' + mine + ' saved photos from the current event. They are all in the online gallery, and opening ' + showCode(code) + ' clears them from this iPad. Tap again to go ahead.'; setTimeout(() => { evOpenArmed = false; $('#evLoad').textContent = 'Open'; }, 6000); return; }
+    evOpenArmed = false; $('#evLoad').textContent = 'Open';
+    out.textContent = 'Looking for ' + showCode(code) + '…';
+    try {
+      const list = (await evList(evTag(code))).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      if (!list.length) { out.textContent = 'No event with the code ' + showCode(code) + ' was found. Check the code. An event saved in the last minute can take a minute to appear.'; return; }
+      let data = null;
+      for (const it of list.slice(0, 5)) { try { const b = await (await fetch(deliver(it))).blob(), u = URL.createObjectURL(b); try { data = evDecode(await loadImg(u)); } finally { URL.revokeObjectURL(u); } if (data && data.cfg) break; } catch (e) {} }
+      if (!data || !data.cfg) throw new Error('unreadable');
+      // clear this iPad's photos from the old event (they are all online), then take on the new event
+      sessionShots.length = 0; recent = []; forgetThumbs(); urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear(); keys.clear(); idbClear();
+      const cam = cfg.camId; Object.keys(cfg).forEach(k => { delete cfg[k]; }); Object.assign(cfg, DEF, data.cfg); cfg.camId = cam; cfg.evCode = code; cfg.xgal2 = true;
+      evRemote = { start:data.start || '', logo:data.logo || '', at:data.t || Date.now() };
+      try {
+        if (data.start) { const d = await blobData(await (await fetch(data.start)).blob()); localStorage.setItem('ti_start', d); evRemote.startK = picKey(d); } else localStorage.removeItem('ti_start');
+        if (data.logo) { const d = await blobData(await (await fetch(data.logo)).blob()); localStorage.setItem('ti_logo', d); evRemote.logoK = picKey(d); } else localStorage.removeItem('ti_logo');
+      } catch (e) {}
+      evRemoteSave(); save(); clearTimeout(evT); evDirty = false; try { localStorage.removeItem('ti_evdirty'); } catch (e) {}
+      loadStart(); loadLogo(); applyCfg(); setTimeout(showLogo, 300); renderGallery(); evPaint(); $('#evIn').value = '';
+      out.textContent = 'Opened ' + showCode(code) + (cfg.names ? ' (' + cfg.names + ')' : '') + '. To see its photos on this iPad too, tap Bring back the photos from the online gallery.';
+      toast('Event ' + showCode(code) + ' opened');
+    } catch (e) { out.textContent = 'The event could not be opened just now. Check the internet and try again.'; }
+  }
+  let evPulling = false;
+  async function evPhotos() {
+    const out = $('#evOut'); if (evPulling) return;
+    if (!galleryOn()) { out.textContent = 'The online gallery is switched off for this event.'; return; }
+    if (practiceOff || net === 'off') { out.textContent = 'Bringing photos back needs the internet.'; return; }
+    evPulling = true; out.textContent = 'Looking in the online gallery…';
+    try {
+      const have = new Set(); [...sessionShots].forEach(b => { const u = links.get(b); const m = u && u.match(/\/upload\/(?:v\d+\/)?(.+)\.\w+$/); if (m) have.add(m[1]); });
+      const want = [];
+      for (const [tag, book] of [[galTag(), false], [galTag() + '-notes', true]]) (await evList(tag)).forEach(it => { if (!have.has(it.public_id)) want.push({ it, book, tag }); });
+      want.sort((a, b) => String(a.it.created_at).localeCompare(String(b.it.created_at)));
+      if (!want.length) { out.textContent = 'Everything from the online gallery is already on this iPad.'; return; }
+      let got = 0;
+      for (const w of want) {
+        out.textContent = 'Bringing back ' + (got + 1) + ' of ' + want.length + '…';
+        try {
+          const url = deliver(w.it), blob = await (await fetch(url)).blob();
+          sessionShots.push(blob); links.set(blob, url); upDone.add(blob);
+          if (w.book) books.add(blob); else { toGal.add(blob); if ((blob.type || '').indexOf('gif') < 0) { recent.push(blob); if (recent.length > 14) recent.shift(); } }
+          keys.set(blob, idbAdd({ blob:blob, t:Date.parse(w.it.created_at) || Date.now(), book:w.book, wall:!w.book, up:true, url:url, tag:w.tag }));
+          got++;
+        } catch (e) {}
+      }
+      out.textContent = 'Brought back ' + got + (got === 1 ? ' photo' : ' photos') + (got < want.length ? ' (' + (want.length - got) + ' could not be fetched; try again)' : '') + '. They are in Saved photos and on See the photos so far. The guests’ own photos and the originals are only on the iPad that took them.';
+      renderGallery();
+    } catch (e) { out.textContent = 'The online gallery could not be read just now. Try again in a minute.'; }
+    finally { evPulling = false; }
+  }
+  setTimeout(() => evPush(), 20000);   // a booth set up before codes existed saves its event online soon after opening
+  $('#evSave').addEventListener('click', () => { evDirty = true; evPush(true); });
+  $('#evLoad').addEventListener('click', evOpen);
+  $('#evPhotos').addEventListener('click', evPhotos);
 
   /* ---------- 4. take it with you: AirDrop, QR code, email ---------- */
   const base = () => slug(cfg.names || 'tinyinvites') || 'tinyinvites';
@@ -1990,7 +2235,7 @@
         try { await navigator.clipboard.writeText(u); toast('Gallery link copied'); } catch (e) { toast('Press and hold the link to copy it'); }
       });
       const row = document.createElement('div'); row.className = 'rowbtns'; row.style.marginTop = '10px'; row.appendChild(sb); gl.appendChild(row);
-      const note = document.createElement('div'); note.textContent = dx ? 'Guests are asked to download by ' + longDay(dx) + ', 23:59 (' + KEEP_DAYS + ' days after the event). After that, delete the photos in Cloudinary: Media Library, search tag:' + galTag() + ', select all, delete.' : 'Add the event date above (for example 14 June 2027) so the gallery shows guests the download deadline.'; gl.appendChild(note);
+      const note = document.createElement('div'); note.textContent = dx ? 'Guests are asked to download by ' + longDay(dx) + ', 23:59 (' + KEEP_DAYS + ' days after the event). After that, delete the photos in Cloudinary. ' + delHow() : 'Add the event date above (for example 14 June 2027) so the gallery shows guests the download deadline.'; gl.appendChild(note);
     } else gl.textContent = cfg.gallery ? 'Add the cloud name and upload preset above to switch the gallery on.' : 'The gallery is off.';
     $$('[data-k]').forEach(el => { const k = el.dataset.k; if (el.classList.contains('toggle')) el.classList.toggle('on', !!cfg[k]); else if (document.activeElement !== el) el.value = cfg[k]; });
     applyStart(); pillVis();
@@ -2117,10 +2362,19 @@
     rows.push(off ? ['ok', 'Works without internet'] : ['warn', 'Not ready to work offline yet: ' + (window.__swErr ? 'the offline helper did not install (' + window.__swErr + '). Check pod-sw.js is uploaded next to express.html.' : 'open the booth once with internet, then close it and open it again.')]);
     if (galleryOn()) rows.push(pending.size ? ['wait', pending.size + (pending.size === 1 ? ' photo' : ' photos') + ' waiting to go to the online gallery. They go by themselves when the booth is online.'] : ['ok', 'Online gallery up to date']);
     try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) rows.push([e.quota && e.usage / e.quota > 0.85 ? 'warn' : 'ok', 'Storage: ' + mb(e.usage) + ' used' + (e.quota ? ' of ' + mb(e.quota) : '')]); } } catch (e) {}
+    if (storeFails) rows.push(['warn', storeFails + (storeFails === 1 ? ' photo' : ' photos') + ' could not be saved on this iPad, probably because it is full. Export and delete the originals below, or free space in the iPad\u2019s own settings.']);
+    // the hidden risks, made visible
+    const home = navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    rows.push(home ? ['ok', 'Opened from the Home Screen icon'] : ['warn', 'Opened in a Safari tab. A tab keeps its own separate photos and settings, and Safari can clear them after 7 days without use. Open the booth from its Home Screen icon (in Safari: Share, Add to Home Screen).']);
+    let kept = false; try { kept = !!(navigator.storage && navigator.storage.persisted && await navigator.storage.persisted()); } catch (e) {}
+    if (kept || home) rows.push(['ok', 'Photos on this iPad are protected from Safari\u2019s clean-up']);
+    rows.push(evDirty || evBusy ? ['wait', 'Event code ' + showCode(cfg.evCode) + ': the latest changes are not online yet' + (net === 'good' ? ', saving shortly' : ', they go when the internet is back')] : evRemote.at ? ['ok', 'Event code ' + showCode(cfg.evCode) + ' is saved online'] : ['warn', 'Event code ' + showCode(cfg.evCode) + ' is not saved online yet. Tap Save it online now under Event code.']);
+    if (galleryOn()) { const dx = deleteAt(cfg.date); rows.push(dx ? ['ok', 'Guests see the download deadline: ' + longDay(dx) + ', 23:59'] : ['warn', 'No event date the booth can read, so guests see no download deadline. Add it under The event, for example 14 June 2027.']); }
+    if (upErr) rows.push(['warn', 'Cloudinary refused the last upload: \u201c' + upErr.msg + '\u201d. Photos wait safely on the iPad and it keeps trying. If it mentions a limit or quota, check your usage on the Cloudinary dashboard.']);
     box.innerHTML = '';
     rows.forEach(([k, t]) => { const li = document.createElement('li'); li.className = k; li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = t; box.appendChild(li); });
   }
-  function openSettings() { renderGallery(); renderRaw(); paintStatus(); show('settings'); }
+  function openSettings() { renderGallery(); renderRaw(); paintStatus(); evPaint(); show('settings'); }
 
   /* ---------- wiring ---------- */
   document.addEventListener('pointerdown', () => { unlockAudio(); arm(); keepAwake(); if (video.srcObject && video.paused) video.play().catch(() => {}); }, true);
@@ -2158,16 +2412,51 @@
   $('#bookSave').addEventListener('click', saveBook);
   $('#bookPdf').addEventListener('click', makeBookPDF);
   $('#bookShare').addEventListener('click', () => { const l = bookShots(); if (l.length) shareBlobs(l, 'guest-book'); else $('#bookOut').textContent = 'There are no guest book notes yet.'; });
-  let newArmed = false;
-  $('#newEvent').addEventListener('click', () => {
-    const b = $('#newEvent');
-    if (!newArmed) { newArmed = true; b.textContent = pending.size ? ('Tap again. ' + pending.size + (pending.size === 1 ? ' photo has' : ' photos have') + ' not reached the online gallery yet and will be lost') : 'Tap again: this clears the iPad. The online gallery stays'; setTimeout(() => { newArmed = false; b.textContent = 'Start a new event'; }, 4000); return; }
-    newArmed = false; b.textContent = 'Start a new event';
+  let newArmed = false, fnTimer = null;
+  function doNewEvent() {
     sessionShots.length = 0; recent = []; forgetThumbs(); urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear(); keys.clear(); pending.clear(); idbClear();
     try { localStorage.removeItem('ti_start'); } catch (e) {} startPic = null;
-    cfg.event = ''; cfg.names = ''; cfg.date = ''; save(); applyCfg(); renderGallery();
-    $('#bookOut').textContent = 'Cleared, including the start screen picture. Set the new names, date and gallery name above.';
-    toast('Ready for a new event');
+    cfg.event = ''; cfg.names = ''; cfg.date = ''; cfg.evCode = newCode(); evRemote = {}; evRemoteSave(); save(); applyCfg(); renderGallery(); evPaint();
+    $('#bookOut').textContent = 'Cleared, including the start screen picture. This new event has its own code, shown under Event code. Set the new names, date and gallery name above.';
+    toast('Ready for a new event. It has its own new code.');
+  }
+  // the Start a new event button first opens Finish the event: uploads, code, link, deadline, originals
+  function openFinish() { newArmed = false; evPush(); show('finish'); paintFinish(false); clearInterval(fnTimer); fnTimer = setInterval(() => { if (cur !== 'finish') { clearInterval(fnTimer); return; } paintFinish(true); }, 2000); }
+  async function paintFinish(light) {
+    const rows = [], n = sessionShots.filter(b => !books.has(b)).length, nb = bookShots().length;
+    rows.push(['ok', n + (n === 1 ? ' keepsake' : ' keepsakes') + ' and ' + nb + (nb === 1 ? ' guest book note' : ' guest book notes') + ' on this iPad']);
+    if (galleryOn()) rows.push(pending.size ? ['wait', pending.size + ' still going to the online gallery. Keep the iPad online with this screen open' + (upErr ? ': Cloudinary is refusing them (\u201c' + upErr.msg + '\u201d)' : net === 'good' ? ': uploading now.' : ': waiting for the internet.')] : ['ok', 'Everything is in the online gallery']);
+    rows.push(evDirty || evBusy ? ['wait', 'Saving the event online\u2026'] : evRemote.at ? ['ok', 'The event is saved online, so its code works on any iPad'] : ['warn', 'The event is not saved online yet: it needs the internet']);
+    if (storeFails) rows.push(['warn', storeFails + (storeFails === 1 ? ' photo' : ' photos') + ' could not be saved on this iPad (it may be full)']);
+    const ul = $('#fnStatus'); ul.innerHTML = '';
+    rows.forEach(([k, t]) => { const li = document.createElement('li'); li.className = k; li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = t; ul.appendChild(li); });
+    $('#fnCode').textContent = showCode(cfg.evCode);
+    if (!newArmed) $('#fnNew').textContent = pending.size ? 'Start anyway (' + pending.size + ' not uploaded)' : 'Start the new event';
+    if (light) return;
+    const fl = $('#fnLink'); fl.innerHTML = '';
+    if (galleryOn()) {
+      const u = galURL(), a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u; fl.appendChild(a);
+      const dx = deleteAt(cfg.date), d = document.createElement('div');
+      d.textContent = (dx ? 'Guests can download until ' + longDay(dx) + ', 23:59. After that, delete the photos in Cloudinary. ' : 'No event date the booth can read, so guests see no download deadline. To delete the photos later: ') + delHow();
+      fl.appendChild(d);
+    } else fl.textContent = 'The online gallery is off for this event.';
+    const list = await rawAll(), bt = $('#fnRaw'); bt.innerHTML = '';
+    $('#fnRawN').textContent = list.length ? list.length + ' full-size originals are only on this iPad. Export them before starting the new event: Save to Files, or AirDrop to your Mac.' : 'No original photos on this iPad.';
+    for (let i = 0; i < list.length; i += 20) { const z = Math.min(i + 20, list.length), btn = document.createElement('button'); btn.className = 'btn line small'; btn.textContent = 'Export ' + (i + 1) + ' to ' + z; btn.addEventListener('click', () => shareBlobs(list.slice(i, z), 'original-' + (i + 1))); bt.appendChild(btn); }
+  }
+  $('#newEvent').addEventListener('click', openFinish);
+  $('#fnBack').addEventListener('click', openSettings);
+  $('#fnShare').addEventListener('click', async () => {
+    const dx = deleteAt(cfg.date), lines = [(cfg.names || 'Tiny Invites photo booth') + (cfg.date ? ', ' + cfg.date : ''), 'Event code: ' + showCode(cfg.evCode)];
+    if (galleryOn()) { lines.push('Gallery: ' + galURL()); if (dx) lines.push('Photos can be downloaded until ' + longDay(dx) + ', 23:59.'); }
+    const text = lines.join('\n');
+    try { if (navigator.share) { await navigator.share({ title:'Photo booth: ' + (cfg.names || 'event'), text:text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); toast('Copied: code, link and deadline'); } catch (e) { toast('Sharing is not available here'); }
+  });
+  $('#fnNew').addEventListener('click', () => {
+    const b = $('#fnNew');
+    if (!newArmed) { newArmed = true; b.textContent = pending.size ? 'Tap again: ' + pending.size + (pending.size === 1 ? ' photo has' : ' photos have') + ' not reached the gallery and will be lost' : 'Tap again: this clears the iPad. The online gallery stays'; setTimeout(() => { newArmed = false; if (cur === 'finish') paintFinish(true); }, 4000); return; }
+    newArmed = false; doNewEvent(); openSettings();
   });
   $('#logoFile').addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -2207,11 +2496,11 @@
   $('#galTestBtn').addEventListener('click', testCloud);
   $('#rescue').addEventListener('click', () => { video.play().catch(() => {}); camShowError(''); ensureCamera(true); });
   $('#camSel').addEventListener('change', e => { cfg.camId = e.target.value; save(); startCamera(e.target.value); });
-  $('#closeSet').addEventListener('click', goHome);
+  $('#closeSet').addEventListener('click', () => { evPush(); goHome(); });
   let taps = 0, tapT; $('#gear').addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 1000); if (taps >= 3 && !busy) { taps = 0; openSettings(); } });
 
   // an unattended booth resets itself: quicker than the full booth, because the queue moves faster
-  let idleT; function arm() { clearTimeout(idleT); idleT = setTimeout(() => { if (busy || cur === 'attract' || cur === 'settings' || cur === 'nettest' || cur === 'proc') { arm(); return; } goHome(); }, 60000); }
+  let idleT; function arm() { clearTimeout(idleT); idleT = setTimeout(() => { if (busy || cur === 'attract' || cur === 'settings' || cur === 'nettest' || cur === 'proc' || cur === 'finish') { arm(); return; } goHome(); }, 60000); }
   /* ---------- resting between guests, so the iPad lasts a long night ----------
      With nobody at the booth the camera is the biggest drain, and on the start screen it is not even
      shown. After a quiet spell it is switched off; the first touch switches it back on, and the
@@ -2232,7 +2521,7 @@
   function photoState() {
     const n = sessionShots.filter(b => !books.has(b)).length, saved = n + (n === 1 ? ' keepsake' : ' keepsakes') + ' saved on this iPad';
     if (!galleryOn()) return saved;
-    return saved + (pending.size ? ' · ' + pending.size + ' waiting to go to the online gallery' + (net === 'good' ? ', uploading now' : ', they go when the internet is back') : ' · all in the online gallery ✓');
+    return saved + (pending.size ? ' · ' + pending.size + ' waiting to go to the online gallery' + (upErr ? ': Cloudinary is refusing uploads, see Booth status in settings' : net === 'good' ? ', uploading now' : ', they go when the internet is back') : ' · all in the online gallery ✓') + (storeFails ? ' · this iPad may be full, see settings' : '');
   }
   function sleepScreen(on) { const z = $('#sleep'); if (on) { $('#sleepS').textContent = photoState(); z.classList.add('on'); } else if (z.classList.contains('on')) { z.classList.remove('on'); toast(photoState()); } }
   setInterval(() => {
@@ -2253,7 +2542,7 @@
   loadLogo(); loadStart(); applyCfg(); setTimeout(showLogo, 300);
   (async () => { db = await idbOpen(); const all = await idbAll(); all.forEach(e => { const r = e.rec; if (r && r.blob) { sessionShots.push(r.blob); keys.set(r.blob, Promise.resolve(e.key)); if (r.book) books.add(r.blob); if (r.url) links.set(r.blob, r.url); if (r.up) upDone.add(r.blob); if (!r.book && (r.blob.type || '').indexOf('gif') < 0) recent.push(r.blob); if (r.tag && !r.book) toGal.add(r.blob); if (r.wall === false && !r.book) hideWall.add(r.blob); if (r.up === false && r.tag && galleryOn()) push(r.blob); } }); recent = recent.slice(-14); })();
   ensureCamera(true); checkNet(); paintNet(); show(cur);
-  rawOpen().then(d => { rawDB = d; });
+  rawOpen().then(d => { rawDB = d; setTimeout(tryResume, 600); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
   window.__booth = { cfg:cfg, apply:applyCfg, state:() => ({ cur:cur, busy:busy, napping:napping, six:six.length, sel:selected.length, look:look, shots:sessionShots.length, pending:pending.size }) };
 })();

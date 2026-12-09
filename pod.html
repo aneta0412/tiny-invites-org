@@ -196,6 +196,22 @@
   #gWall img { width:100%; display:block; }
   #galpage footer { text-align:center; font-size:14px; font-weight:300; color:var(--muted); margin-top:32px; line-height:1.7; }
   #galpage footer em { font-family:var(--fd); font-size:17px; }
+  /* select several photos and send them all at once (phone share sheet: Mail, WhatsApp, AirDrop, Save) */
+  #gPick { font:inherit; font-size:15px; background:none; border:1px solid var(--gold); color:var(--ink); border-radius:999px; padding:10px 22px; margin-top:18px; cursor:pointer; }
+  #gPick:empty, html.picking #gPick { display:none; }
+  #gWall a { position:relative; }
+  #gWall a i.tick { display:none; position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; border:2px solid #fff; background:rgba(0,0,0,.25); box-shadow:0 1px 4px rgba(0,0,0,.4); font-style:normal; color:#fff; font-size:17px; line-height:26px; text-align:center; }
+  html.picking #gWall a i.tick { display:block; }
+  #gWall a.on i.tick { background:var(--gold); }
+  #gWall a.on i.tick::after { content:'\2713'; }
+  #gWall a.on img { opacity:.75; }
+  #gBar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:5; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--soft); align-items:center; justify-content:center; gap:10px; }
+  html.picking #gBar { display:flex; }
+  html.picking #galpage { padding-bottom:120px; }
+  #gBar span { flex:1; max-width:420px; font-size:14px; color:var(--muted); line-height:1.4; }
+  #gBar button { font:inherit; font-size:15px; border-radius:999px; padding:10px 18px; border:1px solid var(--gold); background:none; color:var(--ink); cursor:pointer; }
+  #gBar #gSend { background:var(--gold); border-color:var(--gold); color:#fff; }
+  #gBar #gSend:disabled { opacity:.45; }
 
   @media (orientation:landscape) {
     #attract .logo { width:32vmin; max-width:300px; margin-bottom:2.4vmin; }
@@ -210,9 +226,10 @@
 </head>
 <body data-theme="ivory">
 <div id="galpage">
-  <header><h1 id="gTitle"></h1><p id="gDate"></p><p id="gStat"></p></header>
+  <header><h1 id="gTitle"></h1><p id="gDate"></p><p id="gStat"></p><button id="gPick" type="button"></button></header>
   <div id="gWall"></div>
-  <footer>Tap a photo to open it, then press and hold to save it.<br><em>provided to you by Tiny Invites</em></footer>
+  <footer>Tap a photo to open it, then press and hold to save it.<br>Or tap Select photos to send several at once, to yourself or your friends.<br><em>provided to you by Tiny Invites</em></footer>
+  <div id="gBar"><span id="gCount"></span><button id="gCancel" type="button">Cancel</button><button id="gSend" type="button">Send</button></div>
 </div>
 <div id="app">
   <div id="stage">
@@ -435,26 +452,82 @@
     const tag = QS.get('g').replace(/[^a-z0-9-]/gi, ''), cloud = QS.get('c').replace(/[^a-z0-9_-]/gi, '');
     document.documentElement.classList.add('gal'); document.body.dataset.theme = THEMES[QS.get('t')] ? QS.get('t') : 'ivory';
     $('#gTitle').textContent = QS.get('n') || 'Tiny Invites'; $('#gDate').textContent = QS.get('d') || '';
-    const seen = new Set(), wall = $('#gWall'), stat = $('#gStat'); let first = true;
+    const seen = new Set(), wall = $('#gWall'), stat = $('#gStat'); let first = true, offline = false;
     const base = 'https://res.cloudinary.com/' + cloud + '/image/upload/';
     async function load() {
       try {
         const r = await fetch('https://res.cloudinary.com/' + cloud + '/image/list/' + tag + '.json', { cache:'no-store' });
-        if (!r.ok) throw new Error('none');
-        const items = ((await r.json()).resources || []).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
+        if (!r.ok && r.status !== 404) throw new Error('offline');      // 404 just means no photos yet
+        const items = (r.ok ? ((await r.json()).resources || []) : []).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
         items.forEach(it => {
           if (seen.has(it.public_id)) return; seen.add(it.public_id);
           const full = base + 'v' + it.version + '/' + it.public_id + '.' + it.format;
           const a = document.createElement('a'); a.href = full; a.target = '_blank'; a.rel = 'noopener';
+          a.dataset.id = it.public_id; a.dataset.full = full; a.dataset.ext = it.format;
+          const tick = document.createElement('i'); tick.className = 'tick'; a.appendChild(tick);
           const img = new Image(); img.loading = 'lazy'; img.alt = 'Photo from the booth';
-          img.src = it.format === 'gif' ? full : base + 'c_limit,w_700,q_auto/v' + it.version + '/' + it.public_id + '.jpg';
+          // small, still-moving thumbnails: about a sixth of the full GIF, so the wall loads fast on party Wi-Fi or mobile data
+          img.src = it.format === 'gif' ? base + 'c_limit,w_480,fl_lossy,q_auto/v' + it.version + '/' + it.public_id + '.gif'
+                                        : base + 'c_limit,w_700,q_auto,f_auto/v' + it.version + '/' + it.public_id + '.jpg';
+          img.onerror = () => { if (img.src !== full) img.src = full; };   // a thumbnail that fails falls back to the original
           if (!first) a.className = 'new'; a.appendChild(img); wall.insertBefore(a, wall.firstChild);
         });
-        first = false;
-      } catch (e) {}
-      stat.textContent = seen.size ? (seen.size + (seen.size === 1 ? ' photo' : ' photos') + '. New ones appear here within a minute or so.') : 'No photos yet. They appear here within a minute or so of being taken.';
+        first = false; offline = false;
+      } catch (e) { offline = true; }
+      stat.textContent = offline
+        ? (seen.size ? seen.size + (seen.size === 1 ? ' photo' : ' photos') + '. No internet just now: new ones appear when it is back.' : 'No internet just now. The photos appear when it is back; this page keeps trying.')
+        : (seen.size ? (seen.size + (seen.size === 1 ? ' photo' : ' photos') + '. New ones appear here within a minute or so.') : 'No photos yet. They appear here within a minute or so of being taken.');
+      $('#gPick').textContent = seen.size ? 'Select photos to send' : '';
     }
-    load(); setInterval(load, 30000);
+
+    /* Select several photos, then send them together through the phone's share sheet.
+       Each photo is downloaded as soon as it is ticked, so Send can open the share sheet straight away
+       (phones only allow it right after a tap). */
+    const MAX = 20, picked = new Map();   // public_id -> { a, ext, blob }
+    const html = document.documentElement, countEl = $('#gCount'), sendBtn = $('#gSend');
+    function updBar() {
+      const n = picked.size, ready = [...picked.values()].every(p => p.blob);
+      countEl.textContent = !n ? 'Tap the photos you want, yours and your friends\'.' : (n + (n === 1 ? ' photo' : ' photos') + ' selected' + (ready ? '' : ' (getting them ready…)'));
+      sendBtn.disabled = !n || !ready;
+      sendBtn.textContent = n ? 'Send ' + n : 'Send';
+    }
+    function stopPicking() { picked.forEach(p => p.a.classList.remove('on')); picked.clear(); html.classList.remove('picking'); }
+    $('#gPick').addEventListener('click', () => { html.classList.add('picking'); updBar(); });
+    $('#gCancel').addEventListener('click', stopPicking);
+    wall.addEventListener('click', e => {
+      if (!html.classList.contains('picking')) return;
+      const a = e.target.closest('a'); if (!a) return;
+      e.preventDefault();
+      const id = a.dataset.id;
+      if (picked.has(id)) { picked.delete(id); a.classList.remove('on'); updBar(); return; }
+      if (picked.size >= MAX) { countEl.textContent = 'Up to ' + MAX + ' photos at a time.'; return; }
+      const p = { a, ext: a.dataset.ext || 'jpg', blob: null };
+      picked.set(id, p); a.classList.add('on'); updBar();
+      fetch(a.dataset.full).then(r => { if (!r.ok) throw new Error('get'); return r.blob(); })
+        .then(b => { p.blob = b; updBar(); })
+        .catch(() => { picked.delete(id); a.classList.remove('on'); updBar(); countEl.textContent = 'That photo could not be fetched. Check your signal and tap it again.'; });
+    });
+    sendBtn.addEventListener('click', async () => {
+      const list = [...picked.values()]; if (!list.length || list.some(p => !p.blob)) return;
+      const files = list.map((p, i) => new File([p.blob], 'tiny-invites-photo-' + (i + 1) + '.' + p.ext, { type: p.blob.type || (p.ext === 'gif' ? 'image/gif' : 'image/jpeg') }));
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files, title: $('#gTitle').textContent }); stopPicking(); }
+        catch (err) { if (err && err.name !== 'AbortError') countEl.textContent = 'Sending did not work. Try fewer photos at a time.'; }
+        return;
+      }
+      // computers and older browsers: download them instead
+      files.forEach((f, i) => setTimeout(() => {
+        const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = f.name;
+        document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+      }, i * 400));
+      countEl.textContent = 'Downloading ' + files.length + (files.length === 1 ? ' photo' : ' photos') + '.';
+      setTimeout(stopPicking, files.length * 400 + 1500);
+    });
+
+    // refresh every 30 s while the page is on screen; not in the background (kinder to guests' batteries and data)
+    load(); setInterval(() => { if (!document.hidden) load(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+    window.addEventListener('online', load);
     return;
   }
 
@@ -805,7 +878,7 @@
   function upload(blob) {
     if (uploads.has(blob)) return uploads.get(blob);
     const p = (async () => {
-      const fd = new FormData(); fd.append('file', blob); fd.append('upload_preset', preset1());
+      const fd = new FormData(); fd.append('file', blob, 'tiny-invites-photo.' + ((blob.type || '').indexOf('gif') >= 0 ? 'gif' : 'jpg')); fd.append('upload_preset', preset1());   // a real file name, so Cloudinary knows it is a picture
       if (galleryOn()) fd.append('tags', books.has(blob) ? galTag() + '-notes' : galTag());
       const r = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(cfg.cloud) + '/image/upload', { method:'POST', body:fd });
       const j = await r.json(); if (!j.secure_url) throw new Error((j.error && j.error.message) || 'upload failed'); return j.secure_url;
@@ -863,7 +936,7 @@
     let good = '', last = '';
     for (const p of list) {
       try {
-        const fd = new FormData(); fd.append('file', blob); fd.append('upload_preset', p); fd.append('tags', 'ti-test');
+        const fd = new FormData(); fd.append('file', blob, 'connection-test.jpg'); fd.append('upload_preset', p); fd.append('tags', 'ti-test');
         const r = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(cloud) + '/image/upload', { method:'POST', body:fd });
         const j = await r.json();
         if (j.secure_url) { good = p; break; }

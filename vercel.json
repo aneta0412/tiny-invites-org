@@ -113,6 +113,10 @@
     {
       "source": "/api/cloudinary-sign",
       "destination": "/api/party?action=cloudinary-sign"
+    },
+    {
+      "source": "/api/pod-admin",
+      "destination": "/api/party?action=pod-admin"
     }
   ]
 }

@@ -213,6 +213,36 @@
   #gBar #gSend { background:var(--gold); border-color:var(--gold); color:#fff; }
   #gBar #gSend:disabled { opacity:.45; }
 
+  /* Host mode (PIN-protected): only visible to the host after unlocking */
+  #gHostLink { display:inline-block; margin-top:18px; font:inherit; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); opacity:.55; background:none; border:0; cursor:pointer; padding:6px 10px; }
+  #gHostLink:hover { opacity:1; }
+  html.host #gHostLink { display:none; }
+  #hBar { display:none; position:sticky; top:0; z-index:6; margin:-36px -16px 22px; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--soft); box-shadow:0 2px 12px rgba(90,70,40,.08); align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+  html.host #hBar { display:flex; }
+  #hBar .hlabel { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-right:6px; }
+  #hBar button, #hModal button { font:inherit; font-size:14px; border-radius:999px; padding:9px 16px; border:1px solid var(--gold); background:none; color:var(--ink); cursor:pointer; }
+  #hBar button.primary, #hModal button.primary { background:var(--gold); color:#fff; }
+  #hBar button.danger { border-color:#b4483c; color:#b4483c; }
+  #hBar button:disabled, #hModal button:disabled { opacity:.45; cursor:default; }
+  #hStatus { flex-basis:100%; text-align:center; font-size:13px; color:var(--muted); }
+  #hStatus:empty { display:none; }
+  #hFile { display:none; }
+  #gWall a i.hpick { display:none; position:absolute; top:8px; left:8px; width:30px; height:30px; border-radius:50%; border:2px solid #fff; background:rgba(0,0,0,.3); box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  html.hdel #gWall a i.hpick { display:block; }
+  #gWall a.hsel i.hpick { background:#b4483c; }
+  #gWall a.hsel i.hpick::after { content:'\2713'; position:absolute; inset:0; color:#fff; font-size:17px; line-height:26px; text-align:center; font-style:normal; }
+  #gWall a.hsel img { opacity:.7; }
+  #hModal { display:none; position:fixed; inset:0; z-index:20; background:rgba(30,24,16,.45); align-items:center; justify-content:center; padding:20px; }
+  #hModal.open { display:flex; }
+  #hModal .box { background:var(--card); border:1px solid var(--soft); border-radius:16px; padding:26px 24px; width:100%; max-width:340px; text-align:center; box-shadow:0 20px 60px rgba(30,24,16,.3); }
+  #hModal h2 { font-family:var(--fd); font-weight:500; font-style:italic; font-size:30px; margin:0 0 6px; color:var(--ink); }
+  #hModal p { font-size:14px; color:var(--muted); margin:0 0 14px; }
+  #hPin { font:inherit; font-size:22px; letter-spacing:.3em; text-align:center; width:100%; padding:10px; border:1px solid var(--soft); border-radius:10px; background:#fff; color:var(--ink); }
+  #hPinMsg { min-height:20px; margin-top:10px; font-size:13px; color:#b4483c; }
+  #hModal .row { display:flex; gap:8px; justify-content:center; margin-top:12px; }
+  #hToast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(16px); z-index:30; background:#2b2520; color:#fff; padding:11px 18px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; max-width:88vw; text-align:center; }
+  #hToast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
   @media (orientation:landscape) {
     #attract .logo { width:32vmin; max-width:300px; margin-bottom:2.4vmin; }
     #attract .names { font-size:7vmin; } #attract.personal .names { font-size:6.6vmin; }
@@ -228,8 +258,27 @@
 <div id="galpage">
   <header><h1 id="gTitle"></h1><p id="gDate"></p><p id="gStat"></p><button id="gPick" type="button"></button></header>
   <div id="gWall"></div>
-  <footer>Tap a photo to open it, then press and hold to save it.<br>Or tap Select photos to send several at once, to yourself or your friends.<br><em>provided to you by Tiny Invites</em></footer>
+  <footer>Tap a photo to open it, then press and hold to save it.<br>Or tap Select photos to send several at once, to yourself or your friends.<br><em>provided to you by Tiny Invites</em><br><button id="gHostLink" type="button">Host</button></footer>
   <div id="gBar"><span id="gCount"></span><button id="gCancel" type="button">Cancel</button><button id="gSend" type="button">Send</button></div>
+  <div id="hBar" role="toolbar" aria-label="Host tools">
+    <span class="hlabel">Host mode</span>
+    <button id="hUpload" type="button" class="primary">Upload photos</button>
+    <input id="hFile" type="file" accept="image/*,.heic,.heif,.gif" multiple>
+    <button id="hDelMode" type="button">Delete photos</button>
+    <button id="hDelSel" type="button" class="danger" hidden>Delete selected (0)</button>
+    <button id="hLock" type="button">Lock</button>
+    <div id="hStatus" role="status"></div>
+  </div>
+  <div id="hModal" role="dialog" aria-modal="true" aria-labelledby="hModalTitle">
+    <form class="box" id="hForm">
+      <h2 id="hModalTitle">Host mode</h2>
+      <p>Enter your Host PIN to upload or delete photos in this gallery.</p>
+      <input id="hPin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Host PIN">
+      <div id="hPinMsg" role="alert"></div>
+      <div class="row"><button type="button" id="hCancel">Cancel</button><button type="submit" class="primary" id="hUnlock">Unlock</button></div>
+    </form>
+  </div>
+  <div id="hToast" role="status"></div>
 </div>
 <div id="app">
   <div id="stage">
@@ -458,7 +507,10 @@
       try {
         const r = await fetch('https://res.cloudinary.com/' + cloud + '/image/list/' + tag + '.json', { cache:'no-store' });
         if (!r.ok && r.status !== 404) throw new Error('offline');      // 404 just means no photos yet
-        const items = (r.ok ? ((await r.json()).resources || []) : []).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
+        let items = (r.ok ? ((await r.json()).resources || []) : []).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
+        // Host mode: Cloudinary's public list can lag up to about a minute after a delete, so don't bring back
+        // photos the host has just deleted from this page.
+        if (window.hostDeleted && window.hostDeleted.size) items = items.filter(it => !window.hostDeleted.has(it.public_id));
         // Take down photos that were deleted from the gallery since this page opened (a 404 means none are left).
         // Skipped if the list looks cut short (Cloudinary returns at most 1000), so nothing real is ever hidden.
         if (items.length < 1000) {
@@ -538,6 +590,163 @@
     load(); setInterval(() => { if (!document.hidden) load(); }, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
     window.addEventListener('online', load);
+
+    /* ---------- Host mode: upload photos/GIFs into this gallery and delete unwanted ones (PIN-protected) ----------
+       The PIN is checked by /api/pod-admin on the server and kept only in sessionStorage for this tab. */
+    (function hostMode() {
+      const html = document.documentElement;
+      const link = $('#gHostLink'), modal = $('#hModal'), form = $('#hForm'), pinInput = $('#hPin'), pinMsg = $('#hPinMsg');
+      const uploadBtn = $('#hUpload'), fileInput = $('#hFile'), delModeBtn = $('#hDelMode'), delSelBtn = $('#hDelSel'), lockBtn = $('#hLock');
+      const statusEl = $('#hStatus'), toastEl = $('#hToast');
+      const KEY = 'ti_pod_host_pin';
+      window.hostDeleted = window.hostDeleted || new Set();
+      let pin = ''; try { pin = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+      const hsel = new Set();   // public_ids marked for deletion
+      let busy = false;
+
+      async function api(payload) {
+        let r;
+        try {
+          r = await fetch('/api/pod-admin', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(Object.assign({ pin: pin }, payload)) });
+        } catch (e) { const err = new Error('No internet just now. Please try again.'); err.code = 'network'; throw err; }
+        let data = {}; try { data = await r.json(); } catch (e) {}
+        if (!r.ok) {
+          const err = new Error(data.error || (r.status === 404 ? 'Host mode is not on the website yet.' : 'Something went wrong. Please try again.'));
+          err.status = r.status; throw err;
+        }
+        return data;
+      }
+      function wrongPin(err) { return err && err.status === 401; }
+      let toastT;
+      function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); }
+      function status(msg) { statusEl.textContent = msg || ''; }
+
+      function openModal() { pinMsg.textContent = ''; pinInput.value = ''; modal.classList.add('open'); setTimeout(() => pinInput.focus(), 50); }
+      function closeModal() { modal.classList.remove('open'); }
+      function unlock() { html.classList.add('host'); }
+      function lock() {
+        pin = ''; try { sessionStorage.removeItem(KEY); } catch (e) {}
+        html.classList.remove('host'); setDeleteMode(false); status('');
+      }
+      function lockedOut(err) {   // PIN no longer accepted (changed on the server) -> ask again
+        lock(); openModal(); pinMsg.textContent = err.message || 'Please enter your Host PIN again.';
+      }
+
+      link.addEventListener('click', () => { if (pin) { unlock(); } else { openModal(); } });
+      $('#hCancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        if (!entered) { pinMsg.textContent = 'Please enter your PIN.'; return; }
+        const btn = $('#hUnlock'); btn.disabled = true; btn.textContent = 'Checking…'; pinMsg.textContent = '';
+        const before = pin; pin = entered;
+        try {
+          const r = await api({ action:'verify' });
+          if (r.cloudName && r.cloudName !== cloud) pinMsg.textContent = '';
+          try { sessionStorage.setItem(KEY, pin); } catch (e) {}
+          closeModal(); unlock();
+        } catch (err) {
+          pin = before;
+          pinMsg.textContent = wrongPin(err) ? 'That PIN is not right. Please try again.' : err.message;
+          pinInput.select();
+        } finally { btn.disabled = false; btn.textContent = 'Unlock'; }
+      });
+      lockBtn.addEventListener('click', lock);
+
+      // Resume Host mode in this tab if it was unlocked earlier
+      if (pin) unlock();
+
+      /* Upload */
+      uploadBtn.addEventListener('click', () => { if (!busy) fileInput.click(); });
+      fileInput.addEventListener('change', async () => {
+        const files = [...(fileInput.files || [])]; fileInput.value = '';
+        if (!files.length || busy) return;
+        busy = true; uploadBtn.disabled = true;
+        let done = 0; const failed = [];
+        try {
+          const sig = await api({ action:'sign-upload', tag: tag });   // one signature covers the whole batch (valid 1 hour)
+          for (let i = 0; i < files.length; i++) {
+            status('Uploading ' + (i + 1) + ' of ' + files.length + '…');
+            const fd = new FormData();
+            fd.append('file', files[i]);
+            fd.append('api_key', sig.apiKey);
+            fd.append('timestamp', String(sig.timestamp));
+            fd.append('signature', sig.signature);
+            fd.append('tags', sig.tags);
+            fd.append('folder', sig.folder);
+            fd.append('allowed_formats', sig.allowed_formats);
+            try {
+              const r = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(sig.cloudName) + '/image/upload', { method:'POST', body: fd });
+              const j = await r.json().catch(() => ({}));
+              if (!r.ok) throw new Error((j.error && j.error.message) || 'upload failed');
+              done++;
+              await load();   // show it on the wall straight away
+            } catch (e) { failed.push(files[i].name); }
+          }
+          status('');
+          toast(failed.length ? (done + ' uploaded, ' + failed.length + ' failed. Please try those again.') : (done === 1 ? 'Photo uploaded ✓' : done + ' photos uploaded ✓'));
+        } catch (err) {
+          status('');
+          if (wrongPin(err)) lockedOut(err); else toast(err.message);
+        } finally { busy = false; uploadBtn.disabled = false; }
+      });
+
+      /* Delete */
+      function updDelSel() {
+        delSelBtn.hidden = !html.classList.contains('hdel');
+        delSelBtn.disabled = !hsel.size || busy;
+        delSelBtn.textContent = 'Delete selected (' + hsel.size + ')';
+      }
+      function markTiles() {
+        wall.querySelectorAll('a[data-id]').forEach(a => {
+          if (!a.querySelector('i.hpick')) { const m = document.createElement('i'); m.className = 'hpick'; a.appendChild(m); }
+          a.classList.toggle('hsel', hsel.has(a.dataset.id));
+        });
+        // forget photos that are no longer on the wall
+        const onWall = new Set([...wall.querySelectorAll('a[data-id]')].map(a => a.dataset.id));
+        [...hsel].forEach(id => { if (!onWall.has(id)) hsel.delete(id); });
+      }
+      function setDeleteMode(on) {
+        html.classList.toggle('hdel', on);
+        if (on && html.classList.contains('picking')) stopPicking();
+        if (!on) hsel.clear();
+        delModeBtn.textContent = on ? 'Cancel deleting' : 'Delete photos';
+        markTiles(); updDelSel();
+      }
+      delModeBtn.addEventListener('click', () => setDeleteMode(!html.classList.contains('hdel')));
+      wall.addEventListener('click', e => {
+        if (!html.classList.contains('hdel')) return;
+        const a = e.target.closest('a[data-id]'); if (!a) return;
+        e.preventDefault(); e.stopPropagation();
+        const id = a.dataset.id;
+        if (hsel.has(id)) hsel.delete(id); else hsel.add(id);
+        a.classList.toggle('hsel', hsel.has(id)); updDelSel();
+      }, true);
+      // new tiles added by the live refresh also get a delete marker
+      new MutationObserver(() => { if (html.classList.contains('host')) markTiles(); }).observe(wall, { childList:true });
+
+      delSelBtn.addEventListener('click', async () => {
+        const ids = [...hsel]; if (!ids.length || busy) return;
+        const what = ids.length === 1 ? 'this photo' : 'these ' + ids.length + ' photos';
+        if (!window.confirm('Delete ' + what + ' from the gallery? This cannot be undone.')) return;
+        busy = true; updDelSel(); status('Deleting…');
+        try {
+          const r = await api({ action:'delete', public_ids: ids });
+          const gone = new Set([...(r.deleted || []), ...(r.notFound || [])]);   // not found = already deleted
+          gone.forEach(id => window.hostDeleted.add(id));
+          wall.querySelectorAll('a[data-id]').forEach(a => { if (gone.has(a.dataset.id)) { seen.delete(a.dataset.id); a.remove(); } });
+          hsel.clear(); status('');
+          const n = (r.deleted || []).length;
+          toast(n === 1 ? 'Photo deleted ✓' : n + ' photos deleted ✓');
+          setDeleteMode(false);
+          load();
+        } catch (err) {
+          status('');
+          if (wrongPin(err)) lockedOut(err); else toast(err.message);
+        } finally { busy = false; updDelSel(); }
+      });
+    })();
     return;
   }
 

@@ -1,5 +1,6 @@
 // Updated: 2026-06-05
 // Router: /api/party?action=create-party | go-live | confirm-party | delete-party | resend-confirmation | resend-welcome
+//         | cloudinary-sign   (reached as POST /api/cloudinary-sign via the rewrite in vercel.json)
 //
 // publish-party was removed — the real go-live flow runs through confirm-party.
 import createParty         from '../lib/create-party.js';
@@ -8,6 +9,7 @@ import confirmParty        from '../lib/confirm-party.js';
 import deleteParty         from '../lib/delete-party.js';
 import resendConfirmation  from '../lib/resend-confirmation.js';
 import resendWelcome       from '../lib/resend-welcome.js';
+import cloudinarySign      from '../lib/cloudinary-sign.js';
 
 const routes = {
   'create-party':         createParty,
@@ -16,6 +18,7 @@ const routes = {
   'delete-party':         deleteParty,
   'resend-confirmation':  resendConfirmation,
   'resend-welcome':       resendWelcome,
+  'cloudinary-sign':      cloudinarySign,
 };
 
 export default async function handler(req, res) {

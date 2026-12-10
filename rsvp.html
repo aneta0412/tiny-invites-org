@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>You're Invited!</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -363,7 +364,7 @@
 <div class="page" id="page-no">
   <div class="response-card">
     <div class="response-card-hero">
-      <img src="/photo.png" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
+      <img src="/photo.jpg" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
     </div>
     <div class="response-card-body" id="page-no-inner">
       <input type="hidden" id="no-guest-name">
@@ -383,7 +384,7 @@
 <div class="page" id="page-success">
   <div class="response-card">
     <div class="response-card-hero">
-      <img src="/photo.png" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
+      <img src="/photo.jpg" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
     </div>
     <div class="response-card-body" id="page-success-inner">
       <div class="medallion medallion-seal"><span>✦</span></div>
@@ -434,6 +435,8 @@
   </div>
 </div>
 
+<script src="/ti-photo-url.js"></script>
+<script>if (typeof tiPhotoUrl !== 'function') { var tiPhotoUrl = function (u) { return u; }; }</script>
 <script>
   const RSVP_API_ENDPOINT = '/api/rsvp?action=submit-rsvp';
 
@@ -499,7 +502,7 @@
   // Retriable so the "Try again" button on the error page can re-run it.
   function loadParty() {
     const partyId  = getParam('party') || getParam('partyId') || '';
-    const photoUrl = getParam('photo') || '';
+    const photoUrl = tiPhotoUrl(getParam('photo') || '');
     window._partyId = partyId;
     if (photoUrl) {
       const img = document.getElementById('invite-hero-img');
@@ -592,7 +595,7 @@
     const hostEmail   = party.parent_email || '';
     const specialNote = party.special_note || '';
     const phoneNumber = party.phone_number || '';
-    const photoUrl    = party.photo_url    || getParam('photo')     || '';
+    const photoUrl    = tiPhotoUrl(party.photo_url    || getParam('photo')     || '');
 
     if (party.count_adults !== undefined) ASK_ADULTS = party.count_adults === true || party.count_adults === 'true';
     if (party.count_babies !== undefined) ASK_BABIES = party.count_babies === true || party.count_babies === 'true';

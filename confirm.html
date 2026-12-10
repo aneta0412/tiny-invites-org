@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow">
   <title>Your party is live — Tiny Invites</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -250,6 +251,8 @@
 
 </div>
 
+<script src="/ti-photo-url.js"></script>
+<script>if (typeof tiPhotoUrl !== 'function') { var tiPhotoUrl = function (u) { return u; }; }</script>
 <script>
   let _token = '';
 
@@ -296,8 +299,8 @@
       const medallionImg = document.getElementById('success-medallion-img');
 
       if (data.photo_url) {
-        if (heroImg)      heroImg.src      = data.photo_url;
-        if (medallionImg) medallionImg.src = data.photo_url;
+        if (heroImg)      heroImg.src      = tiPhotoUrl(data.photo_url);
+        if (medallionImg) medallionImg.src = tiPhotoUrl(data.photo_url);
       } else {
         if (heroImg)      heroImg.src      = elegantDefault;
         if (medallionImg) medallionImg.src = elegantMedallion;

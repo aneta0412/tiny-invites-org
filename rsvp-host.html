@@ -482,6 +482,8 @@
   </div>
 </div>
 
+<script src="/ti-photo-url.js"></script>
+<script>if (typeof tiPhotoUrl !== 'function') { var tiPhotoUrl = function (u) { return u; }; }</script>
 <script>
   // ── FETCH HELPERS (TC06 / TC09) ───────────────────────────
   // Host confirmation hits /api/party?action=go-live, which writes to
@@ -657,7 +659,7 @@
 
     if (photo) {
       const img = document.getElementById('invite-hero-img');
-      img.src = photo;
+      img.src = tiPhotoUrl(photo);
       img.onerror = () => { img.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'; };
     }
 

@@ -20,15 +20,99 @@
   "redirects": [
     {
       "source": "/venue.html",
-      "has": [{ "type": "query", "key": "venue", "value": "(?<slug>.+)" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "venue",
+          "value": "(?<slug>.+)"
+        }
+      ],
       "destination": "/venue/:slug/",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "photos.tinyinvites.org" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "photos.tinyinvites.org"
+        }
+      ],
       "destination": "/photos.html",
       "permanent": false
+    },
+    {
+      "source": "/invite",
+      "destination": "/#create",
+      "permanent": false
+    },
+    {
+      "source": "/invite.html",
+      "destination": "/#create",
+      "permanent": false
+    },
+    {
+      "source": "/debug.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/index_1511.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_stary.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/step4-complete.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/shop-section.html",
+      "destination": "/shop.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(dashboard_page|delete-party|confirm)\\.html",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/cloudinary-sign",
+      "destination": "/api/party?action=cloudinary-sign"
     }
   ]
 }

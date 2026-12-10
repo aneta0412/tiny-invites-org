@@ -459,6 +459,16 @@
         const r = await fetch('https://res.cloudinary.com/' + cloud + '/image/list/' + tag + '.json', { cache:'no-store' });
         if (!r.ok && r.status !== 404) throw new Error('offline');      // 404 just means no photos yet
         const items = (r.ok ? ((await r.json()).resources || []) : []).sort((a, b) => String(a.created_at || '').localeCompare(String(b.created_at || '')));
+        // Take down photos that were deleted from the gallery since this page opened (a 404 means none are left).
+        // Skipped if the list looks cut short (Cloudinary returns at most 1000), so nothing real is ever hidden.
+        if (items.length < 1000) {
+          const now = new Set(items.map(it => it.public_id));
+          wall.querySelectorAll('a[data-id]').forEach(a => {
+            const id = a.dataset.id; if (now.has(id)) return;
+            seen.delete(id); a.remove();
+            if (picked.has(id)) { picked.delete(id); updBar(); }
+          });
+        }
         items.forEach(it => {
           if (seen.has(it.public_id)) return; seen.add(it.public_id);
           const full = base + 'v' + it.version + '/' + it.public_id + '.' + it.format;

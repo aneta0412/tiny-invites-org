@@ -754,6 +754,8 @@ body.dash-loading #statNo { min-width: 48px; }
   </div>
 </div>
 
+<script src="/ti-photo-url.js"></script>
+<script>if (typeof tiPhotoUrl !== 'function') { var tiPhotoUrl = function (u) { return u; }; }</script>
 <script>
 let _partyData = null;
 let _responses = [];
@@ -1088,7 +1090,7 @@ function populateHeader(party) {
   initCalendarButtons(party);
   initShareCard(party);
 
-  const photoUrl = party.photo_url || '';
+  const photoUrl = tiPhotoUrl(party.photo_url || '');
   if (photoUrl) {
     const hero = document.getElementById('dashHero');
     const img  = document.getElementById('dashHeroImg');
@@ -1399,7 +1401,7 @@ function openEdit(id, attending, adults, children, babies, allergies) {
           <option value="no"  ${isNo ?'selected':''}>✗ Declined</option>
         </select>
         ${adultsField}${childrenField}${babiesField}
-        <input type="text" id="edit-allergy-${id}" value="${allergies}" placeholder="Dietary notes" style="flex:1;min-width:120px"/>
+        <input type="text" id="edit-allergy-${id}" value="${escapeHtml(allergies)}" placeholder="Dietary notes" style="flex:1;min-width:120px"/>
         <button class="btn-save"   onclick="saveEdit('${id}')">Save</button>
         <button class="btn-cancel" onclick="cancelEdit('${id}')">Cancel</button>
       </div>
@@ -1455,7 +1457,7 @@ async function saveEdit(id) {
       if (editBtn) {
         editBtn.dataset.att = attending; editBtn.dataset.adults = adults;
         editBtn.dataset.children = children; editBtn.dataset.babies = babies;
-        editBtn.dataset.allergy = escapeHtml(cleanAllergy);
+        editBtn.dataset.allergy = cleanAllergy;   // dataset stores the raw text; it is escaped when the edit row is drawn
       }
     }
     cancelEdit(id);

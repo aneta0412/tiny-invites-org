@@ -142,7 +142,10 @@ ${after.map(P).join('')}
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method' });
 
-  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  let b;
+  try { b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); }
+  catch (e) { return res.status(400).json({ ok: false, error: 'bad request' }); }   // malformed JSON: answer cleanly instead of crashing
+  if (!b || typeof b !== 'object') return res.status(400).json({ ok: false, error: 'bad request' });
   if (b._gotcha) return res.status(200).json({ ok: true, status: 'ignored', emailed: false }); // bot
 
   // Name: short plain text only

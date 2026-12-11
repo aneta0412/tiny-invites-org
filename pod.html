@@ -190,7 +190,8 @@
   #gStat { font-size:15px; font-weight:300; color:var(--muted); margin-top:14px; }
   #gWall { columns:2; column-gap:10px; }
   @media (min-width:700px) { #gWall { columns:3; column-gap:14px; } }
-  #gWall a { display:block; margin-bottom:10px; break-inside:avoid; background:var(--card); border:1px solid var(--soft); }
+  #gWall a { display:block; margin-bottom:10px; break-inside:avoid; background:var(--card); border:1px solid var(--soft); cursor:default; }
+  html.picking #gWall a, html.hdel #gWall a { cursor:pointer; }
   #gWall a.new { animation:arrive .8s ease; }
   @keyframes arrive { from { opacity:0; transform:translateY(-8px); } }
   #gWall img { width:100%; display:block; }
@@ -258,8 +259,8 @@
 <div id="galpage">
   <header><h1 id="gTitle"></h1><p id="gDate"></p><p id="gStat"></p><button id="gPick" type="button"></button></header>
   <div id="gWall"></div>
-  <footer>Tap a photo to open it, then press and hold to save it.<br>Or tap Select photos to send several at once, to yourself or your friends.<br><em>provided to you by Tiny Invites</em><br><button id="gHostLink" type="button">Host</button></footer>
-  <div id="gBar"><span id="gCount"></span><button id="gCancel" type="button">Cancel</button><button id="gSend" type="button">Send</button></div>
+  <footer>Tap Select photos to save to download your favourites in full quality.<br>This gallery is available for up to 5 days after the event (until 16 December).<br><em>provided to you by Tiny Invites</em><br><button id="gHostLink" type="button">Host</button></footer>
+  <div id="gBar"><span id="gCount"></span><button id="gCancel" type="button">Cancel</button><button id="gSend" type="button">Save</button></div>
   <div id="hBar" role="toolbar" aria-label="Host tools">
     <span class="hlabel">Host mode</span>
     <button id="hUpload" type="button" class="primary">Upload photos</button>
@@ -524,7 +525,7 @@
         items.forEach(it => {
           if (seen.has(it.public_id)) return; seen.add(it.public_id);
           const full = base + 'v' + it.version + '/' + it.public_id + '.' + it.format;
-          const a = document.createElement('a'); a.href = full; a.target = '_blank'; a.rel = 'noopener';
+          const a = document.createElement('a');
           a.dataset.id = it.public_id; a.dataset.full = full; a.dataset.ext = it.format;
           const tick = document.createElement('i'); tick.className = 'tick'; a.appendChild(tick);
           const img = new Image(); img.loading = 'lazy'; img.alt = 'Photo from the booth';
@@ -539,7 +540,7 @@
       stat.textContent = offline
         ? (seen.size ? seen.size + (seen.size === 1 ? ' photo' : ' photos') + '. No internet just now: new ones appear when it is back.' : 'No internet just now. The photos appear when it is back; this page keeps trying.')
         : (seen.size ? (seen.size + (seen.size === 1 ? ' photo' : ' photos') + '. New ones appear here within a minute or so.') : 'No photos yet. They appear here within a minute or so of being taken.');
-      $('#gPick').textContent = seen.size ? 'Select photos to send' : '';
+      $('#gPick').textContent = seen.size ? 'Select photos to save' : '';
     }
 
     /* Select several photos, then send them together through the phone's share sheet.
@@ -551,7 +552,7 @@
       const n = picked.size, ready = [...picked.values()].every(p => p.blob);
       countEl.textContent = !n ? 'Tap the photos you want, yours and your friends\'.' : (n + (n === 1 ? ' photo' : ' photos') + ' selected' + (ready ? '' : ' (getting them ready…)'));
       sendBtn.disabled = !n || !ready;
-      sendBtn.textContent = n ? 'Send ' + n : 'Send';
+      sendBtn.textContent = n ? 'Save ' + n : 'Save';
     }
     function stopPicking() { picked.forEach(p => p.a.classList.remove('on')); picked.clear(); html.classList.remove('picking'); }
     $('#gPick').addEventListener('click', () => { html.classList.add('picking'); updBar(); });
@@ -574,7 +575,7 @@
       const files = list.map((p, i) => new File([p.blob], 'tiny-invites-photo-' + (i + 1) + '.' + p.ext, { type: p.blob.type || (p.ext === 'gif' ? 'image/gif' : 'image/jpeg') }));
       if (navigator.canShare && navigator.canShare({ files })) {
         try { await navigator.share({ files, title: $('#gTitle').textContent }); stopPicking(); }
-        catch (err) { if (err && err.name !== 'AbortError') countEl.textContent = 'Sending did not work. Try fewer photos at a time.'; }
+        catch (err) { if (err && err.name !== 'AbortError') countEl.textContent = 'Saving did not work. Try fewer photos at a time.'; }
         return;
       }
       // computers and older browsers: download them instead

@@ -190,8 +190,7 @@
   #gStat { font-size:15px; font-weight:300; color:var(--muted); margin-top:14px; }
   #gWall { columns:2; column-gap:10px; }
   @media (min-width:700px) { #gWall { columns:3; column-gap:14px; } }
-  #gWall a { display:block; margin-bottom:10px; break-inside:avoid; background:var(--card); border:1px solid var(--soft); cursor:default; }
-  html.picking #gWall a, html.hdel #gWall a { cursor:pointer; }
+  #gWall a { display:block; margin-bottom:10px; break-inside:avoid; background:var(--card); border:1px solid var(--soft); cursor:pointer; }
   #gWall a.new { animation:arrive .8s ease; }
   @keyframes arrive { from { opacity:0; transform:translateY(-8px); } }
   #gWall img { width:100%; display:block; }
@@ -244,6 +243,26 @@
   #hToast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(16px); z-index:30; background:#2b2520; color:#fff; padding:11px 18px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; max-width:88vw; text-align:center; }
   #hToast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
+  /* full-screen photo viewer: tap a photo to see it big and save it (same page, never opens Cloudinary) */
+  #gView { display:none; position:fixed; inset:0; z-index:40; background:rgba(22,18,13,.975); color:#f5efe3; flex-direction:column; align-items:center; justify-content:center; padding:calc(58px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); opacity:0; transition:opacity .2s; touch-action:pan-y; }
+  #gView.open { display:flex; }
+  #gView.show { opacity:1; }
+  html.viewing, html.viewing body { overflow:hidden; }
+  #gViewStage { flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; }
+  #gViewImg { display:block; max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 18px 60px rgba(0,0,0,.45); background:#1d1813; -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto; transition:opacity .2s; }
+  #gViewImg.loading { opacity:.55; }
+  #gViewClose, #gViewPrev, #gViewNext { position:absolute; font-family:var(--fs); color:#f5efe3; background:rgba(255,255,255,.08); border:1px solid rgba(245,239,227,.28); border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1; }
+  #gViewClose { top:calc(12px + env(safe-area-inset-top)); right:12px; width:42px; height:42px; font-size:20px; }
+  #gViewPrev, #gViewNext { top:50%; transform:translateY(-50%); width:44px; height:44px; font-size:30px; padding-bottom:4px; }
+  #gViewPrev { left:10px; } #gViewNext { right:10px; }
+  #gView.single #gViewPrev, #gView.single #gViewNext { display:none; }
+  @media (pointer:coarse) { #gViewPrev, #gViewNext { display:none; } }   /* touch screens: swipe instead */
+  #gViewFoot { flex:none; text-align:center; padding-top:16px; width:100%; }
+  #gViewSave { font-family:var(--fs); font-size:15px; letter-spacing:.04em; border-radius:999px; padding:12px 34px; border:1px solid var(--gold); background:var(--gold); color:#fff; cursor:pointer; min-width:170px; }
+  #gViewSave:disabled { opacity:.6; cursor:default; }
+  #gViewHint { font-size:13px; font-weight:300; color:rgba(245,239,227,.7); margin-top:12px; min-height:18px; }
+  #gViewCount { position:absolute; top:calc(22px + env(safe-area-inset-top)); left:16px; font-size:12px; letter-spacing:.18em; color:rgba(245,239,227,.6); }
+  @media (prefers-reduced-motion:reduce) { #gView, #gViewImg { transition:none; } }
   @media (orientation:landscape) {
     #attract .logo { width:32vmin; max-width:300px; margin-bottom:2.4vmin; }
     #attract .names { font-size:7vmin; } #attract.personal .names { font-size:6.6vmin; }
@@ -259,7 +278,7 @@
 <div id="galpage">
   <header><h1 id="gTitle"></h1><p id="gDate"></p><p id="gStat"></p><button id="gPick" type="button"></button></header>
   <div id="gWall"></div>
-  <footer>Tap Select photos to save to download your favourites in full quality.<br>This gallery is available for up to 5 days after the event (until 16 December).<br><em>provided to you by Tiny Invites</em><br><button id="gHostLink" type="button">Host</button></footer>
+  <footer>Tap a photo to view and save it, or tap Select photos to save several at once.<br>This gallery is available for up to 5 days after the event (until 16 December).<br><em>provided to you by Tiny Invites</em><br><button id="gHostLink" type="button">Host</button></footer>
   <div id="gBar"><span id="gCount"></span><button id="gCancel" type="button">Cancel</button><button id="gSend" type="button">Save</button></div>
   <div id="hBar" role="toolbar" aria-label="Host tools">
     <span class="hlabel">Host mode</span>
@@ -280,6 +299,17 @@
     </form>
   </div>
   <div id="hToast" role="status"></div>
+  <div id="gView" role="dialog" aria-modal="true" aria-label="Photo">
+    <div id="gViewCount" aria-hidden="true"></div>
+    <button id="gViewClose" type="button" aria-label="Close">&times;</button>
+    <button id="gViewPrev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <div id="gViewStage"><img id="gViewImg" alt="Photo from the booth"></div>
+    <button id="gViewNext" type="button" aria-label="Next photo">&rsaquo;</button>
+    <div id="gViewFoot">
+      <button id="gViewSave" type="button">Save photo</button>
+      <p id="gViewHint">Or press and hold the photo to save it.</p>
+    </div>
+  </div>
 </div>
 <div id="app">
   <div id="stage">
@@ -586,6 +616,135 @@
       countEl.textContent = 'Downloading ' + files.length + (files.length === 1 ? ' photo' : ' photos') + '.';
       setTimeout(stopPicking, files.length * 400 + 1500);
     });
+
+    /* Tap a photo (when not selecting and not deleting) to see it big on this page and save it.
+       The full original is fetched as soon as the viewer opens, so Save can open the phone's share sheet
+       straight away (phones only allow it right after a tap). */
+    (function photoViewer() {
+      const view = $('#gView'), img = $('#gViewImg'), saveBtn = $('#gViewSave'), hint = $('#gViewHint');
+      const count = $('#gViewCount'), closeBtn = $('#gViewClose'), prevBtn = $('#gViewPrev'), nextBtn = $('#gViewNext');
+      const HINT = 'Or press and hold the photo to save it.';
+      const cache = new Map();   // full URL -> Promise<Blob> of the original
+      let current = null, opener = null, token = 0, savedScroll = 0;
+      const tiles = () => [...wall.querySelectorAll('a[data-id]')];
+      const isOpen = () => view.classList.contains('open');
+      const mime = ext => ext === 'gif' ? 'image/gif' : ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+      function getOriginal(a) {
+        const url = a.dataset.full;
+        if (!cache.has(url)) {
+          const p = fetch(url).then(r => { if (!r.ok) throw new Error('get'); return r.blob(); })
+            .then(b => (b.type && b.type.startsWith('image/')) ? b : new Blob([b], { type: mime(a.dataset.ext || 'jpg') }));
+          p.catch(() => cache.delete(url));   // let a later try fetch it again
+          cache.set(url, p);
+        }
+        return cache.get(url);
+      }
+      function show(a) {
+        current = a; const my = ++token;
+        const full = a.dataset.full, thumb = a.querySelector('img');
+        // show the thumbnail straight away, then swap to the full original (GIF originals keep moving)
+        img.classList.add('loading');
+        if (thumb && thumb.getAttribute('src')) img.src = thumb.src;
+        const big = new Image();
+        big.onload = () => { if (my === token) { img.src = full; img.classList.remove('loading'); } };
+        big.onerror = () => { if (my === token) img.classList.remove('loading'); };
+        big.src = full;
+        const list = tiles(), i = list.indexOf(a);
+        count.textContent = i >= 0 ? (i + 1) + ' / ' + list.length : '';
+        view.classList.toggle('single', list.length < 2);
+        hint.textContent = HINT; saveBtn.disabled = false; saveBtn.textContent = 'Save photo';
+        getOriginal(a).catch(() => {});   // pre-fetch for Save
+        // keep only the current and neighbouring originals cached, so memory stays small on phones
+        if (list.length > 3 && i >= 0) {
+          const keep = new Set([-1, 0, 1].map(d => list[(i + d + list.length) % list.length].dataset.full));
+          [...cache.keys()].forEach(k => { if (!keep.has(k)) cache.delete(k); });
+        }
+      }
+      function open(a) {
+        opener = a; savedScroll = window.scrollY || 0;
+        view.classList.add('open'); html.classList.add('viewing'); show(a);
+        requestAnimationFrame(() => view.classList.add('show'));
+        setTimeout(() => { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }, 50);
+      }
+      function close() {
+        if (!isOpen()) return;
+        token++; view.classList.remove('show', 'open'); html.classList.remove('viewing');
+        img.removeAttribute('src'); current = null;
+        if (opener && opener.isConnected) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+        window.scrollTo(0, savedScroll);
+      }
+      function step(dir) {
+        if (!isOpen() || !current) return;
+        const list = tiles(); if (list.length < 2) return;
+        const i = list.indexOf(current);
+        show(list[((i < 0 ? 0 : i) + dir + list.length) % list.length]);
+      }
+      // make tiles reachable by keyboard too
+      const tabbable = () => wall.querySelectorAll('a[data-id]:not([tabindex])').forEach(a => { a.tabIndex = 0; a.setAttribute('role', 'button'); });
+      new MutationObserver(tabbable).observe(wall, { childList: true }); tabbable();
+
+      wall.addEventListener('click', e => {
+        if (html.classList.contains('picking') || html.classList.contains('hdel')) return;   // those modes handle their own taps
+        const a = e.target.closest('a[data-id]'); if (!a) return;
+        e.preventDefault(); open(a);
+      });
+      wall.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (html.classList.contains('picking') || html.classList.contains('hdel')) return;
+        const a = e.target.closest('a[data-id]'); if (!a) return;
+        e.preventDefault(); open(a);
+      });
+      closeBtn.addEventListener('click', () => close());
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
+      view.addEventListener('click', e => {   // tap the dark backdrop (not the photo or the buttons) to close
+        if (e.target === view || e.target.id === 'gViewStage' || e.target.id === 'gViewFoot') close();
+      });
+      document.addEventListener('keydown', e => {
+        if (!isOpen()) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+      // swipe left/right for next/previous, swipe down to close
+      let sx = 0, sy = 0, st = 0, tracking = false;
+      view.addEventListener('touchstart', e => { if (e.touches.length !== 1) { tracking = false; return; } tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+      view.addEventListener('touchend', e => {
+        if (!tracking) return; tracking = false;
+        const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Date.now() - st > 800) return;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+        else if (dy > 90 && dy > Math.abs(dx) * 1.5) close();
+      }, { passive: true });
+
+      function download(blob, name) {
+        const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name;
+        document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000);
+      }
+      saveBtn.addEventListener('click', async () => {
+        const a = current; if (!a) return;
+        const name = 'tiny-invites-photo.' + (a.dataset.ext || 'jpg');
+        let blob;
+        try { blob = await getOriginal(a); }
+        catch (e) { if (current === a) hint.textContent = 'That photo could not be fetched. Check your signal and try again.'; return; }
+        if (current !== a) return;
+        const file = new File([blob], name, { type: blob.type || mime(a.dataset.ext || 'jpg') });
+        let canShareFile = false;
+        try { canShareFile = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
+        if (canShareFile) {
+          try { await navigator.share({ files: [file], title: $('#gTitle').textContent }); }
+          catch (err) {
+            if (err && err.name === 'AbortError') return;   // the guest closed the share sheet
+            download(blob, name); if (current === a) hint.textContent = 'Saved to your downloads.';
+          }
+          return;
+        }
+        download(blob, name);
+        if (current === a) hint.textContent = 'Saved to your downloads. If nothing happened, press and hold the photo to save it.';
+      });
+      // if the photo on screen was deleted (host or refresh), close the viewer
+      new MutationObserver(() => { if (isOpen() && current && !current.isConnected) close(); }).observe(wall, { childList: true });
+    })();
 
     // refresh every 30 s while the page is on screen; not in the background (kinder to guests' batteries and data)
     load(); setInterval(() => { if (!document.hidden) load(); }, 30000);

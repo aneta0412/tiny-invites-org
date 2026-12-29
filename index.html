@@ -73,21 +73,22 @@
   .hero-collage { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; position:relative; opacity:0; animation:fadeUp 1.25s 0.7s forwards; max-width:780px; width:100%; }
   .hero-collage::after { content:""; position:absolute; inset:-9% -7%; z-index:-1; background:radial-gradient(58% 58% at 50% 40%, rgba(201,168,76,0.10), transparent 72%); }
   .hc-tile { position:relative; width:100%; aspect-ratio:3/4; border-radius:10px; overflow:hidden; border:1px solid var(--gold-pale); box-shadow:0 8px 24px rgba(42,34,24,0.08); background:#fff; }
-  .hc-slide { position:absolute; inset:0; opacity:0; animation:hcFade 16s ease-in-out infinite; }
+  /* 3 pictures x 4 seconds = 12 seconds, so there is always a picture showing. Each one stays until the next has faded in. */
+  .hc-slide { position:absolute; inset:0; opacity:0; animation:hcFade 12s ease-in-out infinite; }
   .hc-slide img { width:100%; height:100%; object-fit:cover; object-position:center top; }
   @keyframes hcFade {
     0% { opacity:0; transform:scale(1.04); }
-    4% { opacity:1; transform:scale(1); }
-    22% { opacity:1; transform:scale(1); }
-    27% { opacity:0; transform:scale(1.02); }
+    5% { opacity:1; transform:scale(1); }
+    38.5% { opacity:1; transform:scale(1); }
+    43% { opacity:0; transform:scale(1.02); }
     100% { opacity:0; }
   }
-  .hc-a .hc-slide:nth-child(1){animation-delay:0s}.hc-a .hc-slide:nth-child(2){animation-delay:4s}.hc-a .hc-slide:nth-child(3){animation-delay:8s}
-  .hc-b .hc-slide:nth-child(1){animation-delay:1.3s}.hc-b .hc-slide:nth-child(2){animation-delay:5.3s}.hc-b .hc-slide:nth-child(3){animation-delay:9.3s}
-  .hc-c .hc-slide:nth-child(1){animation-delay:2.6s}.hc-c .hc-slide:nth-child(2){animation-delay:6.6s}.hc-c .hc-slide:nth-child(3){animation-delay:10.6s}
-  .hc-d .hc-slide:nth-child(1){animation-delay:3.9s}.hc-d .hc-slide:nth-child(2){animation-delay:7.9s}.hc-d .hc-slide:nth-child(3){animation-delay:11.9s}
+  .hc-a .hc-slide:nth-child(1){animation-delay:-2.1s}.hc-a .hc-slide:nth-child(2){animation-delay:1.9s}.hc-a .hc-slide:nth-child(3){animation-delay:5.9s}
+  .hc-b .hc-slide:nth-child(1){animation-delay:-1.2s}.hc-b .hc-slide:nth-child(2){animation-delay:2.8s}.hc-b .hc-slide:nth-child(3){animation-delay:6.8s}
+  .hc-c .hc-slide:nth-child(1){animation-delay:-.3s}.hc-c .hc-slide:nth-child(2){animation-delay:3.7s}.hc-c .hc-slide:nth-child(3){animation-delay:7.7s}
+  .hc-d .hc-slide:nth-child(1){animation-delay:.6s}.hc-d .hc-slide:nth-child(2){animation-delay:4.6s}.hc-d .hc-slide:nth-child(3){animation-delay:8.6s}
   @media (prefers-reduced-motion: reduce) {
-    .hc-slide { animation:none; }
+    .hc-slide { animation:none; opacity:1; }
     .hc-slide:not(:first-child) { display:none; }
     .floating-balloon { animation:none !important; }
   }
@@ -106,7 +107,7 @@
   /* ===== Bug-report / testing button ===== */
   .bug-report-btn { position:fixed; left:20px; bottom:24px; z-index:999; display:inline-flex; align-items:center; gap:7px; background:var(--dark); color:var(--cream); text-decoration:none; font-family:"DM Sans",sans-serif; font-size:0.74rem; letter-spacing:0.04em; padding:10px 16px; border-radius:30px; border:1px solid var(--dark); box-shadow:0 6px 20px rgba(42,34,24,0.22); transition:background 0.2s, border-color 0.2s, transform 0.15s; }
   .bug-report-btn:hover { background:var(--gold); border-color:var(--gold); transform:translateY(-2px); }
-  @media(max-width:600px) { .bug-report-btn { font-size:0.7rem; padding:9px 13px; left:14px; bottom:16px; } }
+  @media(max-width:600px) { .bug-report-btn { font-size:0.7rem; padding:9px 13px; left:14px; bottom:16px; } .bug-more { display:none; } }
 
   /* ===== Confetti ===== */
   .confetti-piece {
@@ -433,7 +434,7 @@
 </script>
 </head>
 <body>
-<a href="#contact" class="bug-report-btn" aria-label="Found a bug? Let us know — opens the contact form">🐞 Found a bug? Let us know</a>
+<a href="#contact" class="bug-report-btn" aria-label="Found a bug? Let us know — opens the contact form"><span>🐞 Found a bug?<span class="bug-more"> Let us know</span></span></a>
 <nav>
   <a href="/" class="logo"><img src="/tiny-invites-logo.jpg" alt="Tiny Invites" width="743" height="620" onerror="this.replaceWith(document.createTextNode('Tiny Invites'))"></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">☰</button>
@@ -472,23 +473,23 @@
     <!-- Animated invite-screenshot collage -->
     <div class="hero-collage" aria-hidden="true">
       <div class="hc-tile hc-a">
-        <div class="hc-slide"><img src="images/IMG_5993.jpg" alt="Daisy's party invite"></div>        
-        <div class="hc-slide"><img src="images/IMG_5998.jpg" alt="Daisy's party invite"></div>      
-        <div class="hc-slide"><img src="images/IMG_5992.jpg" alt="Daisy's party invite"></div>
+        <div class="hc-slide"><img src="images/IMG_5993.jpg" alt="Party page for the host: Olivia's 3rd birthday, with replies counted"></div>        
+        <div class="hc-slide"><img src="images/IMG_5998.jpg" alt="Invitation to Noah's party"></div>      
+        <div class="hc-slide"><img src="images/IMG_5992.jpg" alt="Party page for the host: Archie's 1st birthday, with replies counted"></div>
       </div>
       <div class="hc-tile hc-b">
-        <div class="hc-slide"><img src="images/IMG_5995.jpg" alt="Daisy's party invite"></div>        
-        <div class="hc-slide"><img src="images/IMG_5990.jpg" alt="Daisy's party invite"></div>      
-        <div class="hc-slide"><img src="images/IMG_5988.jpg" alt="Daisy's party invite"></div>      </div>
+        <div class="hc-slide"><img src="images/IMG_5995.jpg" alt="Invitation to Ayrton's party"></div>        
+        <div class="hc-slide"><img src="images/IMG_5990.jpg" alt="Invitation to Archie's party"></div>      
+        <div class="hc-slide"><img src="images/IMG_5988.jpg" alt="Invitation to Olivia's party"></div>      </div>
       <div class="hc-tile hc-c">
-        <div class="hc-slide"><img src="images/IMG_5996.jpg" alt="Daisy's party invite"></div>        
-        <div class="hc-slide"><img src="images/IMG_5977.jpg" alt="Daisy's party invite"></div>      
-        <div class="hc-slide"><img src="images/IMG_5980.jpg" alt="Daisy's party invite"></div>
+        <div class="hc-slide"><img src="images/IMG_5996.jpg" alt="Party page for the host: James's 9th birthday, with replies counted"></div>        
+        <div class="hc-slide"><img src="images/IMG_5977.jpg" alt="Ana's invitation, ready to share"></div>      
+        <div class="hc-slide"><img src="images/IMG_5980.jpg" alt="Invitation to Chan's party"></div>
       </div>
       <div class="hc-tile hc-d">
-        <div class="hc-slide"><img src="images/IMG_5986.jpg" alt="Daisy's party invite"></div>        
-        <div class="hc-slide"><img src="images/IMG_5978.jpg" alt="Daisy's party invite"></div>      
-        <div class="hc-slide"><img src="images/IMG_5979.jpg" alt="Daisy's party invite"></div>      </div>
+        <div class="hc-slide"><img src="images/IMG_5986.jpg" alt="Invitation to James's party"></div>        
+        <div class="hc-slide"><img src="images/IMG_5978.jpg" alt="Invitation to Ana's party"></div>      
+        <div class="hc-slide"><img src="images/IMG_5979.jpg" alt="Party page for the host: Ana's 4th birthday"></div>      </div>
     </div>
   </div>
 </section>
@@ -591,14 +592,14 @@
       <div class="create-top-grid">
         <div class="invite-field"><label for="ci-name">Child's name</label><input type="text" id="ci-name" placeholder="e.g. Olivia" autocomplete="off" required oninput="updatePreview()"></div>
         <div class="invite-field"><label for="ci-age">Turning age</label><input type="number" id="ci-age" placeholder="e.g. 5" min="1" max="18" inputmode="numeric" required oninput="updatePreview()"></div>
-        <div class="invite-field"><label for="ci-location" style="display:flex;justify-content:space-between;align-items:center;">Party location<a href="/partyfinder.html" style="font-family:'DM Sans',sans-serif;font-size:0.65rem;color:var(--gold);text-decoration:none;letter-spacing:0.04em;font-weight:400;" title="Browse UK party venues">Need a venue? Browse UK party locations here →</a></label><input type="text" id="ci-location" placeholder="e.g. Soft Play World, London" required oninput="updatePreview()"></div>
+        <div class="invite-field"><label for="ci-location" style="display:flex;justify-content:space-between;align-items:center;">Party location<a href="/partyfinder.html" style="font-family:'DM Sans',sans-serif;font-size:0.65rem;color:var(--gold);text-decoration:none;letter-spacing:0.04em;font-weight:400;" title="Browse UK party venues">Need a venue? Find one →</a></label><input type="text" id="ci-location" placeholder="e.g. Soft Play World, London" required oninput="updatePreview()"></div>
         <div class="invite-field"><span class="field-label">Preview</span><div class="invite-preview" id="ci-preview" aria-live="polite">Your invitation preview will appear here as you type.</div></div>
       </div>
       <div class="create-bottom-grid">
         <div class="invite-field">
           <label for="photo-file-input">Party photo <span style="color:var(--soft);font-weight:300;">optional</span></label>
           <input type="hidden" id="ci-photo-url">
-          <div id="photo-frame" style="width:100%;aspect-ratio:3/2;border:1.5px dashed var(--gold-light);border-radius:10px;background:linear-gradient(135deg, var(--cream) 0%, var(--gold-pale) 50%, var(--cream) 100%);overflow:hidden;position:relative;cursor:pointer;transition:border-color 0.2s;"
+          <div id="photo-frame" style="width:100%;max-width:480px;aspect-ratio:3/2;border:1.5px dashed var(--gold-light);border-radius:10px;background:linear-gradient(135deg, var(--cream) 0%, var(--gold-pale) 50%, var(--cream) 100%);overflow:hidden;position:relative;cursor:pointer;transition:border-color 0.2s;"
                ondragover="event.preventDefault();this.style.borderColor='var(--gold)'"
                ondragleave="this.style.borderColor=''"
                ondrop="event.preventDefault();this.style.borderColor='';const f=event.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))readAndUploadPhoto(f);else showPhotoError('Please choose an image file.')">

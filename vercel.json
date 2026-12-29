@@ -975,6 +975,16 @@
       "source": "/venues/warwick-saltisford/",
       "destination": "/venues/warwick/",
       "permanent": true
+    },
+    {
+      "source": "/lib/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/templates/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

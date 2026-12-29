@@ -364,10 +364,9 @@
 <div class="page" id="page-no">
   <div class="response-card">
     <div class="response-card-hero">
-      <img src="/photo.jpg" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80" alt="Party celebration">
     </div>
     <div class="response-card-body" id="page-no-inner">
-      <input type="hidden" id="no-guest-name">
       <div class="medallion medallion-seal"><span>♡</span></div>
       <div class="brand">Tiny Invites</div>
       <h2>Just a moment…</h2>
@@ -384,7 +383,7 @@
 <div class="page" id="page-success">
   <div class="response-card">
     <div class="response-card-hero">
-      <img src="/photo.jpg" alt="Party celebration" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80'">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80" alt="Party celebration">
     </div>
     <div class="response-card-body" id="page-success-inner">
       <div class="medallion medallion-seal"><span>✦</span></div>
@@ -407,6 +406,7 @@
           <button class="btn-guest-fix-resend" id="guest-fix-resend-btn" onclick="guestFixAndResend()">Resend</button>
         </div>
         <p id="guest-fix-resend-feedback" style="display:none;font-size:0.75rem;color:#5a8a6a;margin-bottom:8px;">✓ Sent! Check your inbox (and spam folder).</p>
+        <p id="guest-fix-resend-error" role="alert" style="display:none;font-size:0.75rem;color:#c0392b;margin-bottom:8px;"></p>
         <div class="guest-or-divider">or</div>
         <!-- Contact-host form — relays message server-side so host email stays private -->
         <div id="guest-contact-host-form" style="display:none;">
@@ -553,13 +553,14 @@
 
   let _submitted = false;
   let _declineResponseId = null;
+  let _declineName = '';            // who can't make it (the page below gets redrawn, so it can't live there)
+  let _declineWaitingHtml = null;   // the "Just a moment…" view, to show again on another try
   // Stored on RSVP success so the resend flow can use them
   let _confirmedEmail    = '';
   let _confirmedPartyId  = '';
   let _confirmedGuestName = '';
   let _guestDidntReceiveTimer = null;
 
-  function isDuplicate(pid, name) { return sessionStorage.getItem('rsvp_done_'+pid) === name.toLowerCase().trim(); }
   function markSubmitted(pid, name) { sessionStorage.setItem('rsvp_done_'+pid, name.toLowerCase().trim()); _submitted = true; }
 
   function proceedYes() {
@@ -574,7 +575,7 @@
     const name = document.getElementById('landing-guest-name').value.trim();
     if (!name) { document.getElementById('landing-name-error').style.display = 'block'; document.getElementById('landing-guest-name').focus(); return; }
     document.getElementById('landing-name-error').style.display = 'none';
-    document.getElementById('no-guest-name').value = name;
+    _declineName = name;
     showPage('page-no');
     submitDecline();
   }
@@ -721,7 +722,6 @@
 
     const pd  = window._partyData || {};
     const pid = pd.partyId || window._partyId || '';
-    if (_submitted || isDuplicate(pid, guestName)) { showPage('page-success'); return; }
 
     const btn = document.getElementById('submit-btn');
     const errorBanner = document.getElementById('error-banner');
@@ -757,8 +757,13 @@
          <span style="font-size:0.84rem;color:var(--soft);">Confirmed: ${parts.length ? parts.join(' + ') : '1 guest'}</span><br><br>
          See you there!`;
 
+      const emailFailed = data.guest_emailed === false;
+      const sentLine    = document.getElementById('success-email-sent');
+      sentLine.innerHTML = (emailFailed
+        ? '⚠️ Your reply is saved, but we couldn\'t email '
+        : '📬 Confirmation sent to ') + '<span id="success-email-address" style="color:var(--gold);"></span>';
       document.getElementById('success-email-address').textContent = guestEmail;
-      document.getElementById('success-email-sent').style.display = 'block';
+      sentLine.style.display = 'block';
 
       markSubmitted(pid, guestName);
 
@@ -776,8 +781,9 @@
       // Populate age-appropriate gift ideas
       { const pd = window._partyData || {}; buildGiftSection(pd.age, pd.childName); }
 
-      // Show "didn't get it?" nudge after 5 s
-      _guestDidntReceiveTimer = setTimeout(() => {
+      // Show "didn't get it?" nudge after 5 s (straight away if the email couldn't go)
+      if (emailFailed) document.getElementById('guest-didnt-receive-panel').style.display = 'block';
+      else _guestDidntReceiveTimer = setTimeout(() => {
         const nudge = document.getElementById('guest-didnt-receive-btn');
         if (nudge) nudge.style.display = 'block';
       }, 5000);
@@ -797,7 +803,11 @@
   async function submitDecline() {
     if (_submitted) return;
 
-    const guestName = document.getElementById('no-guest-name').value.trim();
+    const noPage = document.getElementById('page-no-inner');
+    if (_declineWaitingHtml === null) _declineWaitingHtml = noPage.innerHTML;
+    else noPage.innerHTML = _declineWaitingHtml;
+
+    const guestName = _declineName;
     const pd        = window._partyData || {};
     const pid       = pd.partyId || window._partyId || '';
 
@@ -923,10 +933,14 @@
 
     const btn      = document.getElementById('guest-fix-resend-btn');
     const feedback = document.getElementById('guest-fix-resend-feedback');
+    const problem  = document.getElementById('guest-fix-resend-error');
     btn.disabled = true; btn.textContent = '…';
+    if (feedback) feedback.style.display = 'none';
+    if (problem)  problem.style.display  = 'none';
 
     try {
-      // Re-submit the RSVP with the corrected email — server handles upsert/resend
+      // The reply is already saved: the server corrects the email address on it
+      // and sends the confirmation again, without telling the host twice.
       const res = await fetchWithTimeout(RSVP_API_ENDPOINT, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -935,25 +949,30 @@
           attending:   true,
           guest_count: parseInt(document.getElementById('tally-count')?.textContent) || 1,
           guest_email: newEmail,
+          previous_email: _confirmedEmail,
           reminder_optin: true,
           _resend_only: true,   // hint to backend — don't re-notify host
         }),
       }, 12000);
       const data = await res.json().catch(() => ({}));
-      // Accept 200 or duplicate (200 + duplicate:true) — both mean the record exists
-      if (!res.ok && res.status !== 200) throw new Error(data.error || 'Could not resend');
+      if (!res.ok) throw new Error(data.error || 'Could not resend. Please try again.');
 
       // Update displayed email and stored value
       _confirmedEmail = newEmail;
+      const lineEl = document.getElementById('success-email-sent');
+      if (lineEl) lineEl.innerHTML = '📬 Confirmation sent to <span id="success-email-address" style="color:var(--gold);"></span>';
       const addrEl = document.getElementById('success-email-address');
       if (addrEl) addrEl.textContent = newEmail;
       if (input)  input.value = newEmail;
 
       if (feedback) feedback.style.display = 'block';
       btn.textContent = '✓ Sent';
+      // Another typo is easy to make, so let them have another go
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Resend'; }, 4000);
 
     } catch (err) {
       btn.disabled = false; btn.textContent = 'Resend';
+      if (problem) { problem.textContent = describeFetchError(err); problem.style.display = 'block'; }
       if (input) { input.style.borderColor = '#c0392b'; setTimeout(() => { input.style.borderColor = ''; }, 2000); }
       console.error('guestFixAndResend:', err.message);
     }
@@ -1309,7 +1328,8 @@
     const lower = venueStr.toLowerCase();
     for (const r of REGION_MAP) {
       for (const kw of r.kw) {
-        if (lower.includes(kw)) return r;
+        // Whole words only, so "Lively Lounge" isn't Ely and "Bathurst Road" isn't Bath
+        if (new RegExp('\\b' + kw + '\\b').test(lower)) return r;
       }
     }
     return null;
@@ -1328,13 +1348,15 @@
     const extractedPC = extractPostcode(venue);
     const region      = detectRegion(venue);
 
-    const baseUrl = 'https://tinyinvites.org/partyfinder';
+    const baseUrl = 'https://tinyinvites.org/partyfinder.html';
     let venueUrl, label;
 
     if (extractedPC) {
-      // Best case: we have the actual postcode, search within 10 miles
-      venueUrl = baseUrl + '?pc=' + encodeURIComponent(extractedPC) + '&r=10';
-      label = region ? `Party Venues near ${region.label}` : `Party Venues near ${extractedPC}`;
+      // Best case: we have the actual postcode, search within 10 miles.
+      // Only the area part ("CV37") goes in the link: the party may be at someone's home.
+      const area = extractedPC.split(' ')[0];
+      venueUrl = baseUrl + '?pc=' + encodeURIComponent(area) + '&r=10';
+      label = region ? `Party Venues near ${region.label}` : `Party Venues near ${area}`;
     } else if (region) {
       // Good case: we matched a city name, use its representative postcode
       venueUrl = baseUrl + '?pc=' + encodeURIComponent(region.pc) + '&r=10';
@@ -1347,7 +1369,7 @@
 
     el.innerHTML = `
       <p class="venue-section-title">Planning a party yourself?</p>
-      <a href="https://tinyinvites.org/partyfinder.html" target="_blank" rel="noopener" class="venue-btn">🎈 ${label} ↗</a>
+      <a href="${venueUrl}" target="_blank" rel="noopener" class="venue-btn">🎈 ${label} ↗</a>
     `;
     el.style.display = 'block';
   }

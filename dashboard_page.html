@@ -1780,9 +1780,14 @@ async function sendPartyUpdate() {
     }, 20000);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to send');
+    const sent = Number(data.sent) || 0, missed = Number(data.skipped) || 0;
+    const people = n => `${n} ${n === 1 ? 'guest' : 'guests'}`;
+    if (!sent && !missed) throw new Error('Nobody to send to yet: no guests have said yes');
+    if (!sent) throw new Error('The emails couldn\'t be sent just now. Your message is still here, so please try again later');
     btn.classList.add('success');
-    btn.textContent = `✓ Sent to ${data.sent||'all'} guests`;
-    showToast(`📢 Update sent to ${data.sent||'guests'}`);
+    btn.textContent = `✓ Sent to ${people(sent)}`;
+    const names = (data.failed || []).join(', ');
+    showToast(missed ? `⚠️ Sent to ${people(sent)}, but not to ${names || people(missed)}` : `📢 Update sent to ${people(sent)}`, missed ? 12000 : undefined);
     ['updateMessage','updateSubject','updateNote'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     updateCharCount('updateMessage','msgCharCount',2000);
     updateCharCount('updateNote','updateNoteCharCount',500);
@@ -1800,10 +1805,11 @@ function showLoading(on) { document.querySelector('.page').style.opacity = on ? 
 function showError(msg) {
   document.querySelector('.page').innerHTML = `<div style="text-align:center;padding:80px 20px"><p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--mid);margin-bottom:16px;">Couldn't load your party page</p><p style="font-size:0.85rem;color:var(--soft);">${msg}</p><a href="/" style="display:inline-block;margin-top:32px;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;">← Back to home</a></div>`;
 }
-function showToast(msg) {
+function showToast(msg, ms = 3500) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3500);
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), ms);
 }
 </script>
 </body>

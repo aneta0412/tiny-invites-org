@@ -51,12 +51,14 @@ h1.hero em{font-style:italic;font-weight:400;color:var(--gold)}
 .search-card{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:1px solid var(--line)}
 .sc-label{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .postcode-wrap{display:flex;gap:8px}
-input.pc{flex:1;padding:12px 16px;border:1px solid var(--line);border-radius:3px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;text-transform:uppercase;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s}
-input.pc::placeholder{text-transform:none;color:var(--muted);font-weight:300}
+input.pc{flex:1;padding:12px 16px;border:1px solid var(--line);border-radius:3px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s}
+input.pc::placeholder{color:var(--muted);font-weight:300}
 input.pc:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale)}
 .btn-search{padding:12px 22px;background:var(--ink);color:var(--cream);border:none;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:background .2s;white-space:nowrap}
 .btn-search:hover{background:var(--gold)}
 .pc-error{margin-top:8px;font-size:12.5px;line-height:1.5;color:#a05030;background:rgba(200,122,90,.1);border:1px solid rgba(200,122,90,.3);border-radius:4px;padding:8px 12px}
+.pc-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pc-picks .qc{background:#fff;font-size:13px;padding:8px 14px}
 .radius-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .rc-lbl{font-size:11px;font-weight:400;color:var(--muted);margin-right:2px;letter-spacing:.06em;text-transform:uppercase}
 .rc{padding:5px 14px;border-radius:2px;border:1px solid var(--line);font-size:12px;font-weight:400;cursor:pointer;background:var(--cream);color:var(--ink2);transition:all .15s;letter-spacing:.04em}
@@ -474,8 +476,8 @@ a.card{text-decoration:none;color:inherit}
 .ti-topbar-cta:hover{color:#fff}
 @media(max-width:600px){.ti-topbar{padding:8px 13px}.ti-topbar-cta{font-size:0.7rem}}
 </style>
-<a href="/#contact" class="bug-report-btn" aria-label="Found a bug? Let us know — opens the contact form">🐞 Found a bug? Let us know</a>
-<style>.bug-report-btn{position:fixed;left:20px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:7px;background:#2a2218;color:#faf6ef;text-decoration:none;font-family:"DM Sans",sans-serif;font-size:0.74rem;letter-spacing:0.04em;padding:10px 16px;border-radius:30px;border:1px solid #2a2218;box-shadow:0 6px 20px rgba(42,34,24,0.22);transition:background .2s,border-color .2s,transform .15s}.bug-report-btn:hover{background:#c9a84c;border-color:#c9a84c;transform:translateY(-2px)}@media(max-width:600px){.bug-report-btn{font-size:0.7rem;padding:9px 13px;left:14px;bottom:16px}}</style>
+<a href="/#contact" class="bug-report-btn" aria-label="Found a bug? Let us know — opens the contact form"><span>🐞 Found a bug?<span class="bug-more"> Let us know</span></span></a>
+<style>.bug-report-btn{position:fixed;left:20px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:7px;background:#2a2218;color:#faf6ef;text-decoration:none;font-family:"DM Sans",sans-serif;font-size:0.74rem;letter-spacing:0.04em;padding:10px 16px;border-radius:30px;border:1px solid #2a2218;box-shadow:0 6px 20px rgba(42,34,24,0.22);transition:background .2s,border-color .2s,transform .15s}.bug-report-btn:hover{background:#c9a84c;border-color:#c9a84c;transform:translateY(-2px)}@media(max-width:600px){.bug-report-btn{font-size:0.7rem;padding:9px 13px;left:14px;bottom:16px}.bug-more{display:none}}</style>
 
 <header class="site-header">
   <div class="hdr-mesh"></div>
@@ -494,9 +496,9 @@ a.card{text-decoration:none;color:inherit}
     </div>
     <div class="search-card">
       <div class="step-head"><span class="step-num">1</span> Where's the party?</div>
-      <div class="sc-label">Your postcode</div>
+      <div class="sc-label">Your postcode or town</div>
       <div class="postcode-wrap">
-        <input class="pc" id="pc" type="text" placeholder="e.g. SW1, M1, B1, LS1, EH1" maxlength="8" autocomplete="off">
+        <input class="pc" id="pc" type="text" placeholder="e.g. CV37 or Leeds" maxlength="60" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Your postcode or town">
         <button class="btn-search" onclick="doSearch()">Search →</button>
       </div>
       <div class="pc-error" id="pcError" role="alert" style="display:none"></div>
@@ -509,24 +511,24 @@ a.card{text-decoration:none;color:inherit}
       <div class="quick-searches">
         <div class="qs-lbl">Quick searches</div>
         <div class="qs-chips">
-          <button class="qc" onclick="qs('CV37 6YX')">Stratford-upon-Avon</button>
-          <button class="qc" onclick="qs('B1 1AA')">Birmingham</button>
-          <button class="qc" onclick="qs('SW6 2PY')">London</button>
-          <button class="qc" onclick="qs('M1 1AE')">Manchester</button>
-          <button class="qc" onclick="qs('LS1 1BA')">Leeds</button>
-          <button class="qc" onclick="qs('MK9 3XS')">Milton Keynes</button>
-          <button class="qc" onclick="qs('BS1 1AA')">Bristol</button>
-          <button class="qc" onclick="qs('G1 1AB')">Glasgow</button>
-          <button class="qc" onclick="qs('CF10 1AA')">Cardiff</button>
-          <button class="qc" onclick="qs('BN1 1AA')">Brighton</button>
-          <button class="qc" onclick="qs('EH1 1AA')">Edinburgh</button>
-          <button class="qc" onclick="qs('NE1 1AA')">Newcastle</button>
-          <button class="qc" onclick="qs('S1 1AA')">Sheffield</button>
-          <button class="qc" onclick="qs('SO14 1AA')">Southampton</button>
-          <button class="qc" onclick="qs('BH2 5AA')">Bournemouth</button>
-          <button class="qc" onclick="qs('BA1 1LZ')">Bath</button>
-          <button class="qc" onclick="qs('CM1 1GG')">Chelmsford</button>
-          <button class="qc" onclick="qs('BT1 1AA')">Belfast</button>
+          <button class="qc" onclick="qs('Stratford-upon-Avon')">Stratford-upon-Avon</button>
+          <button class="qc" onclick="qs('Birmingham')">Birmingham</button>
+          <button class="qc" onclick="qs('London')">London</button>
+          <button class="qc" onclick="qs('Manchester')">Manchester</button>
+          <button class="qc" onclick="qs('Leeds')">Leeds</button>
+          <button class="qc" onclick="qs('Milton Keynes')">Milton Keynes</button>
+          <button class="qc" onclick="qs('Bristol')">Bristol</button>
+          <button class="qc" onclick="qs('Glasgow')">Glasgow</button>
+          <button class="qc" onclick="qs('Cardiff')">Cardiff</button>
+          <button class="qc" onclick="qs('Liverpool')">Liverpool</button>
+          <button class="qc" onclick="qs('Edinburgh')">Edinburgh</button>
+          <button class="qc" onclick="qs('Newcastle upon Tyne')">Newcastle</button>
+          <button class="qc" onclick="qs('Sheffield')">Sheffield</button>
+          <button class="qc" onclick="qs('Southampton')">Southampton</button>
+          <button class="qc" onclick="qs('Bournemouth')">Bournemouth</button>
+          <button class="qc" onclick="qs('Bath')">Bath</button>
+          <button class="qc" onclick="qs('Chelmsford')">Chelmsford</button>
+          <button class="qc" onclick="qs('Belfast')">Belfast</button>
         </div>
       </div>
       <div class="coverage-note">
@@ -638,14 +640,14 @@ a.card{text-decoration:none;color:inherit}
   <div id="heroState" class="hero-state">
 
     <h2 class="hs-title">Where's the party?</h2>
-    <p class="hs-sub">Enter your postcode above to find the nearest children's party venues, sorted by distance. Each one shows what's included, with prices where the venue publishes them.</p>
+    <p class="hs-sub">Enter your postcode or town above to find the nearest children's party venues, sorted by distance. Each one shows what's included, with prices where the venue publishes them.</p>
     <div class="sample-grid">
-      <button class="sg" onclick="qs('CV37 6YX')">📍 Stratford-upon-Avon</button>
-      <button class="sg" onclick="qs('B1 1AA')">🏙️ Birmingham</button>
-      <button class="sg" onclick="qs('SW6 2PY')">🌆 London</button>
-      <button class="sg" onclick="qs('M1 1AE')">🐝 Manchester</button>
-      <button class="sg" onclick="qs('MK9 3XS')">🎪 Milton Keynes</button>
-      <button class="sg" onclick="qs('BS1 1AA')">🎈 Bristol</button>
+      <button class="sg" onclick="qs('Stratford-upon-Avon')">📍 Stratford-upon-Avon</button>
+      <button class="sg" onclick="qs('Birmingham')">🏙️ Birmingham</button>
+      <button class="sg" onclick="qs('London')">🌆 London</button>
+      <button class="sg" onclick="qs('Manchester')">🐝 Manchester</button>
+      <button class="sg" onclick="qs('Milton Keynes')">🎪 Milton Keynes</button>
+      <button class="sg" onclick="qs('Bristol')">🎈 Bristol</button>
     </div>
     <div class="collections">
       <div class="col-title">✦ Curated collections ✦</div>
@@ -719,6 +721,7 @@ a.card{text-decoration:none;color:inherit}
 </div>
 
 <script src="/uk-postcodes.js"></script>
+<script src="/uk-towns.js"></script>
 <script>
 const CAT_CFG={
   soft:{color:"#ff6b47",bg:"#fff1ed",text:"#c23d18",emoji:"🛝",label:"Soft Play"},
@@ -976,6 +979,102 @@ function getCoords(raw){
 }
 
 
+// ── WHERE IS IT? A POSTCODE OR A TOWN NAME ───────────────────────────────────
+// Town positions come from /uk-towns.js. findPlace() gives back:
+//   {at,label}        one place: search around it
+//   {choices,guess}   several places have that name (or it looks like a typo): ask
+//   null              we don't know it
+const plainName=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim()
+  .replace(/^the /,"").replace(/\bsaint\b/g,"st").replace(/\bupon\b/g,"on");
+let TOWNS=null;
+function townList(){
+  if(TOWNS) return TOWNS;
+  const rows=(window.TI_TOWNS||"").split(";").filter(Boolean).map(r=>{
+    const p=r.split("|"); return {label:p[0],at:[+p[1],+p[2]],key:plainName(p[0].split(",")[0]),full:plainName(p[0])};
+  });
+  const also=[];
+  (window.TI_TOWN_ALIASES||"").split(";").filter(Boolean).forEach(r=>{
+    const p=r.split("|"), t=rows.find(o=>o.label===p[1]); if(t) also.push({...t,key:plainName(p[0])});
+  });
+  return TOWNS=also.concat(rows);
+}
+const BIG_AREA=/^(uk|england|scotland|wales|northern ireland|cumbria|cornwall|devon|dorset|essex|kent|norfolk|suffolk|surrey|rutland|somerset|merseyside|northumberland|west midlands|(county )?durham|cotswolds|lake district|peak district|((east|west) )?sussex|((north|south|east|west) )?yorkshire|[a-z ]*shire)$/;
+const oneEach=a=>a.filter((t,i)=>a.findIndex(o=>o.label===t.label)===i);
+const milesApart=(a,b)=>hav(a.at[0],a.at[1],b.at[0],b.at[1]);
+function findTowns(raw){
+  // "Middleton, near Tamworth": if the first name is nowhere near the second, trust the second
+  const cut=raw.indexOf(",");
+  if(cut>0){
+    const first=findTown(raw), second=findTowns(raw.slice(cut+1));
+    return second.length===1&&first.length&&!first.some(t=>milesApart(t,second[0])<15)?second:first;
+  }
+  return findTown(raw);
+}
+function findTown(raw){
+  const list=townList(), whole=plainName(raw), parts=raw.split(",").map(plainName).filter(Boolean);
+  const exact=k=>oneEach(list.filter(t=>t.key===k||t.full===k));
+  // "Leamington" → Royal Leamington Spa, "Moreton" → Moreton-in-Marsh
+  const within=k=>k.length<3?[]:oneEach(list.filter(t=>k.length===3?t.key.startsWith(k+" "):(" "+t.key+" ").includes(" "+k+" ")));
+  // "Newport Wales", "Stratford, London": the other words settle which one
+  const settle=(hits,k)=>{
+    const rest=whole.split(" ").filter(w=>w.length>3&&!(" "+k+" ").includes(" "+w+" "));
+    const best=hits.filter(t=>rest.some(w=>(" "+t.full+" ").includes(" "+w+" ")));
+    return best.length?best:hits;
+  };
+  for(const look of [exact,within]){
+    for(const k of [whole,...parts]){ const h=look(k); if(h.length) return settle(h,k); }
+  }
+  // "Chelmsford Essex", "near Manchester": leave words off the end, then off the start
+  for(const p of parts){
+    const w=p.split(" ");
+    for(let n=w.length-1;n>0;n--){
+      for(const k of [w.slice(0,n).join(" "),w.slice(-n).join(" ")]){ const h=exact(k); if(h.length) return settle(h,k); }
+    }
+  }
+  return [];
+}
+// How many letters differ (swapped neighbours count as one), for "did you mean…?"
+function lettersOff(a,b){
+  let p2=[], p1=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const c=[i];
+    for(let j=1;j<=b.length;j++){
+      c[j]=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) c[j]=Math.min(c[j],p2[j-2]+1);
+    }
+    p2=p1; p1=c;
+  }
+  return p1[b.length];
+}
+function similarTowns(raw){
+  const k=plainName(raw), max=k.length>=8?2:1; if(k.length<5) return [];
+  let best=max+1, out=[];
+  townList().forEach(t=>{
+    [t.key,...t.key.split(" ")].forEach(w=>{
+      if(w.length<5||Math.abs(w.length-k.length)>max) return;
+      const d=lettersOff(k,w);
+      if(d<best){best=d;out=[t];} else if(d===best&&d<=max) out.push(t);
+    });
+  });
+  return oneEach(out).slice(0,4);
+}
+function findPlace(raw){
+  const t=(raw||"").trim(), up=t.toUpperCase();
+  if(!t) return null;
+  // A postcode, on its own or at the end of an address: "CV37 6YX", "cv376yx", "CV37"
+  const pc=up.match(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/), area=up.match(/^[A-Z]{1,2}\d[A-Z\d]{0,2}(?![A-Z\d])/);
+  if(pc||area||/^[A-Z]{1,2}$/.test(up)){
+    const code=pc?pc[1]+" "+pc[2]:area?area[0]:up, at=getCoords(code);
+    if(at) return {at,label:code};
+  }
+  if(/^[^a-z]*$/i.test(t)) return null;
+  const hits=findTowns(t);
+  if(hits.length===1) return {at:hits[0].at,label:hits[0].label};
+  if(hits.length&&hits.length<=6) return {choices:hits.map(h=>h.label)};
+  const close=hits.length?[]:similarTowns(t);
+  return close.length?{choices:close.map(h=>h.label),guess:true}:null;
+}
+
 function hav(a,b,c,d){
   const R=3959,dLat=(c-a)*Math.PI/180,dLng=(d-b)*Math.PI/180;
   const x=Math.sin(dLat/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLng/2)**2;
@@ -1004,7 +1103,12 @@ function tinyLink(cat){return TINY_INVITES+"/?utm_source=littlepartyfinder&utm_m
 
 // ── VIBE FILTERS ─────────────────────────────────────────────────────────────
 let vibes={u3:false,inc:false,exc:false};
-function isU3(v){const m=String(v.ages).match(/\d+/);return !!m&&parseInt(m[0],10)<=2;}
+function isU3(v){
+  const a=String(v.ages||"").toLowerCase(), m=a.match(/\d+/);
+  return /all ages|month|walking|under|up to/.test(a)||(!!m&&parseInt(m[0],10)<=2);
+}
+// "Ages 0–8 yrs" · "All ages" · "Under 8" · "Ages: ask the venue"
+function agesText(v){const a=String(v.ages||"").trim();return !a||/confirm/i.test(a)?"Ages: ask the venue":/^\d/.test(a)?"Ages "+a:a;}
 function isInc(v){return v.food==="yes";}
 function isExc(v){const t=JSON.stringify([v.type,v.shortDesc,v.extras,v.notes,v.packages]).toLowerCase();return t.includes("exclusive")||t.includes("private hire")||t.includes("sole use")||t.includes("whole venue");}
 function vibePass(v){return (!vibes.u3||isU3(v))&&(!vibes.inc||isInc(v))&&(!vibes.exc||isExc(v));}
@@ -1170,7 +1274,7 @@ function showLandingVenues(){
       <div class="card-footer">
         <div class="cf-price">
           <div class="card-price">${venuePrice(v).pp}</div>
-          <div class="card-price-sub">${venuePrice(v).full?venuePrice(v).full+" · ":""}${/\d/.test(v.ages||"")?"Ages "+v.ages:(v.ages||"Ages: ask the venue")}</div>
+          <div class="card-price-sub">${venuePrice(v).full?venuePrice(v).full+" · ":""}${agesText(v)}</div>
         </div>
       </div>
     </div>`;
@@ -1217,16 +1321,28 @@ function hidePcError(){
   const e=document.getElementById("pcError");
   if(e) e.style.display="none";
 }
+// Town names in the message below the box are buttons: tapping one searches it.
+document.getElementById("pcError").addEventListener("click",e=>{const b=e.target.closest("[data-place]"); if(b) qs(b.dataset.place);});
 function doSearch(){
-  const raw=document.getElementById("pc").value.trim();
-  if(!raw){ showPcError("Pop your postcode in the box above to find venues near you."); return; }
-  const coords=getCoords(raw);
-  if(!coords){
-    showPcError(`We don't recognise <strong>${raw.toUpperCase().replace(/[<>&]/g,"")}</strong> yet \u2014 double-check the postcode, or tap one of the cities below to explore.`);
+  const box=document.getElementById("pc"), raw=box.value.trim();
+  if(!raw){ showPcError("Pop your postcode or town in the box above to find venues near you."); return; }
+  const place=findPlace(raw);
+  if(place&&place.choices){
+    showPcError((place.guess?"Did you mean:":"There's more than one place with that name. Which one?")+
+      `<div class="pc-picks">${place.choices.map(c=>`<button type="button" class="qc" data-place="${c}">${c}</button>`).join("")}</div>`);
+    return;
+  }
+  if(!place&&BIG_AREA.test(plainName(raw))){
+    showPcError("That's a big area! Type a town or postcode there and we'll show you what's nearby.");
+    return;
+  }
+  if(!place){
+    showPcError(`We don't know <strong>${raw.replace(/[<>&]/g,"")}</strong> yet. Check the spelling, try a postcode, or tap one of the cities below.`);
     return;
   }
   hidePcError();
-  userCoords=coords; userPC=raw.toUpperCase();
+  box.value=place.label; box.blur();
+  userCoords=place.at; userPC=place.label;
   document.getElementById("heroState").style.display="none"; if(document.getElementById("landingPreview"))document.getElementById("landingPreview").style.display="none";
   document.getElementById("filterBar").style.display="flex";
   document.getElementById("resultsBar").style.display="flex";
@@ -1282,7 +1398,7 @@ function render(){
   if(n===0){
     g.innerHTML=(activeFilter==="mobile"||activeFilter==="nationwide")
       ? `<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matching options</div><div class="empty-sub">Try clearing the "Good for" filters.</div></div>`
-      : `<div class="empty"><span class="empty-icon">🌱</span><div class="empty-title">New venues coming soon to your area</div><div class="empty-sub">We're still adding venues — try widening your radius, a nearby city, or the <strong>Comes to You</strong> and <strong>Nationwide</strong> categories.</div><div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="qc" onclick="qs('CV37 6YX')">📍 Stratford-upon-Avon</button><button class="qc" onclick="qs('B1 1AA')">🏙️ Birmingham</button></div></div>`;
+      : `<div class="empty"><span class="empty-icon">🌱</span><div class="empty-title">New venues coming soon to your area</div><div class="empty-sub">We're still adding venues — try widening your radius, a nearby city, or the <strong>Comes to You</strong> and <strong>Nationwide</strong> categories.</div><div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="qc" onclick="qs('Stratford-upon-Avon')">📍 Stratford-upon-Avon</button><button class="qc" onclick="qs('Birmingham')">🏙️ Birmingham</button></div></div>`;
   } else {
     g.innerHTML=venues.map(v=>card(v)).join("");
   }
@@ -1307,7 +1423,7 @@ function landingHistory(){ historyReady=false; try{history.pushState({lpf:0},"")
 function applyLpfState(s){
   activeFilter=s.af||"all"; radius=s.r||10; vibes=Object.assign({u3:false,inc:false,exc:false},s.vibes||{});
   const pc=s.pc||""; document.getElementById("pc").value=pc;
-  if(pc){ const c=getCoords(pc); userCoords=c||[52.4862,-1.8904]; userPC=pc.toUpperCase(); }
+  if(pc){ const p=findPlace(pc), ok=p&&p.at; userCoords=ok?p.at:[52.4862,-1.8904]; userPC=ok?p.label:"Birmingham"; }
   else { userCoords=[52.4862,-1.8904]; userPC="the UK"; }
   document.querySelectorAll(".fp").forEach(b=>b.classList.toggle("on",b.dataset.c===activeFilter));
   document.querySelectorAll(".vp").forEach(b=>b.classList.toggle("on",!!vibes[b.dataset.v]));
@@ -1507,7 +1623,7 @@ function card(v){
       <div class="card-desc">${v.shortDesc}</div>
     </div>
     <div class="card-footer">
-      <div class="cf-price"><div class="card-price">${pr.pp}</div><div class="card-price-sub">${pr.full?pr.full+" · ":""}${/\d/.test(v.ages||"")?"Ages "+v.ages:(v.ages||"Ages: ask the venue")}</div></div>
+      <div class="cf-price"><div class="card-price">${pr.pp}</div><div class="card-price-sub">${pr.full?pr.full+" · ":""}${agesText(v)}</div></div>
       <div class="inc-icons">${fp}${bp}</div>
     </div>
   </a>`;
@@ -1549,7 +1665,7 @@ function openM(id){
       <span style="background:${c.bg};color:${c.text};padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700">⏱ ${v.duration}</span>
     </div>
     <div class="stats-grid">
-      <div class="sg-stat"><div class="sg-stat-label">Suitable ages</div><div class="sg-stat-value">👶 ${v.ages}</div></div>
+      <div class="sg-stat"><div class="sg-stat-label">Suitable ages</div><div class="sg-stat-value">👶 ${/confirm/i.test(v.ages||"confirm")?"Ask the venue":v.ages}</div></div>
       <div class="sg-stat"><div class="sg-stat-label">Max children</div><div class="sg-stat-value">👧 ${v.maxKids}</div></div>
       <div class="sg-stat"><div class="sg-stat-label">Venue type</div><div class="sg-stat-value">${v.type}</div></div>
       <div class="sg-stat"><div class="sg-stat-label">Duration</div><div class="sg-stat-value">⏱ ${v.duration}</div></div>

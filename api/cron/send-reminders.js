@@ -7,9 +7,7 @@
 // (legacy records from before the mandatory-email change may have null).
 
 import { createClient } from '@supabase/supabase-js';
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { resend } from '../../lib/mailer.js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -82,6 +80,7 @@ async function withRetry(fn, delayMs = 2000) {
   try {
     return await fn();
   } catch (firstErr) {
+    if (firstErr.permanent) throw firstErr;   // bad address or daily limit: trying again won't help
     console.warn('  ↻ Retrying after error:', firstErr.message);
     await new Promise(r => setTimeout(r, delayMs));
     return await fn();

@@ -6,14 +6,13 @@
 // their final confirmed guest list with email addresses + a CSV attachment.
 
 import { createClient } from '@supabase/supabase-js';
-import { Resend }       from 'resend';
+import { resend }       from '../../lib/mailer.js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-const resend      = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL  = 'Tiny Invites <hello@tinyinvites.org>';
 const ADMIN_EMAIL = 'hello@tinyinvites.org';
 const BASE_URL    = 'https://tinyinvites.org';

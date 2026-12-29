@@ -39,7 +39,7 @@
         }
       ],
       "destination": "/photos.html",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/invite",
@@ -75,6 +75,906 @@
       "source": "/shop-section.html",
       "destination": "/shop.html",
       "permanent": false
+    },
+    {
+      "source": "/UX-AUDIT.md",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/README.txt",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/venue/national-forest-adventure-farm-tatenhill",
+      "destination": "/venues/ashby-de-la-zouch/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/national-forest-adventure-farm-tatenhill/",
+      "destination": "/venues/ashby-de-la-zouch/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gambado-beckenham-beckenham",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gambado-beckenham-beckenham/",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/big-little-fun-greenwich",
+      "destination": "/venues/isle-of-dogs-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/big-little-fun-greenwich/",
+      "destination": "/venues/isle-of-dogs-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/joes-jungle-studley",
+      "destination": "/venues/studley/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/joes-jungle-studley/",
+      "destination": "/venues/studley/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/bramleys-big-adventure-north-kensington",
+      "destination": "/venues/white-city-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/bramleys-big-adventure-north-kensington/",
+      "destination": "/venues/white-city-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/partyman-world-oxford",
+      "destination": "/venues/abingdon-oxfordshire/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/partyman-world-oxford/",
+      "destination": "/venues/abingdon-oxfordshire/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/snakes-and-ladders-brighton",
+      "destination": "/partyfinder.html",
+      "permanent": true
+    },
+    {
+      "source": "/venue/snakes-and-ladders-brighton/",
+      "destination": "/partyfinder.html",
+      "permanent": true
+    },
+    {
+      "source": "/venue/froglets-play-cafe-manchester",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/froglets-play-cafe-manchester/",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/maog-trafford-park-manchester",
+      "destination": "/venue/manchester-academy-of-gymnastics-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/maog-trafford-park-manchester/",
+      "destination": "/venue/manchester-academy-of-gymnastics-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/rock-up-birmingham-city-centre",
+      "destination": "/venue/rock-up-birmingham-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/rock-up-birmingham-city-centre/",
+      "destination": "/venue/rock-up-birmingham-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/total-ninja-manchester-trafford-park-manchester",
+      "destination": "/venues/trafford-park-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/total-ninja-manchester-trafford-park-manchester/",
+      "destination": "/venues/trafford-park-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/manchester-climbing-centre-manchester",
+      "destination": "/venues/manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/manchester-climbing-centre-manchester/",
+      "destination": "/venues/manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gymfinity-kids-cheadle-cheadle-greater-manchester",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gymfinity-kids-cheadle-cheadle-greater-manchester/",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gravity-trampoline-park-soft-play-leeds-leeds-cardigan-fields",
+      "destination": "/venue/gravity-active-leeds-bluewater/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gravity-trampoline-park-soft-play-leeds-leeds-cardigan-fields/",
+      "destination": "/venue/gravity-active-leeds-bluewater/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/red-kangaroo-milton-keynes-milton-keynes",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/red-kangaroo-milton-keynes-milton-keynes/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/adventure-wonderland-hurn-near-bournemouth",
+      "destination": "/venues/christchurch-dorset/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/adventure-wonderland-hurn-near-bournemouth/",
+      "destination": "/venues/christchurch-dorset/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/monkey-bizness-poole-poole",
+      "destination": "/venue/lemur-landings-poole-tower-park/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/monkey-bizness-poole-poole/",
+      "destination": "/venue/lemur-landings-poole-tower-park/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jump-bristol-bristol-brislington",
+      "destination": "/venue/jump-bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jump-bristol-bristol-brislington/",
+      "destination": "/venue/jump-bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jungle-rumble-adventure-golf-bristol",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jungle-rumble-adventure-golf-bristol/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/the-bear-grylls-adventure-nec-birmingham",
+      "destination": "/venues/resorts-world-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/the-bear-grylls-adventure-nec-birmingham/",
+      "destination": "/venues/resorts-world-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gravity-active-trafford-trafford-manchester",
+      "destination": "/venues/trafford-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/gravity-active-trafford-trafford-manchester/",
+      "destination": "/venues/trafford-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/ninja-warrior-uk-adventure-park-manchester-trafford-park-manchester",
+      "destination": "/venues/trafford-park-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/ninja-warrior-uk-adventure-park-manchester-trafford-park-manchester/",
+      "destination": "/venues/trafford-park-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/putt-putt-noodle-didsbury-manchester",
+      "destination": "/venues/wythenshawe-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/putt-putt-noodle-didsbury-manchester/",
+      "destination": "/venues/wythenshawe-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/manchester-school-of-gymnastics-manchester",
+      "destination": "/venues/manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/manchester-school-of-gymnastics-manchester/",
+      "destination": "/venues/manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jungle-experience-leeds",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jungle-experience-leeds/",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/mr-mulligan-s-space-golf-leeds-leeds",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/mr-mulligan-s-space-golf-leeds-leeds/",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/brunel-s-ss-great-britain-bristol",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/brunel-s-ss-great-britain-bristol/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/flip-out-wandsworth-wandsworth-london",
+      "destination": "/venues/wandsworth-sw-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/flip-out-wandsworth-wandsworth-london/",
+      "destination": "/venues/wandsworth-sw-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/natural-history-museum-south-kensington-london",
+      "destination": "/venue/natural-history-museum-dino-snores-for-kids-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/natural-history-museum-south-kensington-london/",
+      "destination": "/venue/natural-history-museum-dino-snores-for-kids-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/discover-children-s-story-centre-stratford-london",
+      "destination": "/venue/discover-story-centre-stratford/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/discover-children-s-story-centre-stratford-london/",
+      "destination": "/venue/discover-story-centre-stratford/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/wild-wood-adventure-mk-milton-keynes",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/wild-wood-adventure-mk-milton-keynes/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/american-museum-gardens-bath",
+      "destination": "/venues/bath/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/american-museum-gardens-bath/",
+      "destination": "/venues/bath/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/marsh-farm-animal-adventure-park-south-woodham-ferrers-essex",
+      "destination": "/venue/marsh-farm-animal-adventure-south-woodham-ferrers/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/marsh-farm-animal-adventure-park-south-woodham-ferrers-essex/",
+      "destination": "/venue/marsh-farm-animal-adventure-south-woodham-ferrers/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jumpin-fun-inflatable-park-cheltenham",
+      "destination": "/venue/jumpinfun-cheltenham-cheltenham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/jumpin-fun-inflatable-park-cheltenham/",
+      "destination": "/venue/jumpinfun-cheltenham-cheltenham/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/over-farms-farm-park-highnam-gloucester",
+      "destination": "/venues/gloucester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/over-farms-farm-park-highnam-gloucester/",
+      "destination": "/venues/gloucester/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/go-bananas-stonehouse",
+      "destination": "/venue/go-bananas-stroud-stonehouse/",
+      "permanent": true
+    },
+    {
+      "source": "/venue/go-bananas-stonehouse/",
+      "destination": "/venue/go-bananas-stroud-stonehouse/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/beckenham",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/beckenham/",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/birmingham-star-city",
+      "destination": "/venues/birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/birmingham-star-city/",
+      "destination": "/venues/birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bow-brickhill-milton-keynes",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bow-brickhill-milton-keynes/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/brighton",
+      "destination": "/partyfinder.html",
+      "permanent": true
+    },
+    {
+      "source": "/venues/brighton/",
+      "destination": "/partyfinder.html",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-avonmouth",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-avonmouth/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-brislington",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-brislington/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cardiff-and-plymouth",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cardiff-and-plymouth/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cribbs",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cribbs/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cribbs-causeway",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bristol-cribbs-causeway/",
+      "destination": "/venues/bristol/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/castleford-near-leeds",
+      "destination": "/venues/castleford/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/castleford-near-leeds/",
+      "destination": "/venues/castleford/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/cheadle-greater-manchester",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/cheadle-greater-manchester/",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/cheltenham-gloucestershire",
+      "destination": "/venues/cheltenham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/cheltenham-gloucestershire/",
+      "destination": "/venues/cheltenham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/chipping-norton-oxfordshire",
+      "destination": "/venues/chipping-norton/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/chipping-norton-oxfordshire/",
+      "destination": "/venues/chipping-norton/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/didsbury-manchester",
+      "destination": "/venues/wythenshawe-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/didsbury-manchester/",
+      "destination": "/venues/wythenshawe-manchester/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/evesham-the-valley",
+      "destination": "/venues/evesham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/evesham-the-valley/",
+      "destination": "/venues/evesham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/farrington-gurney-near-bath",
+      "destination": "/venues/farrington-gurney/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/farrington-gurney-near-bath/",
+      "destination": "/venues/farrington-gurney/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/glasgow-partick",
+      "destination": "/venues/glasgow/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/glasgow-partick/",
+      "destination": "/venues/glasgow/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/greenwich-south-east-london",
+      "destination": "/venues/isle-of-dogs-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/greenwich-south-east-london/",
+      "destination": "/venues/isle-of-dogs-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/highnam-gloucester",
+      "destination": "/venues/gloucester/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/highnam-gloucester/",
+      "destination": "/venues/gloucester/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/hurn-near-bournemouth",
+      "destination": "/venues/christchurch-dorset/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/hurn-near-bournemouth/",
+      "destination": "/venues/christchurch-dorset/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/keynsham-bath-bristol",
+      "destination": "/venues/keynsham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/keynsham-bath-bristol/",
+      "destination": "/venues/keynsham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/leeds-bluewater-sheffield-bristol-guildford",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/leeds-bluewater-sheffield-bristol-guildford/",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/leeds-cardigan-fields",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/leeds-cardigan-fields/",
+      "destination": "/venues/leeds/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/levenshulme-manchester",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/levenshulme-manchester/",
+      "destination": "/venues/stockport/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/liverpool-brunswick-dock",
+      "destination": "/venues/liverpool/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/liverpool-brunswick-dock/",
+      "destination": "/venues/liverpool/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/manchester-liverpool-sheffield-chester-newcastle-15-more",
+      "destination": "/venues/manchester-liverpool-chester-leeds-coventry-more/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/manchester-liverpool-sheffield-chester-newcastle-15-more/",
+      "destination": "/venues/manchester-liverpool-chester-leeds-coventry-more/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-kiln-farm",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-kiln-farm/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-knowlhill",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-knowlhill/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-marlborough-gate",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-marlborough-gate/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-xscape",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/milton-keynes-xscape/",
+      "destination": "/venues/milton-keynes/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/nec-birmingham",
+      "destination": "/venues/resorts-world-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/nec-birmingham/",
+      "destination": "/venues/resorts-world-birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/north-kensington-w-london",
+      "destination": "/venues/white-city-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/north-kensington-w-london/",
+      "destination": "/venues/white-city-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/oxford",
+      "destination": "/venues/abingdon-oxfordshire/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/oxford/",
+      "destination": "/venues/abingdon-oxfordshire/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/poole-tower-park",
+      "destination": "/venues/poole/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/poole-tower-park/",
+      "destination": "/venues/poole/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/redditch-seafield-lane",
+      "destination": "/venues/redditch/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/redditch-seafield-lane/",
+      "destination": "/venues/redditch/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/romford-essex",
+      "destination": "/venues/romford/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/romford-essex/",
+      "destination": "/venues/romford/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/royal-leamington-spa-warwick",
+      "destination": "/venues/royal-leamington-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/royal-leamington-spa-warwick/",
+      "destination": "/venues/royal-leamington-spa/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-kensington-london",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-kensington-london/",
+      "destination": "/venues/london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-wimbledon-wimbledon-sw19-southfields-mitcham-putney-esher",
+      "destination": "/venues/south-wimbledon/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-wimbledon-wimbledon-sw19-southfields-mitcham-putney-esher/",
+      "destination": "/venues/south-wimbledon/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-woodham-ferrers-essex",
+      "destination": "/venues/south-woodham-ferrers/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/south-woodham-ferrers-essex/",
+      "destination": "/venues/south-woodham-ferrers/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/st-helens",
+      "destination": "/venues/knowsley-merseyside/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/st-helens/",
+      "destination": "/venues/knowsley-merseyside/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stonehouse",
+      "destination": "/venues/stonehouse-stroud/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stonehouse/",
+      "destination": "/venues/stonehouse-stroud/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stratford-london",
+      "destination": "/venues/stratford-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stratford-london/",
+      "destination": "/venues/stratford-east-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stratford-upon-avon-town-centre",
+      "destination": "/venues/stratford-upon-avon/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/stratford-upon-avon-town-centre/",
+      "destination": "/venues/stratford-upon-avon/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/studley-nr-redditch",
+      "destination": "/venues/studley/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/studley-nr-redditch/",
+      "destination": "/venues/studley/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tatenhill-burton-upon-trent",
+      "destination": "/venues/ashby-de-la-zouch/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tatenhill-burton-upon-trent/",
+      "destination": "/venues/ashby-de-la-zouch/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tipton-west-midlands",
+      "destination": "/venues/birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tipton-west-midlands/",
+      "destination": "/venues/birmingham/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tong-bradford-tingley-leeds-west-yorkshire",
+      "destination": "/venues/tong/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/tong-bradford-tingley-leeds-west-yorkshire/",
+      "destination": "/venues/tong/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/trowbridge-near-bath",
+      "destination": "/venues/trowbridge/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/trowbridge-near-bath/",
+      "destination": "/venues/trowbridge/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/wandsworth-london",
+      "destination": "/venues/wandsworth-sw-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/wandsworth-london/",
+      "destination": "/venues/wandsworth-sw-london/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-budbrooke",
+      "destination": "/venues/warwick/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-budbrooke/",
+      "destination": "/venues/warwick/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-gallagher-business-park",
+      "destination": "/venues/warwick/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-gallagher-business-park/",
+      "destination": "/venues/warwick/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-saltisford",
+      "destination": "/venues/warwick/",
+      "permanent": true
+    },
+    {
+      "source": "/venues/warwick-saltisford/",
+      "destination": "/venues/warwick/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -105,6 +1005,24 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/pod-sw/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/rsvp-host.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

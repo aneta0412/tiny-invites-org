@@ -3,9 +3,8 @@
 # All crawlers, including Google and GPTBot
 User-agent: *
 Allow: /
-# Keep API JSON and UTM-tagged duplicates out of the index
+# Keep API JSON out of the index
 Disallow: /api/
-Disallow: /*?*utm_
 # The selfie pod's live event app is not a public page
 Disallow: /pod/
 Disallow: /pod.html
@@ -22,7 +21,6 @@ User-agent: Claude-User
 User-agent: bingbot
 Allow: /
 Disallow: /api/
-Disallow: /*?*utm_
 Disallow: /pod/
 Disallow: /pod.html
 

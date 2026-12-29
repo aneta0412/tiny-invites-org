@@ -49,13 +49,15 @@ export default async function handler(req, res) {
     if (error) throw error;
 
     const toDelete = (parties || []).filter(p => {
-      // Case A: confirmed party with a known date — delete 60d after the date.
-      if (p.party_date) {
-        return new Date(p.party_date) < cutoff;
-      }
-      // Case B: unconfirmed and abandoned — delete after 30d.
+      // Case A: unconfirmed and abandoned — delete after 30d. This has to come
+      // first: every party now has a date, so checking the date first meant
+      // unconfirmed ones were never caught (the privacy policy promises 30 days).
       if (!p.confirmed && p.created_at && new Date(p.created_at) < unconfirmedCutoff) {
         return true;
+      }
+      // Case B: party with a known date — delete 60d after the date.
+      if (p.party_date) {
+        return new Date(p.party_date) < cutoff;
       }
       // Case C: confirmed but no date set — leave alone, host may have a
       // future event we don't know about.
